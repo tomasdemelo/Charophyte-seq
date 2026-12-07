@@ -1,0 +1,18 @@
+GC cutoff calibration (440 plant, 1030 nonplant reads). pass = GC < cutoff
+ cutoff  plant_pass% nonplant_pass%      J
+  0.500         66.8           32.4  0.344
+  0.525         78.9           37.7  0.412
+  0.550         87.5           43.5  0.440
+  0.575         92.0           48.4  0.436
+  0.600         95.9           56.8  0.391
+  0.625         98.0           64.4  0.336
+  0.650         98.4           72.5  0.259
+  0.700         99.5           89.5  0.100
+  1.010        100.0          100.0  0.000
+Chosen cutoff: 0.55
+
+Query reads by label (% of bases): no_hit 47.2%, nonplant 36.7%, plant 16.1%
+Written: plant 440 reads (0.8 Mb), nohit_kept 1811 reads (1.6 Mb), organelle 336 reads (0.3 Mb), remaining 2413 reads (2.7 Mb)
+core:      Decontam/sample5k/sample5k_core.fastq (1.1 Mb)
+extended:  Decontam/sample5k/sample5k_extended.fastq (2.7 Mb)
+remaining: Decontam/sample5k/sample5k_remaining.fastq.gz (2.7 Mb)

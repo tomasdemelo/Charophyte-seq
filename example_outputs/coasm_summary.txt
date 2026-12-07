@@ -1,0 +1,37 @@
+=== Run 1 + Run 2 Co-Assembly Summary ===
+Contigs: 8,355 | Total: 39.22 Mb | N50: 6,178 bp (L50: 1,922) | Max: 146,133 bp
+
+Taxonomic Group Breakdown (DIAMOND vs UniRef50):
+  no_hit              51.5%   20.20 Mb  (5,284 contigs)
+  Viridiplantae       47.9%   18.79 Mb  (3,003 contigs)
+  Eukaryota_mixed      0.2%    0.08 Mb  (25 contigs)
+  Metazoa              0.2%    0.06 Mb  (19 contigs)
+  Bacteria             0.1%    0.03 Mb  (9 contigs)
+  Fungi                0.1%    0.03 Mb  (4 contigs)
+  mixed                0.0%    0.02 Mb  (5 contigs)
+  Other_eukaryote      0.0%    0.01 Mb  (5 contigs)
+  Archaea              0.0%    0.00 Mb  (1 contigs)
+
+Coding Category Breakdown:
+  Non-coding / Repeat     51.5%   20.20 Mb  (5,283 contigs)
+  Retrotransposon / TE    31.7%   12.45 Mb  (1,724 contigs)
+  Named Plant Gene         9.0%    3.54 Mb  (728 contigs)
+  Uncharacterized Plant    5.4%    2.13 Mb  (456 contigs)
+  Core Histone             1.1%    0.42 Mb  (89 contigs)
+  Residual Non-Plant       0.6%    0.23 Mb  (68 contigs)
+  Chloroplast              0.5%    0.18 Mb  (3 contigs)
+  Mitochondrion            0.2%    0.06 Mb  (4 contigs)
+
+Top Named Non-TE Plant Protein Families:
+    89x  Core Histone H2A/H2B/H3 domain-containing protein
+    89x  DUF7869 domain-containing protein
+    62x  DUF659 domain-containing protein
+    62x  Ubiquitin-like protease family profile domain-containing protein
+    33x  Peptidase A2 domain-containing protein
+    25x  Myb-like domain-containing protein
+    22x  DUF4283 domain-containing protein
+    19x  SWIM-type domain-containing protein
+    19x  Serine/threonine-protein
+    18x  GIY-YIG domain-containing protein
+    17x  DNA methylase N-4/N-6 domain-containing protein
+    11x  Piwi domain-containing protein

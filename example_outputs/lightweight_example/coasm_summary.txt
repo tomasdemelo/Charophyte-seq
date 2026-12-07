@@ -1,0 +1,15 @@
+=== Assembly Contig Classification Summary ===
+Contigs: 8,355 | Total: 39.22 Mb | N50: 6,178 bp (L50: 1,922) | Max: 146,133 bp
+
+Compartment Breakdown:
+  nuclear         98.9%   38.78 Mb  (8,286 contigs)
+  organelle        0.6%    0.24 Mb  (7 contigs)
+  remaining        0.5%    0.20 Mb  (62 contigs)
+
+Classification Reason Breakdown:
+  nuclear      no_hit              50.9%   19.96 Mb  (5,222 contigs)
+  nuclear      diamond_plant       48.0%   18.82 Mb  (3,064 contigs)
+  organelle    Chloroplast          0.5%    0.18 Mb  (3 contigs)
+  organelle    Mitochondrion        0.2%    0.06 Mb  (4 contigs)
+  remaining    diamond_nonplant     0.5%    0.19 Mb  (54 contigs)
+  remaining    contam_ref           0.0%    0.01 Mb  (8 contigs)

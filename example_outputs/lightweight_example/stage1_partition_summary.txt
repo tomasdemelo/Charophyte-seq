@@ -1,0 +1,9 @@
+Stage 1 Contig Partition Summary
+================================
+Total Contigs Verified: 8,355 (39,222,328 bp / 39.222 Mb)
+
+Partition             Contigs     Total bp       Mb  Share%      N50    L50    wGC%   medDep  MappedReads
+nuclear_clean           8,286   38,777,830   38.778  98.87%    6,156  1,924  48.82%    33.2x    4,490,612
+organelle                   7      240,939    0.241   0.61%  146,133      1  27.74%  3111.5x      801,114
+remaining                  62      203,559    0.204   0.52%    4,742     14  52.62%    16.4x       14,424
+TOTAL                   8,355   39,222,328   39.222 100.00%    6,178  1,922  48.72%    33.2x    5,306,150

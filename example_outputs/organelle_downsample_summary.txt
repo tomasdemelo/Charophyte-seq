@@ -1,0 +1,14 @@
+Nitellopsis obtusa — Organelle Read Downsampling Summary
+========================================================
+Target depth: 150x | Selection priority: longest reads first, ONT Phred mean Q-score tie-breaker | min_aln_frac=0.50
+
+[cpDNA] Reference: 191,757 bp | Raw: 550,617 reads (482.82 Mb, 2517.9x)
+  Downsampled: 2,403 reads | 28.77 Mb | Achieved depth: 150.0x (cut >= 8280 bp)
+  Length range: 8,280 – 46,525 bp (median 10,472 bp) | Mean Q: 21.99 (min 10.02, max 30.58)
+  Outputs: <coassembly_workdir>/organelle_150x/cpDNA_150x.fastq , <coassembly_workdir>/organelle_150x/cpDNA_150x.fasta
+
+[mtDNA] Reference: 60,236 bp | Raw: 153,410 reads (183.12 Mb, 3040.0x)
+  Downsampled: 521 reads | 9.05 Mb | Achieved depth: 150.2x (cut >= 12786 bp)
+  Length range: 12,786 – 59,425 bp (median 15,729 bp) | Mean Q: 20.84 (min 10.06, max 27.07)
+  Outputs: <coassembly_workdir>/organelle_150x/mtDNA_150x.fastq , <coassembly_workdir>/organelle_150x/mtDNA_150x.fasta
+

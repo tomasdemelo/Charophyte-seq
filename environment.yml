@@ -1,0 +1,25 @@
+name: nitellopsis_skim
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - r-base>=4.2
+  - r-data.table
+  - r-dplyr
+  - r-ggplot2
+  - r-patchwork
+  - r-scales
+  - r-ape
+  - r-jsonlite
+  - minimap2
+  - samtools
+  - bcftools
+  - mafft
+  - blast
+  - flye
+  - medaka
+  - cutadapt
+  - chopper
+  - diamond
+  - nanoplot

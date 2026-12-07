@@ -1,0 +1,26 @@
+Nitellopsis obtusa — Stage 1 Read-Level Partition Summary
+========================================================
+Source FASTQ: <coassembly_workdir>/r1_r2_extended.fastq (5,351,317 reads | 6,229,144,870 bp / 6.229 Gb)
+Duplicate FASTQ IDs: 0 | Duplicate org BAM IDs: 0
+
+1. Mutually Exclusive Read Classification
+-----------------------------------------
+Bucket                         Reads   %Reads        Total bp      Gb   %Bases  MeanLen  ReadN50
+nuclear_all (output)       4,627,984   86.48%   5,508,004,569   5.508   88.42%   1190.2    2,363
+  ├─ nuclear_mapped        3,204,315   59.88%   4,651,288,482   4.651   74.67%   1451.6    2,803
+  └─ nuclear_unassembled   1,423,669   26.60%     856,716,087   0.857   13.75%    601.8      749
+organelle (output)           706,573   13.20%     696,114,979   0.696   11.18%    985.2    1,901
+residual_nonplant (excl)      16,760    0.31%      25,025,322   0.025    0.40%   1493.2    2,830
+
+2. Organelle Breakdown & Candidate NUMT/NUPT Overlap
+----------------------------------------------------
+Organelle reads primary to MW556321.1 (cpDNA): 544,433
+Organelle reads primary to MW556320.1 (mtDNA): 162,105
+Organelle reads mapped only to organelle contigs: 35
+Nuclear-mapped reads with secondary/reference organelle homology (retained in nuclear): 68,069
+
+3. Output FASTA Files (SanDisk-TDM)
+-----------------------------------
+nuclear_all_reads.fasta:    <coassembly_workdir>/stage1_partition/nuclear_all_reads.fasta (4,627,984 reads)
+nuclear_mapped_reads.fasta: <coassembly_workdir>/stage1_partition/nuclear_mapped_reads.fasta (3,204,315 reads)
+organelle_reads.fasta:      <coassembly_workdir>/stage1_partition/organelle_reads.fasta (706,573 reads)

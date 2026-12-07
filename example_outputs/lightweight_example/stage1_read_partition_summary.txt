@@ -1,0 +1,16 @@
+Stage 1 Read-Level Partition Summary
+====================================
+Extended FASTQ: r1_r2_extended.fastq (5,351,317 reads)
+Total Accounted Reads (host + pooled remaining): 5,351,317 reads | 6,229,144,870 bp / 6.229 Gb
+
+Bucket                           Reads   %Reads        Total bp      Gb   %Bases  MeanLen  ReadN50
+nuclear_all (output)         4,636,071   86.63%   5,519,762,322   5.520   88.61%   1190.6    2,363
+  nuclear_mapped             3,212,402   60.03%   4,663,046,235   4.663   74.86%   1451.6    2,803
+  nuclear_unassembled        1,423,669   26.60%     856,716,087   0.857   13.75%    601.8      749
+organelle (output)             706,573   13.20%     696,114,979   0.696   11.18%    985.2    1,901
+remaining_total (output)         8,673    0.16%      13,267,569   0.013    0.21%   1529.8    2,908
+  remaining_postasm              8,673    0.16%      13,267,569   0.013    0.21%   1529.8    2,908
+
+Organelle reads primary to cpDNA: 544,433 | mtDNA: 162,105 | contig-only: 35
+Nuclear-mapped reads also sharing organelle homology (retained in nuclear): 69,044
+Pooled remaining outputs: stage1_partition/remaining_reads.fasta, stage1_partition/remaining_reads.fastq.gz

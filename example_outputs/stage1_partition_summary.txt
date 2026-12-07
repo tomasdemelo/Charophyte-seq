@@ -1,0 +1,27 @@
+Nitellopsis obtusa — Nuclear Genome Skim Stage 1 Partition Summary
+==================================================================
+Source FASTA: <coassembly_workdir>/assembly_output/r1_r2_extended/polished_assembly.fasta
+Source Table: <results_dir>/coasm_contigs_annotated.tsv
+Total Contigs Verified: 8,355 (39,222,328 bp / 39.222 Mb)
+
+1. Compartment Partition Breakdown
+----------------------------------
+Partition             Contigs     Total bp       Mb  Share%      N50    L50    Max bp    wGC%  medGC%  IQR_GC   medDep  wMeanDep  MappedReads
+nuclear_clean           8,280   38,748,368   38.748  98.79%    6,152  1,923   112,791  48.83%  48.31%   4.89%    33.2x    102.3x    4,479,673
+organelle                   7      240,939    0.241   0.61%  146,133      1   146,133  27.74%  39.87%   9.32%  3111.5x   2736.5x      801,114
+residual_nonplant          68      233,021    0.233   0.59%    4,592     14    17,877  51.15%  52.09%   7.74%    28.8x     93.8x       25,363
+TOTAL                   8,355   39,222,328   39.222 100.00%    6,178  1,922   146,133  48.72%  48.31%   4.91%    33.2x    118.4x    5,306,150
+
+2. Clean Nuclear Coding Category Breakdown
+------------------------------------------
+Coding Category           Contigs     Total bp       Mb    Nuc%  medGC%   medDep
+Non-coding / Repeat         5,283   20,201,110   20.201  52.13%  47.58%    29.1x
+Retrotransposon / TE        1,724   12,452,809   12.453  32.14%  49.56%    48.6x
+Named Plant Gene              728    3,541,683    3.542   9.14%  49.48%    34.9x
+Uncharacterized Plant         456    2,134,609    2.135   5.51%  51.66%    36.4x
+Core Histone                   89      418,157    0.418   1.08%  53.79%    57.5x
+
+3. Output Locations
+-------------------
+SanDisk-TDM folder: <coassembly_workdir>/stage1_partition
+Workspace folder:   <results_dir>/stage1_partition
