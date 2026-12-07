@@ -43,7 +43,7 @@ cd Charophyte-seq
 
 # Create & activate environment
 mamba env create -f environment.yml
-conda activate nitellopsis_skim
+conda activate charophyte-seq
 
 # Download lightweight plant-vs-nonplant DIAMOND DB (~115 MB total; add --with-dreissena if needed)
 Rscript scripts/01_setup_db.R -d ./databases -t 8
