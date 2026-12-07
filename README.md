@@ -34,12 +34,12 @@ Charophyte-seq/
 │   ├── sample_*_500.fasta.gz              # 500-read samples (nuclear_all, nuclear_mapped, organelle)
 │   ├── coasm_summary.txt / organelle_downsample_summary.txt / stage1_*_summary.txt
 │   └── lightweight_example/               # Real Run 1+2 co-assembly run using plant_vs_nonplant.dmnd (1.1 MB)
-├── references/                            # Bundled organelle, Lambda DCS & epiphyte references (< 28 MB)
+├── references/                            # Bundled organelle, Lambda DCS & decontamination references (< 30 MB)
 │   ├── Nitellopsis_obtusa_chloroplast_MW556321.1.fasta
 │   ├── Nitellopsis_obtusa_mitochondrion_MW556320.1.fasta
 │   ├── lambda_phage_NC_001416.1.fasta
 │   ├── annotations/                       # GenBank cpDNA & mtDNA feature tables (.ft)
-│   └── decontamination/                   # 14 epiphyte genomes + Run 1 contam bundle (27 MB), manifest, catalog
+│   └── decontamination/                   # Epiphyte+Run1 bundle (27 MB), 228-taxa FASTA (2.1 MB), Read Until TOML, manifest, catalog
 ├── tests/
 │   └── test_helpers.R                     # Unit tests for scripts/helpers.R
 └── scripts/                               # 5-script R suite (~1,370 lines total)
