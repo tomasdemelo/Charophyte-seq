@@ -4,6 +4,8 @@
 
 A compact 5-script R pipeline for extracting nuclear and organellar DNA from charophytes and pooling all remaining non-host reads. Developed for *Nitellopsis obtusa* using sequencing data provided by **Angel (Xin yi) Su** of the [CLEAR Lab at Ontario Tech University](https://kirkwoodlab.weebly.com).
 
+> **New to the command line?** [Don't know where to start?](GETTING_STARTED.md) — Step-by-step Terminal setup guide for Windows (WSL2) and macOS.
+
 Oxford Nanopore pipeline to go from raw basecalled ONT reads through lightweight decontamination, long- then short-read Flye + Medaka assembly, 3-way contig sorting (`nuclear`, `organelle`, `remaining`), and partitioning into mutually exclusive host read FASTAs plus a pooled non-host read set:
 
 1. **`nuclear_all_reads.fasta`** — All clean nuclear-associated reads (`nuclear_mapped` + unassembled low-copy nuclear reads; organelles and `remaining` excluded).
@@ -19,6 +21,7 @@ Oxford Nanopore pipeline to go from raw basecalled ONT reads through lightweight
 Charophyte-seq/
 ├── LICENSE
 ├── README.md
+├── GETTING_STARTED.md                     # Beginner Terminal setup guide (macOS & Windows WSL2)
 ├── .gitignore
 ├── environment.yml
 ├── example_outputs/                       # Compressed Run 1+2 outputs (< 50 MB)
