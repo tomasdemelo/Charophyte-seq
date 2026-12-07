@@ -1,0 +1,229 @@
+taxid	scientific_name	rank	domain	phylum	genus	kraken_cumulative_reads	kraken_direct_reads	kraken_read_percentage	primary_accession	fasta_filename	category
+2033033	Aeromonas sp. CU5	S	Bacteria	Pseudomonadota	Aeromonas	180	180	0.0	GCA_002844885.1	2033033_Aeromonas_sp_CU5.fasta	Bacterial_Contaminant
+647	Aeromonas sp.	S	Bacteria	Pseudomonadota	Aeromonas	1	1	0.0	NCBI:txid647	647_Aeromonas_sp.fasta	Bacterial_Contaminant
+2778053	Aeromonas sp. FDAARGOS 1404	S	Bacteria	Pseudomonadota	Aeromonas	1	1	0.0	NCBI:txid2778053	2778053_Aeromonas_sp_FDAARGOS_1404.fasta	Bacterial_Contaminant
+2778068	Aeromonas sp. FDAARGOS 1419	S	Bacteria	Pseudomonadota	Aeromonas	1	1	0.0	NCBI:txid2778068	2778068_Aeromonas_sp_FDAARGOS_1419.fasta	Bacterial_Contaminant
+2778066	Aeromonas sp. FDAARGOS 1417	S	Bacteria	Pseudomonadota	Aeromonas	1	1	0.0	NCBI:txid2778066	2778066_Aeromonas_sp_FDAARGOS_1417.fasta	Bacterial_Contaminant
+1636609	Aeromonas sp. ASNIH4	S	Bacteria	Pseudomonadota	Aeromonas	1	1	0.0	NCBI:txid1636609	1636609_Aeromonas_sp_ASNIH4.fasta	Bacterial_Contaminant
+2778060	Aeromonas sp. FDAARGOS 1411	S	Bacteria	Pseudomonadota	Aeromonas	1	1	0.0	NCBI:txid2778060	2778060_Aeromonas_sp_FDAARGOS_1411.fasta	Bacterial_Contaminant
+2778054	Aeromonas sp. FDAARGOS 1405	S	Bacteria	Pseudomonadota	Aeromonas	1	1	0.0	NCBI:txid2778054	2778054_Aeromonas_sp_FDAARGOS_1405.fasta	Bacterial_Contaminant
+654	Aeromonas veronii	S	Bacteria	Pseudomonadota	Aeromonas	127	125	0.0	GCF_000204115.1	654_Aeromonas_veronii.fasta	Bacterial_Contaminant
+998088	Aeromonas veronii B565	S1	Bacteria	Pseudomonadota	Aeromonas	2	2	0.0	NCBI:txid998088	998088_Aeromonas_veronii_B565.fasta	Bacterial_Contaminant
+645	Aeromonas salmonicida	S	Bacteria	Pseudomonadota	Aeromonas	60	55	0.0	GCF_000196395.1	645_Aeromonas_salmonicida.fasta	Bacterial_Contaminant
+29491	Aeromonas salmonicida subsp. salmonicida	S1	Bacteria	Pseudomonadota	Aeromonas	5	5	0.0	NCBI:txid29491	29491_Aeromonas_salmonicida_subsp_salmonicida.fasta	Bacterial_Contaminant
+70856	Aeromonas popoffii	S	Bacteria	Pseudomonadota	Aeromonas	12	12	0.0	GCF_003698285.1	70856_Aeromonas_popoffii.fasta	Bacterial_Contaminant
+644	Aeromonas hydrophila	S	Bacteria	Pseudomonadota	Aeromonas	11	11	0.0	GCF_000014805.1	644_Aeromonas_hydrophila.fasta	Bacterial_Contaminant
+648794	Aeromonas rivuli	S	Bacteria	Pseudomonadota	Aeromonas	7	7	0.0	GCF_000735395.1	648794_Aeromonas_rivuli.fasta	Bacterial_Contaminant
+656	Aeromonas allosaccharophila	S	Bacteria	Pseudomonadota	Aeromonas	6	6	0.0	GCF_000735375.1	656_Aeromonas_allosaccharophila.fasta	Bacterial_Contaminant
+73010	Aeromonas encheleia	S	Bacteria	Pseudomonadota	Aeromonas	5	5	0.0	NCBI:txid73010	73010_Aeromonas_encheleia.fasta	Bacterial_Contaminant
+648	Aeromonas caviae	S	Bacteria	Pseudomonadota	Aeromonas	4	4	0.0	NCBI:txid648	648_Aeromonas_caviae.fasta	Bacterial_Contaminant
+650	Aeromonas jandaei	S	Bacteria	Pseudomonadota	Aeromonas	1	1	0.0	NCBI:txid650	650_Aeromonas_jandaei.fasta	Bacterial_Contaminant
+651	Aeromonas media	S	Bacteria	Pseudomonadota	Aeromonas	1	1	0.0	NCBI:txid651	651_Aeromonas_media.fasta	Bacterial_Contaminant
+105751	Aeromonas bestiarum	S	Bacteria	Pseudomonadota	Aeromonas	1	1	0.0	NCBI:txid105751	105751_Aeromonas_bestiarum.fasta	Bacterial_Contaminant
+196024	Aeromonas dhakensis	S	Bacteria	Pseudomonadota	Aeromonas	1	1	0.0	NCBI:txid196024	196024_Aeromonas_dhakensis.fasta	Bacterial_Contaminant
+218936	Aeromonas simiae	S	Bacteria	Pseudomonadota	Aeromonas	1	1	0.0	NCBI:txid218936	218936_Aeromonas_simiae.fasta	Bacterial_Contaminant
+2994661	Pseudomonas sp. SL4(2022)	S	Bacteria	Pseudomonadota	Pseudomonas	456	456	0.01	GCA_026219455.1	2994661_Pseudomonas_sp_SL4_2022.fasta	Bacterial_Contaminant
+3235110	Pseudomonas sp. B21128	S	Bacteria	Pseudomonadota	Pseudomonas	6	6	0.0	GCA_036496665.1	3235110_Pseudomonas_sp_B21128.fasta	Bacterial_Contaminant
+2054914	Pseudomonas sp. 02C 26	S	Bacteria	Pseudomonadota	Pseudomonas	1	1	0.0	NCBI:txid2054914	2054914_Pseudomonas_sp_02C_26.fasta	Bacterial_Contaminant
+3399573	Pseudomonas sp. NFX183	S	Bacteria	Pseudomonadota	Pseudomonas	1	1	0.0	NCBI:txid3399573	3399573_Pseudomonas_sp_NFX183.fasta	Bacterial_Contaminant
+3074146	Pseudomonas sp. SG20056	S	Bacteria	Pseudomonadota	Pseudomonas	1	1	0.0	NCBI:txid3074146	3074146_Pseudomonas_sp_SG20056.fasta	Bacterial_Contaminant
+2898441	Pseudomonas sp. J452	S	Bacteria	Pseudomonadota	Pseudomonas	1	1	0.0	NCBI:txid2898441	2898441_Pseudomonas_sp_J452.fasta	Bacterial_Contaminant
+1148509	Pseudomonas prosekii	S	Bacteria	Pseudomonadota	Pseudomonas	18	18	0.0	GCF_000724785.1	1148509_Pseudomonas_prosekii.fasta	Bacterial_Contaminant
+294	Pseudomonas fluorescens	S	Bacteria	Pseudomonadota	Pseudomonas	6	6	0.0	GCF_000007805.1	294_Pseudomonas_fluorescens.fasta	Bacterial_Contaminant
+298	Pseudomonas marginalis	S	Bacteria	Pseudomonadota	Pseudomonas	3	3	0.0	NCBI:txid298	298_Pseudomonas_marginalis.fasta	Bacterial_Contaminant
+129817	Pseudomonas brenneri	S	Bacteria	Pseudomonadota	Pseudomonas	2	2	0.0	NCBI:txid129817	129817_Pseudomonas_brenneri.fasta	Bacterial_Contaminant
+47883	Pseudomonas synxantha	S	Bacteria	Pseudomonadota	Pseudomonas	1	1	0.0	NCBI:txid47883	47883_Pseudomonas_synxantha.fasta	Bacterial_Contaminant
+198620	Pseudomonas koreensis	S	Bacteria	Pseudomonadota	Pseudomonas	1	1	0.0	NCBI:txid198620	198620_Pseudomonas_koreensis.fasta	Bacterial_Contaminant
+76760	Pseudomonas rhodesiae	S	Bacteria	Pseudomonadota	Pseudomonas	1	1	0.0	NCBI:txid76760	76760_Pseudomonas_rhodesiae.fasta	Bacterial_Contaminant
+2762577	Pseudomonas kielensis	S	Bacteria	Pseudomonadota	Pseudomonas	2	2	0.0	NCBI:txid2762577	2762577_Pseudomonas_kielensis.fasta	Bacterial_Contaminant
+2745494	Pseudomonas shirazensis	S	Bacteria	Pseudomonadota	Pseudomonas	2	2	0.0	NCBI:txid2745494	2745494_Pseudomonas_shirazensis.fasta	Bacterial_Contaminant
+1605838	Pseudomonas coleopterorum	S	Bacteria	Pseudomonadota	Pseudomonas	2	2	0.0	NCBI:txid1605838	1605838_Pseudomonas_coleopterorum.fasta	Bacterial_Contaminant
+287	Pseudomonas aeruginosa	S	Bacteria	Pseudomonadota	Pseudomonas	2	2	0.0	NCBI:txid287	287_Pseudomonas_aeruginosa.fasta	Bacterial_Contaminant
+2565368	Pseudomonas atacamensis	S	Bacteria	Pseudomonadota	Pseudomonas	1	1	0.0	NCBI:txid2565368	2565368_Pseudomonas_atacamensis.fasta	Bacterial_Contaminant
+1880678	Pseudomonas sivasensis	S	Bacteria	Pseudomonadota	Pseudomonas	1	1	0.0	NCBI:txid1880678	1880678_Pseudomonas_sivasensis.fasta	Bacterial_Contaminant
+321846	Pseudomonas simiae	S	Bacteria	Pseudomonadota	Pseudomonas	1	1	0.0	NCBI:txid321846	321846_Pseudomonas_simiae.fasta	Bacterial_Contaminant
+244566	Pseudomonas lurida	S	Bacteria	Pseudomonadota	Pseudomonas	1	1	0.0	NCBI:txid244566	244566_Pseudomonas_lurida.fasta	Bacterial_Contaminant
+317	Pseudomonas syringae	S	Bacteria	Pseudomonadota	Pseudomonas	1	0	0.0	NCBI:txid317	317_Pseudomonas_syringae.fasta	Bacterial_Contaminant
+1357289	Pseudomonas syringae USA011	S1	Bacteria	Pseudomonadota	Pseudomonas	1	1	0.0	NCBI:txid1357289	1357289_Pseudomonas_syringae_USA011.fasta	Bacterial_Contaminant
+303	Pseudomonas putida	S	Bacteria	Pseudomonadota	Pseudomonas	1	1	0.0	NCBI:txid303	303_Pseudomonas_putida.fasta	Bacterial_Contaminant
+43263	Aquipseudomonas alcaligenes	S	Bacteria	Pseudomonadota	Aquipseudomonas	2	2	0.0	NCBI:txid43263	43263_Aquipseudomonas_alcaligenes.fasta	Bacterial_Contaminant
+70863	Shewanella oneidensis	S	Bacteria	Pseudomonadota	Shewanella	13	0	0.0	GCF_000146045.2	70863_Shewanella_oneidensis.fasta	Bacterial_Contaminant
+211586	Shewanella oneidensis MR-1	S1	Bacteria	Pseudomonadota	Shewanella	13	13	0.0	GCF_000146045.2	211586_Shewanella_oneidensis_MR-1.fasta	Bacterial_Contaminant
+2726434	Shewanella oncorhynchi	S	Bacteria	Pseudomonadota	Shewanella	12	12	0.0	GCA_014697925.1	2726434_Shewanella_oncorhynchi.fasta	Bacterial_Contaminant
+62322	Shewanella baltica	S	Bacteria	Pseudomonadota	Shewanella	5	5	0.0	NCBI:txid62322	62322_Shewanella_baltica.fasta	Bacterial_Contaminant
+24	Shewanella putrefaciens	S	Bacteria	Pseudomonadota	Shewanella	4	4	0.0	NCBI:txid24	24_Shewanella_putrefaciens.fasta	Bacterial_Contaminant
+332186	Shewanella xiamenensis	S	Bacteria	Pseudomonadota	Shewanella	1	1	0.0	NCBI:txid332186	332186_Shewanella_xiamenensis.fasta	Bacterial_Contaminant
+314281	Pseudoalteromonas tunicata	S	Bacteria	Pseudomonadota	Pseudoalteromonas	1	1	0.0	NCBI:txid314281	314281_Pseudoalteromonas_tunicata.fasta	Bacterial_Contaminant
+28090	Acinetobacter lwoffii	S	Bacteria	Pseudomonadota	Acinetobacter	5	5	0.0	NCBI:txid28090	28090_Acinetobacter_lwoffii.fasta	Bacterial_Contaminant
+48296	Acinetobacter pittii	S	Bacteria	Pseudomonadota	Acinetobacter	1	1	0.0	NCBI:txid48296	48296_Acinetobacter_pittii.fasta	Bacterial_Contaminant
+40216	Acinetobacter radioresistens	S	Bacteria	Pseudomonadota	Acinetobacter	1	1	0.0	NCBI:txid40216	40216_Acinetobacter_radioresistens.fasta	Bacterial_Contaminant
+3153301	Methylomonas sp. AM2-LC	S	Bacteria	Pseudomonadota	Methylomonas	3	3	0.0	NCBI:txid3153301	3153301_Methylomonas_sp_AM2-LC.fasta	Bacterial_Contaminant
+107637	Methylomonas sp. LW13	S	Bacteria	Pseudomonadota	Methylomonas	2	2	0.0	NCBI:txid107637	107637_Methylomonas_sp_LW13.fasta	Bacterial_Contaminant
+3367743	Methylomonas sp. 2B	S	Bacteria	Pseudomonadota	Methylomonas	2	2	0.0	NCBI:txid3367743	3367743_Methylomonas_sp_2B.fasta	Bacterial_Contaminant
+1727196	Methylomonas sp. DH-1	S	Bacteria	Pseudomonadota	Methylomonas	1	1	0.0	NCBI:txid1727196	1727196_Methylomonas_sp_DH-1.fasta	Bacterial_Contaminant
+2812647	Methylomonas sp. EFPC1	S	Bacteria	Pseudomonadota	Methylomonas	1	1	0.0	NCBI:txid2812647	2812647_Methylomonas_sp_EFPC1.fasta	Bacterial_Contaminant
+421	Methylomonas methanica	S	Bacteria	Pseudomonadota	Methylomonas	2	0	0.0	NCBI:txid421	421_Methylomonas_methanica.fasta	Bacterial_Contaminant
+857087	Methylomonas methanica MC09	S1	Bacteria	Pseudomonadota	Methylomonas	2	2	0.0	NCBI:txid857087	857087_Methylomonas_methanica_MC09.fasta	Bacterial_Contaminant
+1538553	Methylomonas denitrificans	S	Bacteria	Pseudomonadota	Methylomonas	2	2	0.0	NCBI:txid1538553	1538553_Methylomonas_denitrificans.fasta	Bacterial_Contaminant
+2963939	Methylomonas rapida	S	Bacteria	Pseudomonadota	Methylomonas	1	1	0.0	NCBI:txid2963939	2963939_Methylomonas_rapida.fasta	Bacterial_Contaminant
+3058963	Methylomonas montana	S	Bacteria	Pseudomonadota	Methylomonas	1	1	0.0	NCBI:txid3058963	3058963_Methylomonas_montana.fasta	Bacterial_Contaminant
+3377707	Methylotuvimicrobium sp. KM1	S	Bacteria	Pseudomonadota	Methylotuvimicrobium	21	21	0.0	GCA_037145715.1	3377707_Methylotuvimicrobium_sp_KM1.fasta	Bacterial_Contaminant
+271065	Methylotuvimicrobium alcaliphilum	S	Bacteria	Pseudomonadota	Methylotuvimicrobium	1	0	0.0	NCBI:txid271065	271065_Methylotuvimicrobium_alcaliphilum.fasta	Bacterial_Contaminant
+1091494	Methylotuvimicrobium alcaliphilum 20Z	S1	Bacteria	Pseudomonadota	Methylotuvimicrobium	1	1	0.0	NCBI:txid1091494	1091494_Methylotuvimicrobium_alcaliphilum_20Z.fasta	Bacterial_Contaminant
+1763998	Rheinheimera sp. F8	S	Bacteria	Pseudomonadota	Rheinheimera	50	50	0.0	GCA_001646845.1	1763998_Rheinheimera_sp_F8.fasta	Bacterial_Contaminant
+3019969	Rheinheimera sp. MM224	S	Bacteria	Pseudomonadota	Rheinheimera	2	2	0.0	NCBI:txid3019969	3019969_Rheinheimera_sp_MM224.fasta	Bacterial_Contaminant
+3072790	Rheinheimera sp. MMS21-TC3	S	Bacteria	Pseudomonadota	Rheinheimera	1	1	0.0	NCBI:txid3072790	3072790_Rheinheimera_sp_MMS21-TC3.fasta	Bacterial_Contaminant
+2498451	Rheinheimera mangrovi	S	Bacteria	Pseudomonadota	Rheinheimera	1	1	0.0	NCBI:txid2498451	2498451_Rheinheimera_mangrovi.fasta	Bacterial_Contaminant
+1166950	Candidatus Thiodictyon syntrophicum	S	Bacteria	Pseudomonadota	Thiodictyon	1	1	0.0	NCBI:txid1166950	1166950_Candidatus_Thiodictyon_syntrophicum.fasta	Bacterial_Contaminant
+703	Plesiomonas shigelloides	S	Bacteria	Pseudomonadota	Plesiomonas	4	4	0.0	NCBI:txid703	703_Plesiomonas_shigelloides.fasta	Bacterial_Contaminant
+562	Escherichia coli	S	Bacteria	Pseudomonadota	Escherichia	4	0	0.0	NCBI:txid562	562_Escherichia_coli.fasta	Bacterial_Contaminant
+83334	Escherichia coli O157:H7	S1	Bacteria	Pseudomonadota	Escherichia	4	0	0.0	NCBI:txid83334	83334_Escherichia_coli_O157_H7.fasta	Bacterial_Contaminant
+155864	Escherichia coli O157:H7 str. EDL933	S2	Bacteria	Pseudomonadota	Escherichia	4	4	0.0	NCBI:txid155864	155864_Escherichia_coli_O157_H7_str_EDL933.fasta	Bacterial_Contaminant
+546	Citrobacter freundii	S	Bacteria	Pseudomonadota	Citrobacter	2	2	0.0	NCBI:txid546	546_Citrobacter_freundii.fasta	Bacterial_Contaminant
+549	Pantoea agglomerans	S	Bacteria	Pseudomonadota	Pantoea	2	2	0.0	NCBI:txid549	549_Pantoea_agglomerans.fasta	Bacterial_Contaminant
+1821960	Edwardsiella anguillarum	S	Bacteria	Pseudomonadota	Edwardsiella	4	4	0.0	NCBI:txid1821960	1821960_Edwardsiella_anguillarum.fasta	Bacterial_Contaminant
+29447	Xanthomonas albilineans	S	Bacteria	Pseudomonadota	Xanthomonas	3	3	0.0	NCBI:txid29447	29447_Xanthomonas_albilineans.fasta	Bacterial_Contaminant
+454662	Cellvibrio sp. KY-YJ-3	S	Bacteria	Pseudomonadota	Cellvibrio	1	1	0.0	NCBI:txid454662	454662_Cellvibrio_sp_KY-YJ-3.fasta	Bacterial_Contaminant
+3066237	Rickettsiella endosymbiont of Litargus connexus	S	Bacteria	Pseudomonadota	Rickettsiella	1	1	0.0	NCBI:txid3066237	3066237_Rickettsiella_endosymbiont_of_Litargus_connexus.fasta	Bacterial_Contaminant
+747	Pasteurella multocida	S	Bacteria	Pseudomonadota	Pasteurella	1	1	0.0	NCBI:txid747	747_Pasteurella_multocida.fasta	Bacterial_Contaminant
+676	Vibrio fluvialis	S	Bacteria	Pseudomonadota	Vibrio	1	1	0.0	NCBI:txid676	676_Vibrio_fluvialis.fasta	Bacterial_Contaminant
+2753607	Rhizobacter sp. AJA081-3	S	Bacteria	Pseudomonadota	Rhizobacter	209	209	0.0	GCA_014216765.1	2753607_Rhizobacter_sp_AJA081-3.fasta	Bacterial_Contaminant
+2978127	Aquabacterium sp. OR-4	S	Bacteria	Pseudomonadota	Aquabacterium	1	1	0.0	NCBI:txid2978127	2978127_Aquabacterium_sp_OR-4.fasta	Bacterial_Contaminant
+391953	Aquincola tertiaricarbonis	S	Bacteria	Pseudomonadota	Aquincola	99	99	0.0	GCF_000164675.2	391953_Aquincola_tertiaricarbonis.fasta	Bacterial_Contaminant
+1430884	Methylibium sp. T29	S	Bacteria	Pseudomonadota	Methylibium	6	6	0.0	GCA_000518785.1	1430884_Methylibium_sp_T29.fasta	Bacterial_Contaminant
+105560	Methylibium petroleiphilum	S	Bacteria	Pseudomonadota	Methylibium	8	0	0.0	GCF_000017045.1	105560_Methylibium_petroleiphilum.fasta	Bacterial_Contaminant
+420662	Methylibium petroleiphilum PM1	S1	Bacteria	Pseudomonadota	Methylibium	8	8	0.0	GCF_000017045.1	420662_Methylibium_petroleiphilum_PM1.fasta	Bacterial_Contaminant
+2070761	Kinneretia aquatilis	S	Bacteria	Pseudomonadota	Roseateles	10	10	0.0	GCF_003015295.1	2070761_Kinneretia_aquatilis.fasta	Bacterial_Contaminant
+1768242	Paucibacter sp. KCTC 42545	S	Bacteria	Pseudomonadota	Roseateles	1	1	0.0	NCBI:txid1768242	1768242_Paucibacter_sp_KCTC_42545.fasta	Bacterial_Contaminant
+34029	Leptothrix cholodnii	S	Bacteria	Pseudomonadota	Leptothrix	3	0	0.0	NCBI:txid34029	34029_Leptothrix_cholodnii.fasta	Bacterial_Contaminant
+395495	Leptothrix cholodnii SP-6	S1	Bacteria	Pseudomonadota	Leptothrix	3	3	0.0	NCBI:txid395495	395495_Leptothrix_cholodnii_SP-6.fasta	Bacterial_Contaminant
+3394349	Variovorax sp. SCN45	S	Bacteria	Pseudomonadota	Variovorax	3	3	0.0	NCBI:txid3394349	3394349_Variovorax_sp_SCN45.fasta	Bacterial_Contaminant
+207745	Variovorax sp. WDL1	S	Bacteria	Pseudomonadota	Variovorax	1	1	0.0	NCBI:txid207745	207745_Variovorax_sp_WDL1.fasta	Bacterial_Contaminant
+2716225	Hydrogenophaga crocea	S	Bacteria	Pseudomonadota	Hydrogenophaga	1	1	0.0	NCBI:txid2716225	2716225_Hydrogenophaga_crocea.fasta	Bacterial_Contaminant
+1858609	Acidovorax sp. T1	S	Bacteria	Pseudomonadota	Acidovorax	1	1	0.0	NCBI:txid1858609	1858609_Acidovorax_sp_T1.fasta	Bacterial_Contaminant
+2478662	Acidovorax sp. 1608163	S	Bacteria	Pseudomonadota	Acidovorax	1	1	0.0	NCBI:txid2478662	2478662_Acidovorax_sp_1608163.fasta	Bacterial_Contaminant
+80878	Acidovorax temperans	S	Bacteria	Pseudomonadota	Acidovorax	1	1	0.0	NCBI:txid80878	80878_Acidovorax_temperans.fasta	Bacterial_Contaminant
+3036128	Diaphorobacter limosus	S	Bacteria	Pseudomonadota	Diaphorobacter	1	1	0.0	NCBI:txid3036128	3036128_Diaphorobacter_limosus.fasta	Bacterial_Contaminant
+3046670	Comamonas resistens	S	Bacteria	Pseudomonadota	Comamonas	1	1	0.0	NCBI:txid3046670	3046670_Comamonas_resistens.fasta	Bacterial_Contaminant
+81479	Rhodoferax antarcticus	S	Bacteria	Pseudomonadota	Rhodoferax	1	1	0.0	NCBI:txid81479	81479_Rhodoferax_antarcticus.fasta	Bacterial_Contaminant
+1844971	Curvibacter sp. AEP1-3	S	Bacteria	Pseudomonadota	Curvibacter	1	1	0.0	NCBI:txid1844971	1844971_Curvibacter_sp_AEP1-3.fasta	Bacterial_Contaminant
+2955208	Polynucleobacter sp. UK-FUSCHL-C3	S	Bacteria	Pseudomonadota	Polynucleobacter	4	4	0.0	NCBI:txid2955208	2955208_Polynucleobacter_sp_UK-FUSCHL-C3.fasta	Bacterial_Contaminant
+148447	Paraburkholderia phymatum	S	Bacteria	Pseudomonadota	Paraburkholderia	1	0	0.0	NCBI:txid148447	148447_Paraburkholderia_phymatum.fasta	Bacterial_Contaminant
+391038	Paraburkholderia phymatum STM815	S1	Bacteria	Pseudomonadota	Paraburkholderia	1	1	0.0	NCBI:txid391038	391038_Paraburkholderia_phymatum_STM815.fasta	Bacterial_Contaminant
+1707785	Massilia sp. WG5	S	Bacteria	Pseudomonadota	Massilia	1	1	0.0	NCBI:txid1707785	1707785_Massilia_sp_WG5.fasta	Bacterial_Contaminant
+2739061	Deefgea piscis	S	Bacteria	Pseudomonadota	Deefgea	41	41	0.0	GCA_013393995.1	2739061_Deefgea_piscis.fasta	Bacterial_Contaminant
+2865840	Deefgea tanakiae	S	Bacteria	Pseudomonadota	Deefgea	6	6	0.0	NCBI:txid2865840	2865840_Deefgea_tanakiae.fasta	Bacterial_Contaminant
+76259	Ferribacterium limneticum	S	Bacteria	Pseudomonadota	Ferribacterium	5	5	0.0	NCBI:txid76259	76259_Ferribacterium_limneticum.fasta	Bacterial_Contaminant
+3142262	Thauera sp. JM12B12	S	Bacteria	Pseudomonadota	Thauera	2	2	0.0	NCBI:txid3142262	3142262_Thauera_sp_JM12B12.fasta	Bacterial_Contaminant
+2588536	Candidatus Methylopumilus universalis	S	Bacteria	Pseudomonadota	Candidatus Methylopumilus	7	7	0.0	GCA_008331785.1	2588536_Candidatus_Methylopumilus_universalis.fasta	Bacterial_Contaminant
+261292	Nitrosomonas sp. Is79A3	S	Bacteria	Pseudomonadota	Nitrosomonas	1	1	0.0	NCBI:txid261292	261292_Nitrosomonas_sp_Is79A3.fasta	Bacterial_Contaminant
+327160	Candidatus Accumulibacter phosphatis	S	Bacteria	Pseudomonadota	Candidatus Accumulibacter	2	2	0.0	NCBI:txid327160	327160_Candidatus_Accumulibacter_phosphatis.fasta	Bacterial_Contaminant
+392610	Sphingorhabdus lacus	S	Bacteria	Pseudomonadota	Sphingorhabdus	115	115	0.0	GCF_001552555.1	392610_Sphingorhabdus_lacus.fasta	Bacterial_Contaminant
+185951	Sphingomonas aerolata	S	Bacteria	Pseudomonadota	Sphingomonas	2	2	0.0	NCBI:txid185951	185951_Sphingomonas_aerolata.fasta	Bacterial_Contaminant
+33050	Sphingopyxis macrogoltabida	S	Bacteria	Pseudomonadota	Sphingopyxis	1	1	0.0	NCBI:txid33050	33050_Sphingopyxis_macrogoltabida.fasta	Bacterial_Contaminant
+1042	Erythrobacter sp.	S	Bacteria	Pseudomonadota	Erythrobacter	1	1	0.0	NCBI:txid1042	1042_Erythrobacter_sp.fasta	Bacterial_Contaminant
+3108391	Altererythrobacter sp. H2	S	Bacteria	Pseudomonadota	Altererythrobacter	1	1	0.0	NCBI:txid3108391	3108391_Altererythrobacter_sp_H2.fasta	Bacterial_Contaminant
+1842539	Bosea sp. RAC05	S	Bacteria	Pseudomonadota	Bosea	2	2	0.0	NCBI:txid1842539	1842539_Bosea_sp_RAC05.fasta	Bacterial_Contaminant
+1871050	Bosea sp. (in: a-proteobacteria)	S	Bacteria	Pseudomonadota	Bosea	1	1	0.0	NCBI:txid1871050	1871050_Bosea_sp_in_a-proteobacteria.fasta	Bacterial_Contaminant
+925818	Methylobacterium sp. AMS5	S	Bacteria	Pseudomonadota	Methylobacterium	1	1	0.0	NCBI:txid925818	925818_Methylobacterium_sp_AMS5.fasta	Bacterial_Contaminant
+988779	Candidatus Megaera polyxenophila	S	Bacteria	Pseudomonadota	Candidatus Megaera	62	62	0.0	GCA_001941645.1	988779_Candidatus_Megaera_polyxenophila.fasta	Bacterial_Contaminant
+2570586	Candidatus Bandiella numerosa	S	Bacteria	Pseudomonadota	Candidatus Bandiella	11	11	0.0	GCA_008398155.1	2570586_Candidatus_Bandiella_numerosa.fasta	Bacterial_Contaminant
+2494374	Tabrizicola piscis	S	Bacteria	Pseudomonadota	Tabrizicola	3	3	0.0	NCBI:txid2494374	2494374_Tabrizicola_piscis.fasta	Bacterial_Contaminant
+2807096	Neotabrizicola shimadae	S	Bacteria	Pseudomonadota	Neotabrizicola	3	3	0.0	NCBI:txid2807096	2807096_Neotabrizicola_shimadae.fasta	Bacterial_Contaminant
+2169400	Paragemmobacter aquarius	S	Bacteria	Pseudomonadota	Paragemmobacter	1	1	0.0	NCBI:txid2169400	2169400_Paragemmobacter_aquarius.fasta	Bacterial_Contaminant
+43057	Cereibacter azotoformans	S	Bacteria	Pseudomonadota	Cereibacter	1	1	0.0	NCBI:txid43057	43057_Cereibacter_azotoformans.fasta	Bacterial_Contaminant
+155892	Caulobacter vibrioides	S	Bacteria	Pseudomonadota	Caulobacter	6	6	0.0	NCBI:txid155892	155892_Caulobacter_vibrioides.fasta	Bacterial_Contaminant
+69395	Caulobacter henricii	S	Bacteria	Pseudomonadota	Caulobacter	1	1	0.0	NCBI:txid69395	69395_Caulobacter_henricii.fasta	Bacterial_Contaminant
+78587	Asticcacaulis excentricus	S	Bacteria	Pseudomonadota	Asticcacaulis	2	1	0.0	NCBI:txid78587	78587_Asticcacaulis_excentricus.fasta	Bacterial_Contaminant
+573065	Asticcacaulis excentricus CB 48	S1	Bacteria	Pseudomonadota	Asticcacaulis	1	1	0.0	NCBI:txid573065	573065_Asticcacaulis_excentricus_CB_48.fasta	Bacterial_Contaminant
+1750527	Roseomonas fluvialis	S	Bacteria	Pseudomonadota	Roseomonas	5	5	0.0	NCBI:txid1750527	1750527_Roseomonas_fluvialis.fasta	Bacterial_Contaminant
+1612173	Niveispirillum cyanobacteriorum	S	Bacteria	Pseudomonadota	Niveispirillum	1	1	0.0	NCBI:txid1612173	1612173_Niveispirillum_cyanobacteriorum.fasta	Bacterial_Contaminant
+1759059	Candidatus Viadribacter manganicus	S	Bacteria	Pseudomonadota	Candidatus Viadribacter	1	1	0.0	NCBI:txid1759059	1759059_Candidatus_Viadribacter_manganicus.fasta	Bacterial_Contaminant
+2845819	Flavobacterium sp. CECT 9288	S	Bacteria	Bacteroidota	Flavobacterium	3	3	0.0	NCBI:txid2845819	2845819_Flavobacterium_sp_CECT_9288.fasta	Bacterial_Contaminant
+3400345	Flavobacterium sp. RS13.1	S	Bacteria	Bacteroidota	Flavobacterium	3	3	0.0	NCBI:txid3400345	3400345_Flavobacterium_sp_RS13_1.fasta	Bacterial_Contaminant
+3059026	Flavobacterium sp. ZE23DGlu08	S	Bacteria	Bacteroidota	Flavobacterium	2	2	0.0	NCBI:txid3059026	3059026_Flavobacterium_sp_ZE23DGlu08.fasta	Bacterial_Contaminant
+2871165	Flavobacterium sp. CHNK8	S	Bacteria	Bacteroidota	Flavobacterium	1	1	0.0	NCBI:txid2871165	2871165_Flavobacterium_sp_CHNK8.fasta	Bacterial_Contaminant
+1179672	Flavobacterium sp. KBS0721	S	Bacteria	Bacteroidota	Flavobacterium	1	1	0.0	NCBI:txid1179672	1179672_Flavobacterium_sp_KBS0721.fasta	Bacterial_Contaminant
+29533	Flavobacterium pectinovorum	S	Bacteria	Bacteroidota	Flavobacterium	1	1	0.0	NCBI:txid29533	29533_Flavobacterium_pectinovorum.fasta	Bacterial_Contaminant
+1017	Capnocytophaga gingivalis	S	Bacteria	Bacteroidota	Capnocytophaga	2	2	0.0	NCBI:txid1017	1017_Capnocytophaga_gingivalis.fasta	Bacterial_Contaminant
+1622118	Lutibacter profundi	S	Bacteria	Bacteroidota	Lutibacter	1	1	0.0	NCBI:txid1622118	1622118_Lutibacter_profundi.fasta	Bacterial_Contaminant
+1117645	Elizabethkingia anophelis	S	Bacteria	Bacteroidota	Elizabethkingia	1	1	0.0	NCBI:txid1117645	1117645_Elizabethkingia_anophelis.fasta	Bacterial_Contaminant
+2010828	Aquipluma nitroreducens	S	Bacteria	Bacteroidota	Aquipluma	3	3	0.0	NCBI:txid2010828	2010828_Aquipluma_nitroreducens.fasta	Bacterial_Contaminant
+1639118	Mangrovibacterium marinum	S	Bacteria	Bacteroidota	Mangrovibacterium	2	2	0.0	NCBI:txid1639118	1639118_Mangrovibacterium_marinum.fasta	Bacterial_Contaminant
+2596915	Hymenobacter sp. NBH84	S	Bacteria	Bacteroidota	Hymenobacter	1	1	0.0	NCBI:txid2596915	2596915_Hymenobacter_sp_NBH84.fasta	Bacterial_Contaminant
+106	Runella slithyformis	S	Bacteria	Bacteroidota	Runella	1	0	0.0	NCBI:txid106	106_Runella_slithyformis.fasta	Bacterial_Contaminant
+761193	Runella slithyformis DSM 19594	S1	Bacteria	Bacteroidota	Runella	1	1	0.0	NCBI:txid761193	761193_Runella_slithyformis_DSM_19594.fasta	Bacterial_Contaminant
+2916755	Emticicia sp. 21SJ11W-3	S	Bacteria	Bacteroidota	Emticicia	1	1	0.0	NCBI:txid2916755	2916755_Emticicia_sp_21SJ11W-3.fasta	Bacterial_Contaminant
+2350	Haliscomenobacter hydrossis	S	Bacteria	Bacteroidota	Haliscomenobacter	4	0	0.0	NCBI:txid2350	2350_Haliscomenobacter_hydrossis.fasta	Bacterial_Contaminant
+760192	Haliscomenobacter hydrossis DSM 1100	S1	Bacteria	Bacteroidota	Haliscomenobacter	4	4	0.0	NCBI:txid760192	760192_Haliscomenobacter_hydrossis_DSM_1100.fasta	Bacterial_Contaminant
+114	Gemmata obscuriglobus	S	Bacteria	Planctomycetota	Gemmata	2	2	0.0	NCBI:txid114	114_Gemmata_obscuriglobus.fasta	Bacterial_Contaminant
+2774151	Frigoriglobus tundricola	S	Bacteria	Planctomycetota	Frigoriglobus	3	3	0.0	NCBI:txid2774151	2774151_Frigoriglobus_tundricola.fasta	Bacterial_Contaminant
+2528023	Urbifossiella limnaea	S	Bacteria	Planctomycetota	Urbifossiella	1	1	0.0	NCBI:txid2528023	2528023_Urbifossiella_limnaea.fasta	Bacterial_Contaminant
+2528019	Planctopirus ephydatiae	S	Bacteria	Planctomycetota	Planctopirus	3	3	0.0	NCBI:txid2528019	2528019_Planctopirus_ephydatiae.fasta	Bacterial_Contaminant
+2528024	Lacipirellula limnantheis	S	Bacteria	Planctomycetota	Lacipirellula	4	4	0.0	NCBI:txid2528024	2528024_Lacipirellula_limnantheis.fasta	Bacterial_Contaminant
+2807512	Humisphaera borealis	S	Bacteria	Planctomycetota	Humisphaera	2	2	0.0	NCBI:txid2807512	2807512_Humisphaera_borealis.fasta	Bacterial_Contaminant
+894	Desulfobulbus propionicus	S	Bacteria	Thermodesulfobacteriota	Desulfobulbus	1	0	0.0	NCBI:txid894	894_Desulfobulbus_propionicus.fasta	Bacterial_Contaminant
+577650	Desulfobulbus propionicus DSM 2032	S1	Bacteria	Thermodesulfobacteriota	Desulfobulbus	1	1	0.0	NCBI:txid577650	577650_Desulfobulbus_propionicus_DSM_2032.fasta	Bacterial_Contaminant
+2914041	Nostoc sp. UHCC 0870	S	Bacteria	Cyanobacteriota	Nostoc	182	182	0.0	GCA_020087795.1	2914041_Nostoc_sp_UHCC_0870.fasta	Bacterial_Contaminant
+2576903	Nostoc sp. C057	S	Bacteria	Cyanobacteriota	Nostoc	2	2	0.0	NCBI:txid2576903	2576903_Nostoc_sp_C057.fasta	Bacterial_Contaminant
+76335	Nostoc sp. ATCC 53789	S	Bacteria	Cyanobacteriota	Nostoc	1	1	0.0	NCBI:txid76335	76335_Nostoc_sp_ATCC_53789.fasta	Bacterial_Contaminant
+2572090	Nostoc sp. TCL240-02	S	Bacteria	Cyanobacteriota	Nostoc	1	1	0.0	NCBI:txid2572090	2572090_Nostoc_sp_TCL240-02.fasta	Bacterial_Contaminant
+2576902	Nostoc sp. C052	S	Bacteria	Cyanobacteriota	Nostoc	1	1	0.0	NCBI:txid2576902	2576902_Nostoc_sp_C052.fasta	Bacterial_Contaminant
+2576904	Nostoc sp. TCL26-01	S	Bacteria	Cyanobacteriota	Nostoc	1	1	0.0	NCBI:txid2576904	2576904_Nostoc_sp_TCL26-01.fasta	Bacterial_Contaminant
+2764711	Nostoc sp. MS1	S	Bacteria	Cyanobacteriota	Nostoc	1	1	0.0	NCBI:txid2764711	2764711_Nostoc_sp_MS1.fasta	Bacterial_Contaminant
+3134896	Nostoc sp. UHCC 0302	S	Bacteria	Cyanobacteriota	Nostoc	1	1	0.0	NCBI:txid3134896	3134896_Nostoc_sp_UHCC_0302.fasta	Bacterial_Contaminant
+747522	Dolichospermum heterosporum	S	Bacteria	Cyanobacteriota	Dolichospermum	1	0	0.0	NCBI:txid747522	747522_Dolichospermum_heterosporum.fasta	Bacterial_Contaminant
+747523	Dolichospermum heterosporum TAC447	S1	Bacteria	Cyanobacteriota	Dolichospermum	1	1	0.0	NCBI:txid747523	747523_Dolichospermum_heterosporum_TAC447.fasta	Bacterial_Contaminant
+1126	Microcystis aeruginosa	S	Bacteria	Cyanobacteriota	Microcystis	8	6	0.0	GCF_000010625.1	1126_Microcystis_aeruginosa.fasta	Bacterial_Contaminant
+2945101	Microcystis aeruginosa str. Chao 1910	S1	Bacteria	Cyanobacteriota	Microcystis	2	2	0.0	NCBI:txid2945101	2945101_Microcystis_aeruginosa_str_Chao_1910.fasta	Bacterial_Contaminant
+1112103	Pseudanabaena galeata	S	Bacteria	Cyanobacteriota	Pseudanabaena	7	0	0.0	GCA_009907795.1	1112103_Pseudanabaena_galeata.fasta	Bacterial_Contaminant
+2602720	Pseudanabaena galeata CCNP1313	S1	Bacteria	Cyanobacteriota	Pseudanabaena	7	7	0.0	GCA_009907795.1	2602720_Pseudanabaena_galeata_CCNP1313.fasta	Bacterial_Contaminant
+685565	Pseudanabaena sp. ABRG5-3	S	Bacteria	Cyanobacteriota	Pseudanabaena	1	1	0.0	NCBI:txid685565	685565_Pseudanabaena_sp_ABRG5-3.fasta	Bacterial_Contaminant
+2963092	Pseudanabaena sp. Chao 1811	S	Bacteria	Cyanobacteriota	Pseudanabaena	1	1	0.0	NCBI:txid2963092	2963092_Pseudanabaena_sp_Chao_1811.fasta	Bacterial_Contaminant
+71190	Pseudanabaena mucicola	S	Bacteria	Cyanobacteriota	Pseudanabaena	1	0	0.0	NCBI:txid71190	71190_Pseudanabaena_mucicola.fasta	Bacterial_Contaminant
+2942274	Pseudanabaena mucicola str. Chao 1806	S1	Bacteria	Cyanobacteriota	Pseudanabaena	1	1	0.0	NCBI:txid2942274	2942274_Pseudanabaena_mucicola_str_Chao_1806.fasta	Bacterial_Contaminant
+1173263	Synechococcus sp. PCC 7502	S	Bacteria	Cyanobacteriota	Synechococcus	1	1	0.0	NCBI:txid1173263	1173263_Synechococcus_sp_PCC_7502.fasta	Bacterial_Contaminant
+2789857	Synechococcus sp. CBW1107	S	Bacteria	Cyanobacteriota	Synechococcus	1	1	0.0	NCBI:txid2789857	2789857_Synechococcus_sp_CBW1107.fasta	Bacterial_Contaminant
+1353136	Synechococcus sp. CBW1004	S	Bacteria	Cyanobacteriota	Synechococcus	1	1	0.0	NCBI:txid1353136	1353136_Synechococcus_sp_CBW1004.fasta	Bacterial_Contaminant
+59930	Cyanobium gracile	S	Bacteria	Cyanobacteriota	Cyanobium	1	0	0.0	NCBI:txid59930	59930_Cyanobium_gracile.fasta	Bacterial_Contaminant
+292564	Cyanobium gracile PCC 6307	S1	Bacteria	Cyanobacteriota	Cyanobium	1	1	0.0	NCBI:txid292564	292564_Cyanobium_gracile_PCC_6307.fasta	Bacterial_Contaminant
+2803751	Leptolyngbya sp. Cla-17	S	Bacteria	Cyanobacteriota	Leptolyngbya	2	2	0.0	NCBI:txid2803751	2803751_Leptolyngbya_sp_Cla-17.fasta	Bacterial_Contaminant
+2812896	Leptolyngbya sp. 7M	S	Bacteria	Cyanobacteriota	Leptolyngbya	1	1	0.0	NCBI:txid2812896	2812896_Leptolyngbya_sp_7M.fasta	Bacterial_Contaminant
+1173032	Chamaesiphon minutus	S	Bacteria	Cyanobacteriota	Chamaesiphon	1	0	0.0	NCBI:txid1173032	1173032_Chamaesiphon_minutus.fasta	Bacterial_Contaminant
+1173020	Chamaesiphon minutus PCC 6605	S1	Bacteria	Cyanobacteriota	Chamaesiphon	1	1	0.0	NCBI:txid1173020	1173020_Chamaesiphon_minutus_PCC_6605.fasta	Bacterial_Contaminant
+718217	cyanobacterium endosymbiont of Epithemia turgida	S	Bacteria	Cyanobacteriota	cyanobacterium endosymbiont	21	0	0.0	GCA_000300195.1	718217_cyanobacterium_endosymbiont_of_Epithemia_turgida.fasta	Bacterial_Contaminant
+1228987	cyanobacterium endosymbiont of Epithemia turgida isolate EtSB Lake Yunoko	S1	Bacteria	Cyanobacteriota	cyanobacterium endosymbiont	21	21	0.0	GCA_000300195.1	1228987_cyanobacterium_endosymbiont_of_Epithemia_turgida_isolate_EtSB_Lake_Yunoko.fasta	Bacterial_Contaminant
+285557	Streptomyces caniferus	S	Bacteria	Actinomycetota	Streptomyces	35	35	0.0	GCA_001618865.1	285557_Streptomyces_caniferus.fasta	Bacterial_Contaminant
+3057122	Streptomyces sp. FZ201	S	Bacteria	Actinomycetota	Streptomyces	2	2	0.0	NCBI:txid3057122	3057122_Streptomyces_sp_FZ201.fasta	Bacterial_Contaminant
+2903613	Streptomyces sp. NBC_00029	S	Bacteria	Actinomycetota	Streptomyces	1	1	0.0	NCBI:txid2903613	2903613_Streptomyces_sp_NBC_00029.fasta	Bacterial_Contaminant
+3096006	Streptomyces sp. CL7	S	Bacteria	Actinomycetota	Streptomyces	1	1	0.0	NCBI:txid3096006	3096006_Streptomyces_sp_CL7.fasta	Bacterial_Contaminant
+67351	Streptomyces californicus	S	Bacteria	Actinomycetota	Streptomyces	3	3	0.0	NCBI:txid67351	67351_Streptomyces_californicus.fasta	Bacterial_Contaminant
+3081768	Streptomyces solicathayae	S	Bacteria	Actinomycetota	Streptomyces	1	1	0.0	NCBI:txid3081768	3081768_Streptomyces_solicathayae.fasta	Bacterial_Contaminant
+85085	Pseudarthrobacter chlorophenolicus	S	Bacteria	Actinomycetota	Pseudarthrobacter	1	0	0.0	NCBI:txid85085	85085_Pseudarthrobacter_chlorophenolicus.fasta	Bacterial_Contaminant
+452863	Pseudarthrobacter chlorophenolicus A6	S1	Bacteria	Actinomycetota	Pseudarthrobacter	1	1	0.0	NCBI:txid452863	452863_Pseudarthrobacter_chlorophenolicus_A6.fasta	Bacterial_Contaminant
+2714941	Phycicoccus sp. HDW14	S	Bacteria	Actinomycetota	Phycicoccus	1	1	0.0	NCBI:txid2714941	2714941_Phycicoccus_sp_HDW14.fasta	Bacterial_Contaminant
+1747	Cutibacterium acnes	S	Bacteria	Actinomycetota	Cutibacterium	8	8	0.0	GCF_000008345.1	1747_Cutibacterium_acnes.fasta	Bacterial_Contaminant
+33011	Cutibacterium granulosum	S	Bacteria	Actinomycetota	Cutibacterium	1	1	0.0	NCBI:txid33011	33011_Cutibacterium_granulosum.fasta	Bacterial_Contaminant
+160826	Nocardioides aquaticus	S	Bacteria	Actinomycetota	Nocardioides	2	2	0.0	NCBI:txid160826	160826_Nocardioides_aquaticus.fasta	Bacterial_Contaminant
+1727	Corynebacterium variabile	S	Bacteria	Actinomycetota	Corynebacterium	1	0	0.0	NCBI:txid1727	1727_Corynebacterium_variabile.fasta	Bacterial_Contaminant
+858619	Corynebacterium variabile DSM 44702	S1	Bacteria	Actinomycetota	Corynebacterium	1	1	0.0	NCBI:txid858619	858619_Corynebacterium_variabile_DSM_44702.fasta	Bacterial_Contaminant
+1884916	Candidatus Nanopelagicus abundans	S	Bacteria	Actinomycetota	Candidatus Nanopelagicus	1	1	0.0	NCBI:txid1884916	1884916_Candidatus_Nanopelagicus_abundans.fasta	Bacterial_Contaminant
+169177	Exiguobacterium undae	S	Bacteria	Bacillota	Exiguobacterium	30	30	0.0	GCF_000519105.1	169177_Exiguobacterium_undae.fasta	Bacterial_Contaminant
+41170	Exiguobacterium acetylicum	S	Bacteria	Bacillota	Exiguobacterium	9	9	0.0	GCF_000299235.1	41170_Exiguobacterium_acetylicum.fasta	Bacterial_Contaminant
+2735868	Exiguobacterium sp. Helios	S	Bacteria	Bacillota	Exiguobacterium	1	1	0.0	NCBI:txid2735868	2735868_Exiguobacterium_sp_Helios.fasta	Bacterial_Contaminant
+1290	Staphylococcus hominis	S	Bacteria	Bacillota	Staphylococcus	1	1	0.0	NCBI:txid1290	1290_Staphylococcus_hominis.fasta	Bacterial_Contaminant
+938288	Fenollaria massiliensis	S	Bacteria	Bacillota	Fenollaria	1	1	0.0	NCBI:txid938288	938288_Fenollaria_massiliensis.fasta	Bacterial_Contaminant
+980427	Deinococcus wulumuqiensis	S	Bacteria	Deinococcota	Deinococcus	1	1	0.0	NCBI:txid980427	980427_Deinococcus_wulumuqiensis.fasta	Bacterial_Contaminant
+9606	Homo sapiens	S	Eukaryota	Chordata	Homo	4592	4592	0.06	GCF_009914755.1	9606_Homo_sapiens.fasta	Human_Contaminant
+40559	Botrytis cinerea	S	Eukaryota	Ascomycota	Botrytis	7	0	0.0	GCF_000143535.2	40559_Botrytis_cinerea.fasta	Fungal_Contaminant
+332648	Botrytis cinerea B05.10	S1	Eukaryota	Ascomycota	Botrytis	7	7	0.0	GCF_000143535.2	332648_Botrytis_cinerea_B05_10.fasta	Fungal_Contaminant
+2850	Phaeodactylum tricornutum	S	Eukaryota	Bacillariophyta	Phaeodactylum	1	0	0.0	NCBI:txid2850	2850_Phaeodactylum_tricornutum.fasta	Protist_Contaminant
+556484	Phaeodactylum tricornutum CCAP 1055/1	S1	Eukaryota	Bacillariophyta	Phaeodactylum	1	1	0.0	NCBI:txid556484	556484_Phaeodactylum_tricornutum_CCAP_1055_1.fasta	Protist_Contaminant
+2898	Cryptomonas paramecium	S	Eukaryota	Cryptophyta	Cryptomonas	1	1	0.0	NCBI:txid2898	2898_Cryptomonas_paramecium.fasta	Protist_Contaminant
+882104	Methanoregula formicica	S	Archaea	Methanobacteriota	Methanoregula	1	0	0.0	NCBI:txid882104	882104_Methanoregula_formicica.fasta	Archaeal_Contaminant
+593750	Methanoregula formicica SMSP	S1	Archaea	Methanobacteriota	Methanoregula	1	1	0.0	NCBI:txid593750	593750_Methanoregula_formicica_SMSP.fasta	Archaeal_Contaminant
+183759	uncultured Methanomethylovorans sp.	S	Archaea	Methanobacteriota	Methanomethylovorans	1	1	0.0	NCBI:txid183759	183759_uncultured_Methanomethylovorans_sp.fasta	Archaeal_Contaminant
+10710	Enterobacteria phage lambda	S	Viruses	Uroviricota	Lambdavirus	0	0	0.0	NC_001416.1	10710_Enterobacteria_phage_lambda.fasta	SpikeIn_Control
+45954	Dreissena polymorpha	S	Eukaryota	Mollusca	Dreissena	0	0	0.0	GCA_020536995.1	45954_Dreissena_polymorpha.fasta	Macroinvertebrate_Epiphyte
+38881	Nitellopsis obtusa chloroplast	no rank	Eukaryota	Charophyta	Nitellopsis	0	0	0.0	MW556321.1	38881_Nitellopsis_obtusa_chloroplast.fasta	Organelle_Depletion_Target
+38880	Nitellopsis obtusa mitochondrion	no rank	Eukaryota	Charophyta	Nitellopsis	0	0	0.0	MW556320.1	38880_Nitellopsis_obtusa_mitochondrion.fasta	Organelle_Depletion_Target

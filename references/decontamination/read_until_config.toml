@@ -1,0 +1,39 @@
+# MinKNOW Read Until (Adaptive Sampling) Decontamination Profile
+# Target species and real-time pore unblocking parameters for Nitellopsis obtusa sequencing.
+# Protects nuclear genome yield by rapidly ejecting organelle, epiphyte, host, and control reads.
+
+[conditions]
+reference = "decontamination/read_until_targets.fasta"
+
+[conditions.depletion]
+name = "deplete_contaminants_and_organelles"
+action = "deplete"
+channels = [1, 512]       # Active across all flowcell channels
+min_chunks = 1            # Evaluate after first ~400 bp chunk
+max_chunks = 3            # Final unblock ejection decision within 400-1200 bp
+chunk_size = 400          # Nanopore sequencing chunk size (bp)
+unblock_voltage = -180    # Reversed polarity ejection voltage (mV)
+time_after_translocation = 0.4
+
+[conditions.depletion.targets]
+# Organellar depletion targets (Nitellopsis obtusa chloroplast and mitochondrion)
+chloroplast = "MW556321.1"
+mitochondrion = "MW556320.1"
+
+# Internal ligation sequencing spike-in control
+lambda_phage_dcs = "NC_001416.1"
+
+# Host & macroinvertebrate epiphyte contaminants
+human_contamination = "GCF_009914755.1"
+dreissena_polymorpha = "GCA_020536995.1"
+
+# Dominant freshwater biofilm bacterial epiphyte targets
+pseudomonas_sp_sl4 = "GCA_026219455.1"
+rhizobacter_sp_aja081 = "GCA_014216765.1"
+nostoc_sp_uhcc = "GCA_020087795.1"
+aeromonas_sp_cu5 = "GCA_002844885.1"
+aeromonas_veronii = "GCF_000204115.1"
+sphingorhabdus_lacus = "GCF_001552555.1"
+aquincola_tertiaricarbonis = "GCF_000164675.2"
+shewanella_oneidensis = "GCF_000146045.2"
+exiguobacterium_undae = "GCF_000519105.1"
