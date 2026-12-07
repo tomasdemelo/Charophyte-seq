@@ -25,6 +25,8 @@ BARCODE_SEQS <- c(
 repo_refs <- function() {
   r <- get_repo_root(.sd)
   contam_files <- c(
+    file.path(r, "references", "decontamination", "run2_epiphytes.fa.gz"),
+    file.path(r, "references", "decontamination", "run1_contam.fa.gz"),
     file.path(r, "references", "decontamination", "epiphytes_and_run1_contam.fa.gz"),
     file.path(r, "references", "decontamination", "all_contaminants.fasta"),
     file.path(r, "databases", "dreissena", "GCA_020536995.1_UMN_Dpol_1.0_genomic.fna.gz")
