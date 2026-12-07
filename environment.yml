@@ -1,4 +1,4 @@
-name: nitellopsis_skim
+name: charophyte-seq
 channels:
   - conda-forge
   - bioconda
