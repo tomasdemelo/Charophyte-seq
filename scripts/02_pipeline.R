@@ -24,9 +24,14 @@ BARCODE_SEQS <- c(
 
 repo_refs <- function() {
   r <- get_repo_root(.sd)
+  contam_files <- c(
+    file.path(r, "references", "decontamination", "epiphytes_and_run1_contam.fa.gz"),
+    file.path(r, "references", "decontamination", "all_contaminants.fasta"),
+    file.path(r, "databases", "dreissena", "GCA_020536995.1_UMN_Dpol_1.0_genomic.fna.gz")
+  )
   list(repo = r, mito = file.path(r, "references", "Nitellopsis_obtusa_mitochondrion_MW556320.1.fasta"),
        chloro = file.path(r, "references", "Nitellopsis_obtusa_chloroplast_MW556321.1.fasta"),
-       contam = file.path(r, "references", "decontamination", "epiphytes_and_run1_contam.fa.gz"),
+       contam = paste(contam_files[file.exists(contam_files)], collapse = ","),
        dcs = file.path(r, "references", "lambda_phage_NC_001416.1.fasta"),
        default_db = file.path(r, "databases", "light", "plant_vs_nonplant.dmnd"))
 }
