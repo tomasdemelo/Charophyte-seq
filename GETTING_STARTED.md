@@ -1,0 +1,66 @@
+# Getting Started (`Charophyte-seq`)
+
+Quick setup for running this pipeline on **macOS** or **Windows (WSL2)**.
+
+- **Before you start:** You need **`16 GB+` RAM**, **`50 GB` free disk space**, and output paths (`-o`) with **no spaces** (Flye stops on spaces—use `~/charophyte_work`, never `charophyte work`).
+
+---
+
+## 1. macOS Terminal Setup
+1. Open **Terminal** (`⌘ + Space` → `Terminal`). *(Tip: drag any folder into Terminal to paste its path.)*
+2. Install developer tools & Miniforge (`conda`/`mamba`), then restart Terminal:
+   ```bash
+   xcode-select --install
+   curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-MacOSX-$(uname -m).sh"
+   bash "Miniforge3-MacOSX-$(uname -m).sh"
+   ```
+   *(On Apple Silicon Macs, if a Bioconda package fails to resolve later, prefix `env create` with `CONDA_SUBDIR=osx-64`.)*
+
+## 2. Windows Setup (WSL2 + Ubuntu)
+Bioinformatics tools here require Linux/macOS rather than native Windows CMD/PowerShell:
+1. Right-click **PowerShell → Run as Administrator**, run `wsl --install`, and reboot.
+2. Open **Ubuntu** from the Start Menu, set a username/password, then install utilities & Miniforge and restart Ubuntu:
+   ```bash
+   sudo apt update && sudo apt install -y git curl bzip2 build-essential
+   curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh"
+   bash Miniforge3-Linux-x86_64.sh
+   ```
+3. Run jobs inside `~/charophyte_work` (your Windows `C:\` and `D:\` drives live at `/mnt/c/` and `/mnt/d/`, which are much slower for assembly).
+
+---
+
+## 3. Terminal Basics (5 Commands)
+- `pwd` — show current folder | `ls -lh` — list files | `cd <dir>` — move into folder (`cd ..` = up) | `mkdir -p <dir>` — create folder | `Tab` — autocomplete | `Ctrl+C` — stop command.
+
+---
+
+## 4. Install & Run `Charophyte-seq`
+
+```bash
+mkdir -p ~/charophyte_work && cd ~/charophyte_work
+git clone https://github.com/tomasdemelo/Charophyte-seq.git
+cd Charophyte-seq
+
+# Create & activate environment
+mamba env create -f environment.yml
+conda activate nitellopsis_skim
+
+# Download lightweight plant-vs-nonplant DIAMOND DB (~115 MB total; add --with-dreissena if needed)
+Rscript scripts/01_setup_db.R -d ./databases -t 8
+
+# Run pipeline (-i = raw fastq_pass folder, -o = output folder without spaces)
+# Use --mode pooled to co-assemble all barcodes, or --mode barcoded (default)
+Rscript scripts/02_pipeline.R run \
+  -i /path/to/fastq_pass \
+  -o ~/charophyte_work/run1_out \
+  --mode pooled -u -t 8 -c 8000 -g 150m
+```
+- **Ultra-light zero-download option:** add `--no-diamond` to skip `01_setup_db.R` and screen strictly with the bundled organelle + epiphyte references and GC calibration.
+- **Quick fixes:** `chmod +x scripts/*.R` if permission denied; wrap in `caffeinate -i ...` on macOS to prevent sleep; re-running skips completed steps automatically.
+- **Key outputs:** `stage1_partition/` (or `stage1_partition/<barcode>/`) containing:
+  - Contigs: `nuclear_clean.fasta`, `organelle.fasta`, `remaining.fasta`
+  - Reads: `nuclear_all_reads.fasta`, `nuclear_mapped_reads.fasta`, `organelle_reads.fasta`, `remaining_reads.fastq.gz`, `remaining_reads.fasta`
+
+---
+
+**Credits:** Sequencing data by **Angel (Xin yi) Su** ([CLEAR Lab, Ontario Tech University](https://kirkwoodlab.weebly.com)); pipeline and docs by **Tomas de Melo** and this guide by **Google Gemini (Google DeepMind)** (BSD 3-Clause, [LICENSE](LICENSE)).
