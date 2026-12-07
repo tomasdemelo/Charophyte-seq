@@ -45,18 +45,19 @@ cd Charophyte-seq
 mamba env create -f environment.yml
 conda activate charophyte-seq
 
-# Download lightweight plant-vs-nonplant DIAMOND DB (~115 MB total; add --with-dreissena if needed)
-Rscript scripts/01_setup_db.R -d ./databases -t 8
+# Option 1 (recommended): Edit CONFIG at the top of run_all.R or pass flags to run everything
+Rscript run_all.R -i /path/to/fastq_pass -o ~/charophyte_work/run1_out -m pooled -t 8
 
-# Run pipeline (-i = raw fastq_pass folder, -o = output folder without spaces)
-# Use --mode pooled to co-assemble all barcodes, or --mode barcoded (default)
+# Option 2: Run DB setup and core pipeline separately
+Rscript scripts/01_setup_db.R -d ./databases -t 8
 Rscript scripts/02_pipeline.R run \
   -i /path/to/fastq_pass \
   -o ~/charophyte_work/run1_out \
   --mode pooled -u -t 8 -c 8000 -g 150m
 ```
+- **Preview commands first:** add `--dry-run` to `run_all.R` to print the exact pipeline plan before running.
 - **Ultra-light zero-download option:** add `--no-diamond` to skip `01_setup_db.R` and screen strictly with the bundled organelle + epiphyte references and GC calibration.
-- **Quick fixes:** `chmod +x scripts/*.R` if permission denied; wrap in `caffeinate -i ...` on macOS to prevent sleep; re-running skips completed steps automatically.
+- **Quick fixes:** `chmod +x run_all.R scripts/*.R` if permission denied; wrap in `caffeinate -i ...` on macOS to prevent sleep; re-running skips completed steps automatically.
 - **Key outputs:** `stage1_partition/` (or `stage1_partition/<barcode>/`) containing:
   - Contigs: `nuclear_clean.fasta`, `organelle.fasta`, `remaining.fasta`
   - Reads: `nuclear_all_reads.fasta`, `nuclear_mapped_reads.fasta`, `organelle_reads.fasta`, `remaining_reads.fastq.gz`, `remaining_reads.fasta`

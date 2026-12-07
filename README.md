@@ -24,6 +24,7 @@ Charophyte-seq/
 ├── GETTING_STARTED.md                     # Beginner Terminal setup guide (macOS & Windows WSL2)
 ├── .gitignore
 ├── environment.yml
+├── run_all.R                              # One-command configurable runner (DB setup -> pipeline -> organelles -> QC)
 ├── example_outputs/                       # Compressed Run 1+2 outputs (< 50 MB)
 │   ├── cpDNA_150x_polished.fasta.gz       # 150x downsampled cpDNA assembly (195.2 kb + 24.5 kb SSC alt edge)
 │   ├── mtDNA_150x_polished.fasta.gz       # 150x downsampled closed circular mtDNA (58.7 kb, circ=Y) + 5.6 kb alt edge
@@ -39,7 +40,7 @@ Charophyte-seq/
 │   ├── Nitellopsis_obtusa_mitochondrion_MW556320.1.fasta
 │   ├── lambda_phage_NC_001416.1.fasta
 │   ├── annotations/                       # GenBank cpDNA & mtDNA feature tables (.ft)
-│   └── decontamination/                   # Epiphyte+Run1 bundle (27 MB), 228-taxa FASTA (2.1 MB), Read Until TOML, manifest, catalog
+│   └── decontamination/                   # run2_epiphytes.fa.gz (18 MB), run1_contam.fa.gz (8.7 MB), 228-taxa FASTA, Read Until TOML, catalog
 ├── tests/
 │   └── test_helpers.R                     # Unit tests for scripts/helpers.R
 └── scripts/                               # 5-script R suite (~1,370 lines total)
@@ -73,7 +74,7 @@ Rscript tests/test_helpers.R
 # Default: Chara braunii + Swiss-Prot -> databases/light/plant_vs_nonplant.dmnd (~115 MB, no taxdump)
 Rscript scripts/01_setup_db.R -d ./databases -t 8
 
-# Optional extras: zebra mussel genome (--with-dreissena) or legacy full UniRef50+taxdump (--with-uniref)
+# Optional extras: zebra mussel genome (--with-dreissena, auto-detected by 02_pipeline.R) or legacy UniRef50+taxdump (--with-uniref)
 Rscript scripts/01_setup_db.R -d ./databases -t 8 --with-dreissena
 ```
 *(Or skip downloads and pass `--no-diamond` to `02_pipeline.R` to screen using only bundled `references/`.)*
@@ -82,7 +83,19 @@ Rscript scripts/01_setup_db.R -d ./databases -t 8 --with-dreissena
 
 ## Quick Start
 
-### Option A: Single-Command End-to-End Run
+### Option A: One-Script Run All (`run_all.R`)
+Edit the `CONFIG` block at the top of `run_all.R` (or pass `--config my_run.R` / CLI flags) to configure everything in one place and run DB setup → core pipeline → 150× organelle assembly → barcode comparison → genome size → nuclear functional bins:
+
+```bash
+# Preview exact commands without running anything
+Rscript run_all.R -i /path/to/fastq_pass -o /path/to/workdir --dry-run
+
+# Run everything using settings in run_all.R (or override via flags / --config)
+Rscript run_all.R -i /path/to/fastq_pass -o /path/to/workdir -m pooled -t 12
+Rscript run_all.R --config my_run.R
+```
+
+### Option B: Core Pipeline Only (`02_pipeline.R run`)
 Note: Flye requires output paths (`-o`) without spaces.
 
 ```bash
@@ -106,7 +119,7 @@ Rscript scripts/02_pipeline.R run \
 ```
 Final contigs and read outputs are written to `/path/to/workdir/stage1_partition/` (pooled) or `/path/to/workdir/stage1_partition/<barcode>/` (barcoded).
 
-### Option B: Step-by-Step / Multi-Run Co-Assembly (`02_pipeline.R` Subcommands)
+### Option C: Step-by-Step / Multi-Run Co-Assembly (`02_pipeline.R` Subcommands)
 ```bash
 # 1. Screen each run independently
 Rscript scripts/02_pipeline.R decontam -i run1.fastq.gz -o /path/to/decon1 -s run1 -t 12
