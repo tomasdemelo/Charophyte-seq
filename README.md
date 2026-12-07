@@ -64,7 +64,7 @@ Charophyte-seq/
 git clone https://github.com/tomasdemelo/Charophyte-seq.git
 cd Charophyte-seq
 conda env create -f environment.yml
-conda activate nitellopsis_skim
+conda activate charophyte-seq
 Rscript tests/test_helpers.R
 ```
 
