@@ -1,0 +1,786 @@
+>Feature gb|MW556321.1|
+1	146109	misc_feature
+			note	LSC; large single-copy region
+117772	117659	gene
+1883	2140
+			gene	rps12
+			trans_splicing
+			exception	trans-splicing
+117772	117659	CDS
+1883	2140
+			product	ribosomal protein S12
+			transl_table	11
+			protein_id	gb|QXT44742.1|
+			trans_splicing
+			exception	trans-splicing
+2733	3203	gene
+			gene	rps7
+2733	3203	CDS
+			product	ribosomal protein S7
+			transl_table	11
+			protein_id	gb|QXT44792.1|
+4283	7334	gene
+			gene	ndhB
+4283	5008	CDS
+6561	7334
+			product	NADH-plastoquinone oxidoreductase subunit 2
+			transl_table	11
+			protein_id	gb|QXT44748.1|
+8137	8217	gene
+			gene	trnL(caa)
+8137	8217	tRNA
+			product	tRNA-Leu
+8665	8769	gene
+			gene	psbM
+8665	8769	CDS
+			product	photosystem II protein M
+			transl_table	11
+			protein_id	gb|QXT44831.1|
+9848	9929	gene
+			gene	trnL(gag)
+9848	9929	tRNA
+			product	tRNA-Leu
+11561	11472	gene
+			gene	petN
+11561	11472	CDS
+			product	cytochrome b6/f complex subunit VIII
+			transl_table	11
+			protein_id	gb|QXT44835.1|
+12468	12398	gene
+			gene	trnC(gca)
+12468	12398	tRNA
+			product	tRNA-Cys
+14088	17309	gene
+			gene	rpoB
+14088	17309	CDS
+			product	RNA polymerase beta subunit
+			transl_table	11
+			protein_id	gb|QXT44746.1|
+17719	19719	gene
+			gene	rpoC1
+17719	19719	CDS
+			product	RNA polymerase beta' subunit
+			transl_table	11
+			protein_id	gb|QXT44756.1|
+20662	24927	gene
+			gene	rpoC2
+20662	24927	CDS
+			product	RNA polymerase beta'' subunit
+			transl_table	11
+			protein_id	gb|QXT44744.1|
+25522	26214	gene
+			gene	rps2
+25522	26214	CDS
+			product	ribosomal protein S2
+			transl_table	11
+			protein_id	gb|QXT44782.1|
+26746	27486	gene
+			gene	atpI
+26746	27486	CDS
+			product	ATP synthase CF0 IV subunit
+			transl_table	11
+			protein_id	gb|QXT44780.1|
+28446	28691	gene
+			gene	atpH
+28446	28691	CDS
+			product	ATP synthase CF0 III subunit
+			transl_table	11
+			protein_id	gb|QXT44811.1|
+28769	30869	gene
+			gene	atpF
+28769	28903	CDS
+30426	30869
+			product	ATP synthase CF0 I subunit
+			transl_table	11
+			protein_id	gb|QXT44754.1|
+30932	32458	gene
+			gene	atpA
+30932	32458	CDS
+			product	ATP synthase CF1 alpha subunit
+			transl_table	11
+			protein_id	gb|QXT44760.1|
+33510	33582	gene
+			gene	trnT(ugu)
+33510	33582	tRNA
+			product	tRNA-Thr
+33952	34566	gene
+			gene	rps4
+33952	34566	CDS
+			product	ribosomal protein S4
+			transl_table	11
+			protein_id	gb|QXT44784.1|
+35205	35119	gene
+			gene	trnS(gga)
+35205	35119	tRNA
+			product	tRNA-Ser
+36118	35657	gene
+			gene	orf153
+36118	35657	CDS
+			product	hypothetical protein
+			transl_table	11
+			protein_id	gb|QXT44793.1|
+			note	similar to orf153a in Chara vulgaris NC_008097
+37561	36596	gene
+			gene	petA
+37561	36596	CDS
+			product	cytochrome b6/f complex apocytochrome f
+			transl_table	11
+			protein_id	gb|QXT44777.1|
+40932	38235	gene
+			gene	ycf3
+40932	40809	CDS
+40221	39992
+38384	38235
+			product	photosystem I assembly protein Ycf3
+			transl_table	11
+			protein_id	gb|QXT44749.1|
+42225	43130	gene
+			gene	accD
+42225	43130	CDS
+			product	acetyl-CoA carboxylase beta subunit
+			transl_table	11
+			protein_id	gb|QXT44778.1|
+44595	44705	gene
+			gene	psaI
+44595	44705	CDS
+			product	photosystem I subunit VIII
+			transl_table	11
+			protein_id	gb|QXT44828.1|
+45393	46454	gene
+			gene	psbA
+45393	46454	CDS
+			product	photosystem II D1 reaction center protein
+			transl_table	11
+			protein_id	gb|QXT44773.1|
+46894	46966	gene
+			gene	trnH(gug)
+46894	46966	tRNA
+			product	tRNA-His
+47480	48550	gene
+			gene	chlI
+47480	48550	CDS
+			product	protochlorophyllide reductase magnesium chelatase subunit
+			transl_table	11
+			protein_id	gb|QXT44772.1|
+48779	48678	gene
+			gene	ycf12
+48779	48678	CDS
+			product	hypothetical protein RF12
+			transl_table	11
+			protein_id	gb|QXT44832.1|
+49020	49112	gene
+			gene	psaM
+49020	49112	CDS
+			product	photosystem I M polypeptide
+			transl_table	11
+			protein_id	gb|QXT44834.1|
+50084	50172	gene
+			gene	trnS(gcu)
+50084	50172	tRNA
+			product	tRNA-Ser
+50340	50230	gene
+			gene	psbI
+50340	50230	CDS
+			product	photosystem II protein I
+			transl_table	11
+			protein_id	gb|QXT44829.1|
+50643	50452	gene
+			gene	psbK
+50643	50452	CDS
+			product	photosystem II protein K
+			transl_table	11
+			protein_id	gb|QXT44819.1|
+51052	51123	gene
+			gene	trnQ(uug)
+51052	51123	tRNA
+			product	tRNA-Gln
+52367	53893	gene
+			gene	chlB
+52367	53893	CDS
+			product	photochlorophyllide reductase B subunit
+			transl_table	11
+			protein_id	gb|QXT44761.1|
+54323	56569	gene
+			gene	psaA
+54323	56569	CDS
+			product	photosystem I P700 chlorophyll a apoprotein A1
+			transl_table	11
+			protein_id	gb|QXT44750.1|
+56600	58804	gene
+			gene	psaB
+56600	58804	CDS
+			product	photosystem I P700 chlorophyll a apoprotein A2
+			transl_table	11
+			protein_id	gb|QXT44752.1|
+59771	60073	gene
+			gene	rps14
+59771	60073	CDS
+			product	ribosomal protein S14
+			transl_table	11
+			protein_id	gb|QXT44806.1|
+60481	60554	gene
+			gene	trnMf(cau)
+60481	60554	tRNA
+			product	tRNA-Met
+61728	63192	gene
+			gene	rps16
+61728	61767	CDS
+62981	63192
+			product	ribosomal protein S16
+			transl_table	11
+			protein_id	gb|QXT44765.1|
+64787	63807	gene
+			gene	odpB
+64787	63807	CDS
+			product	pyruvate dehydrogenase E1 component beta subunit
+			transl_table	11
+			protein_id	gb|QXT44776.1|
+65491	68640	gene
+			gene	trnK(uuu)
+65491	65527	tRNA
+68607	68640
+			product	tRNA-Lys
+66298	67845	gene
+			gene	matK
+66298	67845	CDS
+			product	putative intron-encoded maturase
+			transl_table	11
+			protein_id	gb|QXT44759.1|
+70137	69145	gene
+			gene	ycf62
+70137	69145	CDS
+			product	hypothetical protein RF62
+			transl_table	11
+			protein_id	gb|QXT44775.1|
+70434	70507	gene
+			gene	trnF(gaa)
+70434	70507	tRNA
+			product	tRNA-Phe
+70852	71058	gene
+			gene	orf68
+			note	similar to orf74a in Chara vulgaris NC_008097
+70852	71058	CDS
+			product	hypothetical protein
+			transl_table	11
+			protein_id	gb|QXT44816.1|
+			note	similar to orf74a in Chara vulgaris NC_008097
+71600	71094	gene
+			gene	ndhJ
+71600	71094	CDS
+			product	NADH-plastoquinone oxidoreductase 30 kDa subunit
+			transl_table	11
+			protein_id	gb|QXT44789.1|
+72370	71639	gene
+			gene	ndhK
+72370	71639	CDS
+			product	NADH-plastoquinone oxidoreductase 27 kDa subunit
+			transl_table	11
+			protein_id	gb|QXT44781.1|
+72723	72361	gene
+			gene	ndhC
+72723	72361	CDS
+			product	NADH-plastoquinone oxidoreductase subunit 3
+			transl_table	11
+			protein_id	gb|QXT44801.1|
+73547	73476	gene
+			gene	trnR(ucu)
+73547	73476	tRNA
+			product	tRNA-Arg
+75775	73782	gene
+			gene	trnV(uac)
+75775	75739	tRNA
+73816	73782
+			product	tRNA-Val
+76186	76258	gene
+			gene	trnMe(cau)
+76186	76258	tRNA
+			product	tRNA-Met
+77260	76859	gene
+			gene	atpE
+77260	76859	CDS
+			product	ATP synthase CF1 epsilon subunit
+			transl_table	11
+			protein_id	gb|QXT44796.1|
+78750	77269	gene
+			gene	atpB
+78750	77269	CDS
+			product	ATP synthase CF1 beta subunit
+			transl_table	11
+			protein_id	gb|QXT44764.1|
+80207	81634	gene
+			gene	rbcL
+80207	81634	CDS
+			product	ribulose-1,5-bisphosphate carboxylase/oxygenase large subunit
+			transl_table	11
+			protein_id	gb|QXT44766.1|
+81919	81992	gene
+			gene	trnR(ccg)
+81919	81992	tRNA
+			product	tRNA-Arg
+82619	83758	gene
+			gene	trnG(ucc)
+82619	82641	tRNA
+83711	83758
+			product	tRNA-Gly
+84649	88479	gene
+			gene	ftsH
+84649	88479	CDS
+			product	cell division protein
+			transl_table	11
+			protein_id	gb|QXT44745.1|
+88839	88765	gene
+			gene	trnD(guc)
+88839	88765	tRNA
+			product	tRNA-Asp
+89747	89665	gene
+			gene	trnY(gua)
+89747	89665	tRNA
+			product	tRNA-Tyr
+90585	90512	gene
+			gene	trnE(uuc)
+90585	90512	tRNA
+			product	tRNA-Glu
+91478	91549	gene
+			gene	trnT(ggu)
+91478	91549	tRNA
+			product	tRNA-Thr
+93462	94523	gene
+			gene	psbD
+93462	94523	CDS
+			product	photosystem II D2 reaction center protein
+			transl_table	11
+			protein_id	gb|QXT44774.1|
+94471	95892	gene
+			gene	psbC
+94471	95892	CDS
+			product	photosystem II CP43 chlorophyll apoprotein
+			transl_table	11
+			protein_id	gb|QXT44767.1|
+96936	96849	gene
+			gene	trnS(uga)
+96936	96849	tRNA
+			product	tRNA-Ser
+97125	97313	gene
+			gene	psbZ
+97125	97313	CDS
+			product	photosystem II protein Z
+			transl_table	11
+			protein_id	gb|QXT44820.1|
+			note	YCF9
+98495	98981	gene
+			gene	trnL(uaa)
+98495	98529	tRNA
+98934	98981
+			product	tRNA-Leu
+100165	100554	gene
+			gene	rpl19
+100165	100554	CDS
+			product	ribosomal protein L19
+			transl_table	11
+			protein_id	gb|QXT44798.1|
+101123	101683	gene
+			gene	ycf4
+101123	101683	CDS
+			product	photosystem I assembly protein Ycf4
+			transl_table	11
+			protein_id	gb|QXT44786.1|
+			note	gug start codon
+103459	103389	gene
+			gene	trnG(gcc)
+103459	103389	tRNA
+			product	tRNA-Gly
+104760	104632	gene
+			gene	psbJ
+104760	104632	CDS
+			product	photosystem II protein J
+			transl_table	11
+			protein_id	gb|QXT44822.1|
+105090	104974	gene
+			gene	psbL
+105090	104974	CDS
+			product	photosystem II protein L
+			transl_table	11
+			protein_id	gb|QXT44825.1|
+105233	105114	gene
+			gene	psbF
+			note	gug start codon
+105233	105114	CDS
+			product	photosystem II cytochrome b559 beta subunit
+			transl_table	11
+			protein_id	gb|QXT44824.1|
+			note	gug start codon
+105505	105254	gene
+			gene	psbE
+105505	105254	CDS
+			product	photosystem II cytochrome b559 alpha subunit
+			transl_table	11
+			protein_id	gb|QXT44810.1|
+108687	108574	gene
+			gene	petG
+108687	108574	CDS
+			product	cytochrome b6/f complex subunit V
+			transl_table	11
+			protein_id	gb|QXT44826.1|
+108929	108834	gene
+			gene	petL
+108929	108834	CDS
+			product	cytochrome b6/f complex subunit VI
+			transl_table	11
+			protein_id	gb|QXT44833.1|
+110577	109345	gene
+			gene	tufA
+110577	109345	CDS
+			product	translational elongation factor Tu
+			transl_table	11
+			protein_id	gb|QXT44769.1|
+111029	110956	gene
+			gene	trnW(cca)
+111029	110956	tRNA
+			product	tRNA-Trp
+111541	111468	gene
+			gene	trnP(ugg)
+111541	111468	tRNA
+			product	tRNA-Pro
+112949	113074	gene
+			gene	psaJ
+112949	113074	CDS
+			product	photosystem I subunit IX
+			transl_table	11
+			protein_id	gb|QXT44823.1|
+114733	114930	gene
+			gene	rpl33
+114733	114930	CDS
+			product	ribosomal protein L33
+			transl_table	11
+			protein_id	gb|QXT44817.1|
+115550	115786	gene
+			gene	rps18
+115550	115786	CDS
+			product	ribosomal protein S18
+			transl_table	11
+			protein_id	gb|QXT44813.1|
+116304	115960	gene
+			gene	rpl20
+116304	115960	CDS
+			product	ribosomal protein L20
+			transl_table	11
+			protein_id	gb|QXT44805.1|
+119865	117960	gene
+			gene	clpP
+119865	119795	CDS
+118542	117960
+			product	ATP-dependent Clp protease proteolytic subunit
+			transl_table	11
+			protein_id	gb|QXT44758.1|
+120282	121808	gene
+			gene	psbB
+120282	121808	CDS
+			product	photosystem II CP47 chlorophyll apoprotein
+			transl_table	11
+			protein_id	gb|QXT44762.1|
+121964	122071	gene
+			gene	psbT
+121964	122071	CDS
+			product	photosystem II protein T
+			transl_table	11
+			protein_id	gb|QXT44830.1|
+122275	122144	gene
+			gene	psbN
+122275	122144	CDS
+			product	photosystem II protein N
+			transl_table	11
+			protein_id	gb|QXT44821.1|
+122388	122624	gene
+			gene	psbH
+122388	122624	CDS
+			product	photosystem II 10 kDa phosphoprotein
+			transl_table	11
+			protein_id	gb|QXT44814.1|
+122766	124938	gene
+			gene	petB
+122766	122771	CDS
+124297	124938
+			product	cytochrome b6/f complex apocytochrome b6
+			transl_table	11
+			protein_id	gb|QXT44753.1|
+125243	125725	gene
+			gene	petD
+125243	125725	CDS
+			product	cytochrome b6/f complex subunit IV
+			transl_table	11
+			protein_id	gb|QXT44790.1|
+126610	126194	gene
+			gene	rpl12
+126610	126194	CDS
+			product	ribosomal protein L12
+			transl_table	11
+			protein_id	gb|QXT44794.1|
+129118	128036	gene
+			gene	rpoA
+129118	128036	CDS
+			product	RNA polymerase alpha subunit
+			transl_table	11
+			protein_id	gb|QXT44771.1|
+129555	129163	gene
+			gene	rps11
+129555	129163	CDS
+			product	ribosomal protein S11
+			transl_table	11
+			protein_id	gb|QXT44797.1|
+130467	130354	gene
+			gene	rpl36
+130467	130354	CDS
+			product	ribosomal protein L36
+			transl_table	11
+			protein_id	gb|QXT44827.1|
+131775	131539	gene
+			gene	infA
+131775	131539	CDS
+			product	translation initiation factor 1
+			transl_table	11
+			protein_id	gb|QXT44815.1|
+134007	133603	gene
+			gene	rps8
+134007	133603	CDS
+			product	ribosomal protein S8
+			transl_table	11
+			protein_id	gb|QXT44795.1|
+			note	gug start codon
+134730	134170	gene
+			gene	rpl5
+134730	134170	CDS
+			product	ribosomal protein L5
+			transl_table	11
+			protein_id	gb|QXT44787.1|
+135173	134805	gene
+			gene	rpl14
+135173	134805	CDS
+			product	ribosomal protein L14
+			transl_table	11
+			protein_id	gb|QXT44799.1|
+137839	135608	gene
+			gene	rpl16
+137839	137831	CDS
+136012	135608
+			product	ribosomal protein L16
+			transl_table	11
+			protein_id	gb|QXT44751.1|
+139479	138820	gene
+			gene	rps3
+139479	138820	CDS
+			product	ribosomal protein S3
+			transl_table	11
+			protein_id	gb|QXT44783.1|
+140067	139702	gene
+			gene	rpl22
+140067	139702	CDS
+			product	ribosomal protein L22
+			transl_table	11
+			protein_id	gb|QXT44800.1|
+140359	140081	gene
+			gene	rps19
+140359	140081	CDS
+			product	ribosomal protein S19
+			transl_table	11
+			protein_id	gb|QXT44808.1|
+143597	140498	gene
+			gene	rpl2
+143597	143201	CDS
+140934	140498
+			product	ribosomal protein L2
+			transl_table	11
+			protein_id	gb|QXT44747.1|
+144089	143817	gene
+			gene	rpl23
+144089	143817	CDS
+			product	ribosomal protein L23
+			transl_table	11
+			protein_id	gb|QXT44809.1|
+146157	146084	gene
+			gene	trnI(cau)
+146157	146084	tRNA
+			product	tRNA-Ile
+146110	156705	repeat_region
+			note	IRb; copy B of inverted repeat region
+			rpt_type	inverted
+146644	146715	gene
+			gene	trnV(gac)
+146644	146715	tRNA
+			product	tRNA-Val
+147049	148554	gene
+			gene	rrs
+147049	148554	rRNA
+			product	small subunit ribosomal RNA
+148708	149705	gene
+			gene	trnI(gau)
+148708	148745	tRNA
+149671	149705
+			product	tRNA-Ile
+149871	150923	gene
+			gene	trnA(ugc)
+149871	149908	tRNA
+150889	150923
+			product	tRNA-Ala
+151431	154771	gene
+			gene	rrl
+151431	153934	rRNA
+154330	154771
+			product	large subunit ribosomal RNA
+154900	155020	gene
+			gene	rrf
+154900	155020	rRNA
+			product	5S ribosomal RNA
+155103	155176	gene
+			gene	trnR(acg)
+155103	155176	tRNA
+			product	tRNA-Arg
+155559	155488	gene
+			gene	trnN(guu)
+155559	155488	tRNA
+			product	tRNA-Asn
+155706	156062	gene
+			gene	ycf20
+155706	156062	CDS
+			product	hypothetical protein RF20
+			transl_table	11
+			protein_id	gb|QXT44802.1|
+158216	156225	gene
+			gene	ndhF
+158216	156225	CDS
+			product	NADH-plastoquinone oxidoreductase subunit 5
+			transl_table	11
+			protein_id	gb|QXT44757.1|
+156706	181161	misc_feature
+			note	SSC; small single-copy region
+158729	159082	gene
+			gene	rpl21
+158729	159082	CDS
+			product	ribosomal protein L21
+			transl_table	11
+			protein_id	gb|QXT44804.1|
+159939	159742	gene
+			gene	rpl32
+159939	159742	CDS
+			product	ribosomal protein L32
+			transl_table	11
+			protein_id	gb|QXT44818.1|
+160702	160782	gene
+			gene	trnL(uag)
+160702	160782	tRNA
+			product	tRNA-Leu
+162144	162743	gene
+			gene	ccsA
+162144	162743	CDS
+			product	cytochrome c biogenesis protein
+			transl_table	11
+			protein_id	gb|QXT44785.1|
+164844	163360	gene
+			gene	ndhD
+164844	163360	CDS
+			product	NADH-plastoquinone oxidoreductase subunit 4
+			transl_table	11
+			protein_id	gb|QXT44763.1|
+165685	165440	gene
+			gene	psaC
+165685	165440	CDS
+			product	photosystem II CP43 chlorophyll apoprotein
+			transl_table	11
+			protein_id	gb|QXT44812.1|
+167029	166727	gene
+			gene	ndhE
+167029	166727	CDS
+			product	NADH-plastoquinone oxidoreductase subunit 4L
+			transl_table	11
+			protein_id	gb|QXT44807.1|
+167792	167271	gene
+			gene	ndhG
+167792	167271	CDS
+			product	NADH-plastoquinone oxidoreductase subunit 6
+			transl_table	11
+			protein_id	gb|QXT44788.1|
+168364	167888	gene
+			gene	ndhI
+168364	167888	CDS
+			product	NADH-plastoquinone oxidoreductase 18 kDa subunit
+			transl_table	11
+			protein_id	gb|QXT44791.1|
+170438	168389	gene
+			gene	ndhA
+170438	169884	CDS
+168958	168389
+			product	NADH-plastoquinone oxidoreductase subunit 1
+			transl_table	11
+			protein_id	gb|QXT44755.1|
+171615	170440	gene
+			gene	ndhH
+171615	170440	CDS
+			product	NADH-plastoquinone oxidoreductase 49 kDa subunit
+			transl_table	11
+			protein_id	gb|QXT44770.1|
+174086	178411	gene
+			gene	ycf1
+174086	178411	CDS
+			product	hypothetical protein RF1
+			transl_table	11
+			protein_id	gb|QXT44743.1|
+180000	178594	gene
+			gene	chlN
+180000	178594	CDS
+			product	photochlorophyllide reductase N subunit
+			transl_table	11
+			protein_id	gb|QXT44768.1|
+181114	180245	gene
+			gene	chlL
+181114	180245	CDS
+			product	protochlorophyllide reductase ATP-binding subunit
+			transl_table	11
+			protein_id	gb|QXT44779.1|
+191757	181162	repeat_region
+			note	IRa; copy A of inverted repeat region
+			rpt_type	inverted
+182161	181805	gene
+			gene	ycf20
+182161	181805	CDS
+			product	hypothetical protein RF20
+			transl_table	11
+			protein_id	gb|QXT44803.1|
+182308	182379	gene
+			gene	trnN(guu)
+182308	182379	tRNA
+			product	tRNA-Asn
+182764	182691	gene
+			gene	trnR(acg)
+182764	182691	tRNA
+			product	tRNA-Arg
+182967	182847	gene
+			gene	rrf
+182967	182847	rRNA
+			product	5S ribosomal RNA
+186436	183096	gene
+			gene	rrl
+186436	183933	rRNA
+183537	183096
+			product	large subunit ribosomal RNA
+187996	186944	gene
+			gene	trnA(ugc)
+187996	187959	tRNA
+186978	186944
+			product	tRNA-Ala
+189159	188162	gene
+			gene	trnI(gau)
+189159	189122	tRNA
+188196	188162
+			product	tRNA-Ile
+190818	189313	gene
+			gene	rrs
+190818	189313	rRNA
+			product	small subunit ribosomal RNA
+191223	191152	gene
+			gene	trnV(gac)
+191223	191152	tRNA
+			product	tRNA-Val
+191710	>191757	gene
+			gene	trnI(cau)
+191710	>191757	tRNA
+			product	tRNA-Ile
+

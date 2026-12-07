@@ -1,0 +1,364 @@
+>Feature gb|MW556320.1|
+211	5876	gene
+			gene	rnl
+211	963	rRNA
+1291	2401
+2620	2627
+2995	3006
+3298	3589
+3919	4157
+4547	4579
+4994	5031
+5266	5278
+5574	5876
+			product	large subunit ribosomal RNA
+5985	6299	gene
+			gene	nad4L
+5985	6299	CDS
+			product	NADH dehydrogenase subunit 4L
+			protein_id	gb|QXT44736.1|
+6699	6617	gene
+			gene	trnY(gua)
+6699	6617	tRNA
+			product	tRNA-Tyr
+6787	6714	gene
+			gene	trnR(ucu)
+6787	6714	tRNA
+			product	tRNA-Arg
+7860	7291	gene
+			gene	rps4
+7860	7291	CDS
+			product	ribosomal protein S4
+			protein_id	gb|QXT44723.1|
+7966	7896	gene
+			gene	trnG(ucc)
+7966	7896	tRNA
+			product	tRNA-Gly
+8034	8118	gene
+			gene	trnS(uga)
+8034	8118	tRNA
+			product	tRNA-Ser
+8154	8894	gene
+			gene	mttB
+8154	8894	CDS
+			product	SecY-independent transporter protein
+			protein_id	gb|QXT44718.1|
+			note	ymf16
+9055	8971	gene
+			gene	trnL(uag)
+9055	8971	tRNA
+			product	tRNA-Leu
+9146	9074	gene
+			gene	trnK(uuu)
+9146	9074	tRNA
+			product	tRNA-Lys
+9223	9150	gene
+			gene	trnI(cau)
+9223	9150	tRNA
+			product	tRNA-Ile
+11299	9316	gene
+			gene	atp9
+11299	11149	CDS
+10139	10071
+9326	9316
+			product	ATP synthase F0 subunit 9
+			protein_id	gb|QXT44705.1|
+11807	11457	gene
+			gene	rps11
+11807	11457	CDS
+			product	ribosomal protein S11
+			protein_id	gb|QXT44735.1|
+12313	12008	gene
+			gene	rpl6
+12313	12008	CDS
+			product	ribosomal protein L6
+			protein_id	gb|QXT44737.1|
+12854	12555	gene
+			gene	rps14
+12854	12555	CDS
+			product	ribosomal protein S14
+			protein_id	gb|QXT44739.1|
+13350	12859	gene
+			gene	rpl5
+13350	12859	CDS
+			product	ribosomal protein L5
+			protein_id	gb|QXT44730.1|
+<13739	13377	gene
+			gene	rpl14
+<13739	13377	CDS
+			product	ribosomal protein L14
+			protein_id	gb|QXT44734.1|
+			note	gug start codon
+			transl_table	11
+14213	13812	gene
+			gene	rpl16
+14213	13812	CDS
+			product	ribosomal protein L16
+			protein_id	gb|QXT44731.1|
+15966	14231	gene
+			gene	rps3
+15966	15893	CDS
+14975	14231
+			product	ribosomal protein S3
+			protein_id	gb|QXT44707.1|
+			transl_table	11
+16229	15966	gene
+			gene	rps19
+16229	15966	CDS
+			product	ribosomal protein S19
+			protein_id	gb|QXT44741.1|
+17014	16196	gene
+			gene	rpl2
+17014	16196	CDS
+			product	ribosomal protein L2
+			protein_id	gb|QXT44714.1|
+17334	17032	gene
+			gene	rps10
+17334	17032	CDS
+			product	ribosomal protein S10
+			protein_id	gb|QXT44738.1|
+18556	17375	gene
+			gene	nad7
+18556	17375	CDS
+			product	NADH dehydrogenase subunit 7
+			protein_id	gb|QXT44712.1|
+18660	18585	gene
+			gene	trnT(ggu)
+18660	18585	tRNA
+			product	tRNA-Thr
+18744	18672	gene
+			gene	trnA(ugc)
+18744	18672	tRNA
+			product	tRNA-Ala
+18834	18747	gene
+			gene	trnS(gcu)
+18834	18747	tRNA
+			product	tRNA-Ser
+18908	18835	gene
+			gene	trnD(guc)
+18908	18835	tRNA
+			product	tRNA-Asp
+18984	18912	gene
+			gene	trnV(uac)
+18984	18912	tRNA
+			product	tRNA-Val
+22415	18992	gene
+			gene	nad3
+22415	22276	CDS
+21373	21303
+19137	18992
+			product	NADH dehydrogenase subunit 3
+			protein_id	gb|QXT44702.1|
+22441	22513	gene
+			gene	trnW(cca)
+22441	22513	tRNA
+			product	tRNA-Trp
+22679	22606	gene
+			gene	trnM(cau)
+22679	22606	tRNA
+			product	tRNA-Met
+24306	22738	gene
+			gene	atp1
+24306	22738	CDS
+			product	ATP synthase F1 subunit alpha
+			protein_id	gb|QXT44709.1|
+<24911	24345	gene
+			gene	nad9
+<24911	24345	CDS
+			product	NADH dehydrogenase subunit 9
+			protein_id	gb|QXT44724.1|
+			note	gug start codon
+			transl_table	11
+24988	25485	CDS
+			product	hypothetical protein
+			protein_id	gb|QXT44729.1|
+			note	Marchantia polymorpha ORF168 like protein
+			transl_table	11
+25633	25561	gene
+			gene	trnH(gug)
+25633	25561	tRNA
+			product	tRNA-His
+25778	25699	gene
+			gene	trnL(uaa)
+25778	25699	tRNA
+			product	tRNA-Leu
+25867	27894	gene
+			gene	nad5
+25867	27894	CDS
+			product	NADH dehydrogenase subunit 5
+			protein_id	gb|QXT44704.1|
+27923	30391	gene
+			gene	nad4
+27923	28898	CDS
+29877	30391
+			product	NADH dehydrogenase subunit 4
+			protein_id	gb|QXT44703.1|
+30443	31915	gene
+			gene	nad2
+30443	31915	CDS
+			product	NADH dehydrogenase subunit 2
+			protein_id	gb|QXT44710.1|
+32506	32009	gene
+			gene	rps7
+32506	32009	CDS
+			product	ribosomal protein S7
+			protein_id	gb|QXT44728.1|
+32883	32503	gene
+			gene	rps12
+32883	32503	CDS
+			product	ribosomal protein S12
+			protein_id	gb|QXT44733.1|
+33014	32941	gene
+			gene	trnE(uuc)
+33014	32941	tRNA
+			product	tRNA-Glu
+33031	33104	gene
+			gene	trnR(acg)
+33031	33104	tRNA
+			product	tRNA-Arg
+33104	33177	gene
+			gene	trnI(gau)
+33104	33177	tRNA
+			product	tRNA-Ile
+33241	33312	gene
+			gene	trnG(gcc)
+33241	33312	tRNA
+			product	tRNA-Gly
+34235	33477	gene
+			gene	atp6
+34235	33477	CDS
+			product	ATP synthase F0 subunit 6
+			protein_id	gb|QXT44717.1|
+34358	34960	gene
+			gene	nad6
+34358	34960	CDS
+			product	NADH dehydrogenase subunit 6
+			protein_id	gb|QXT44722.1|
+34976	35643	gene
+			gene	trnN
+34976	35013	tRNA
+35609	35643
+			product	tRNA-Asn
+35708	37386	gene
+			gene	cox2
+35708	35811	CDS
+36735	37386
+			product	cytochrome c oxidase subunit 2
+			protein_id	gb|QXT44708.1|
+37406	38206	gene
+			gene	cox3
+37406	38206	CDS
+			product	cytochrome c oxidase subunit 3
+			protein_id	gb|QXT44715.1|
+39887	38901	gene
+			gene	nad1
+39887	38901	CDS
+			product	NADH dehydrogenase subunit 1
+			protein_id	gb|QXT44713.1|
+44763	40040	gene
+			gene	cytb
+44763	44490	CDS
+43750	43488
+41257	41107
+40509	40040
+			product	apocytochrome b
+			protein_id	gb|QXT44701.1|
+44839	44910	gene
+			gene	trnQ(uug)
+44839	44910	tRNA
+			product	tRNA-Gln
+46872	44914	gene
+			gene	yejR
+46872	44914	CDS
+			product	heme lyase
+			protein_id	gb|QXT44706.1|
+47629	46892	gene
+			gene	yejU
+47629	46892	CDS
+			product	subunit of ABC transporter for cytochrome c1
+			protein_id	gb|QXT44719.1|
+48270	47626	gene
+			gene	yejV
+48270	47626	CDS
+			product	channel subunit of ABC transporter for cytochrome c1
+			protein_id	gb|QXT44721.1|
+48944	48267	gene
+			gene	rps2
+48944	48267	CDS
+			product	ribosomal protein S2
+			protein_id	gb|QXT44720.1|
+48962	49035	gene
+			gene	trnF(gaa)
+48962	49035	tRNA
+			product	tRNA-Phe
+49167	49097	gene
+			gene	trnC(gca)
+49167	49097	tRNA
+			product	tRNA-Cys
+49192	49737	gene
+			gene	rps1
+49192	49737	CDS
+			product	ribosomal protein S1
+			protein_id	gb|QXT44725.1|
+49725	50246	gene
+			gene	atp8
+49725	50246	CDS
+			product	ATP synthase F0 subunit 8
+			protein_id	gb|QXT44727.1|
+50239	50784	gene
+			gene	ymf39
+50239	50784	CDS
+			product	hypothetical protein
+			protein_id	gb|QXT44726.1|
+50786	56125	gene
+			gene	cox1
+50786	50996	CDS
+52707	53224
+53537	53547
+53886	53980
+54775	54815
+55075	55107
+55466	56125
+			product	cytochrome c oxidase subunit 1
+			protein_id	gb|QXT44700.1|
+			transl_table	11
+51328	52521	gene
+			gene	orf389
+51328	52521	CDS
+			product	putative intron maturase
+			protein_id	gb|QXT44711.1|
+			transl_table	11
+56676	56386	gene
+			gene	sdh4
+56676	56386	CDS
+			product	succinate:cytochrome c oxidoreductase subunit 4
+			protein_id	gb|QXT44740.1|
+57088	56693	gene
+			gene	sdh3
+57088	56693	CDS
+			product	succinate:cytochrome c oxidoreductase subunit 3
+			protein_id	gb|QXT44732.1|
+57184	57111	gene
+			gene	trnP(ugg)
+57184	57111	tRNA
+			product	tRNA-Pro
+57256	59861	gene
+			gene	rrns
+57256	58004	rRNA
+59016	59861
+			product	small subunit ribosomal RNA
+58191	58988	gene
+			gene	orf259
+58191	58988	CDS
+			product	putative DNA endonuclease
+			protein_id	gb|QXT44716.1|
+			transl_table	11
+59997	60115	gene
+			gene	rrn5
+59997	60115	rRNA
+			product	5S ribosomal RNA
+60164	60236	gene
+			gene	trnMf(cau)
+60164	60236	tRNA
+			product	tRNA-Met
+
