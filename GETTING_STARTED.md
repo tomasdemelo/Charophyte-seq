@@ -55,6 +55,8 @@ Rscript scripts/02_pipeline.R run \
   -o ~/charophyte_work/run1_out \
   --mode pooled -u -t 8 -c 8000 -g 150m
 ```
+- **Edit script configs using...** `notepad.exe run_all.R`
+- **Example Run...** `Rscript run_all.R -i /mnt/c/Nanopore/fastq_pass -o /mnt/c/Nanopore/fastq_pass/charophyte_out -m pooled -t 8`
 - **Preview commands first:** add `--dry-run` to `run_all.R` to print the exact pipeline plan before running.
 - **Ultra-light zero-download option:** add `--no-diamond` to skip `01_setup_db.R` and screen strictly with the bundled organelle + epiphyte references and GC calibration.
 - **Quick fixes:** `chmod +x run_all.R scripts/*.R` if permission denied; wrap in `caffeinate -i ...` on macOS to prevent sleep; re-running skips completed steps automatically.
