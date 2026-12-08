@@ -130,7 +130,8 @@ decontam_select <- function(reads, fasta, diamond, org_path, labels_out, core_ou
   fa <- if (file_nonempty(fasta)) read_fasta_records(fasta) else list(ids = character(), seqs = character())
   acgt <- nchar(gsub("[^ACGTacgt]", "", fa$seqs))
   qdt <- data.table(qseqid = fa$ids, length = nchar(fa$seqs), gc = ifelse(acgt > 0L, nchar(gsub("[^GCgc]", "", fa$seqs)) / acgt, 0.0))
-  dm <- if (file_nonempty(diamond)) tryCatch(fread(diamond, sep = "\t", header = FALSE, quote = "", fill = TRUE, showProgress = FALSE, colClasses = list(character = c(1L, 2L, 10L), numeric = c(3L, 6L))), error = function(e) data.table()) else data.table()
+  # Fail loudly if hits cannot be read (do not label every read no_hit).
+  dm <- if (file_nonempty(diamond)) tryCatch(fread(diamond, sep = "\t", header = FALSE, quote = "", fill = TRUE, showProgress = FALSE, colClasses = list(character = c(1L, 2L, 10L), numeric = c(3L, 6L))), error = function(e) stop("Cannot read DIAMOND hits ", diamond, ": ", conditionMessage(e))) else data.table()
   if (nrow(dm)) dm <- dm[!startsWith(V1, "#")]
   if (nrow(dm)) {
     dm[, side := resolve_diamond_sides(dm, taxdump)]
