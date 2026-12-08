@@ -83,6 +83,9 @@ Rscript scripts/01_setup_db.R -d ./databases -t 8 --with-dreissena
 
 ## Quick Start
 
+- **Edit script configs in WSL using...** `notepad.exe run_all.R`
+- **Example Run...** `Rscript run_all.R -i /mnt/c/Nanopore/fastq_pass -o /mnt/c/Nanopore/fastq_pass/charophyte_out -m pooled -t 8`
+
 ### Option A: One-Script Run All (`run_all.R`)
 Edit the `CONFIG` block at the top of `run_all.R` (or pass `--config my_run.R` / CLI flags) to configure everything in one place and run DB setup → core pipeline → 150× organelle assembly → barcode comparison → genome size → nuclear functional bins:
 
