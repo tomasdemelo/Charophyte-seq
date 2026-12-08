@@ -98,6 +98,73 @@ Rscript run_all.R -i /path/to/fastq_pass -o /path/to/workdir -m pooled -t 12
 Rscript run_all.R --config my_run.R
 ```
 
+#### Command-line flags
+
+Flags override the values in `CONFIG` and in any `--config` file.
+
+| Flag | What it does | Default |
+|---|---|---|
+| `-i`, `--input <dir>` | Raw ONT `fastq_pass` folder (with `barcodeXX/` subfolders) | — |
+| `-r`, `--reads <fq>` | One pre-cleaned FASTQ(.gz), instead of `-i` | — |
+| `-o`, `--outdir <dir>` | Output folder (**no spaces**; Flye fails on them) | `~/charophyte_work/run1` |
+| `-m`, `--mode <str>` | `pooled` (one co-assembly) or `barcoded` (one assembly per barcode) | `pooled` |
+| `-t`, `--threads <int>` | CPU threads | `8` |
+| `--no-diamond` | No database download and no DIAMOND; screens with bundled references and GC only. Skips nuclear bins. | off |
+| `--with-dreissena` | Also downloads the zebra mussel genome (~550 MB) as a contaminant reference | off |
+| `--with-uniref` | Also downloads UniRef50 + NCBI taxdump (~35 GB; legacy) | off |
+| `--config <file.R>` | Loads settings from an R file (see below) | — |
+| `--dry-run` | Prints every planned command without running anything | off |
+| `-h`, `--help` | Shows help | — |
+
+Give exactly one of `-i` or `-r`.
+
+#### All settings (`CONFIG` block in `run_all.R`)
+
+Settings without a flag can be changed only in `CONFIG` or in a `--config` file.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `input_dir` / `input_reads` | `""` | Same as `-i` / `-r` |
+| `out_dir` | `~/charophyte_work/run1` | Same as `-o` |
+| `mode` | `"pooled"` | Same as `-m` |
+| `threads` | `8` | Same as `-t` |
+| `include_unclassified` | `TRUE` | Adds `unclassified/` reads in pooled mode |
+| `setup_db` | `TRUE` | Builds the light DIAMOND DB on the first run (skipped if already built) |
+| `db_dir` | `"./databases"` | Where databases are stored |
+| `with_dreissena` / `with_uniref` / `no_diamond` | `FALSE` | Same as the matching flags |
+| `contam_genomes` | `""` | Your own contaminant FASTA list (`""` = repo defaults) |
+| `taxdump` | `""` | NCBI taxdump folder (needed only with UniRef50) |
+| `run_core_pipeline` | `TRUE` | Step 2: clean → decontaminate → assemble → polish → partition |
+| `length_cutoff` | `8000` | Long/short read split (bp) for assembly |
+| `genome_size` | `"150m"` | Flye `--genome-size` estimate |
+| `polisher` | `"medaka"` | `"medaka"`, `"racon"` or `"none"` |
+| `run_organelle_150x` | `TRUE` | Step 3: cpDNA/mtDNA assembly at fixed depth |
+| `organelle_depth` | `150` | Depth for Step 3 |
+| `polish_organelles` | `TRUE` | Polishes the Step 3 organelle assemblies |
+| `run_organelle_compare` | `TRUE` | Step 4: per-barcode organelle variants and NJ trees (needs `-i`) |
+| `run_genome_size` | `TRUE` | Step 5: genome-size estimate from probe depth (not run in `barcoded` mode) |
+| `kraken_db` | `""` | Optional Kraken2 DB to filter reads for Step 5 |
+| `run_nuclear_bins` | `TRUE` | Step 6: functional bins of nuclear contigs (needs DIAMOND) |
+
+#### Using a config file
+
+Keep `run_all.R` unchanged and put your settings in a small R file. Change only what you need:
+
+```r
+# my_run.R
+CONFIG$input_dir      <- "/mnt/c/Nanopore/run1/fastq_pass"
+CONFIG$out_dir        <- "~/charophyte_out"
+CONFIG$threads        <- 14L
+CONFIG$genome_size    <- "200m"
+CONFIG$with_dreissena <- TRUE
+CONFIG$run_genome_size <- FALSE   # skip a step
+```
+
+```bash
+Rscript run_all.R --config my_run.R --dry-run   # check the plan
+Rscript run_all.R --config my_run.R
+```
+
 ### Option B: Core Pipeline Only (`02_pipeline.R run`)
 Note: Flye requires output paths (`-o`) without spaces.
 
