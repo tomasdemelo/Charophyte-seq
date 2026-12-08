@@ -42,7 +42,7 @@ git clone https://github.com/tomasdemelo/Charophyte-seq.git
 cd Charophyte-seq
 
 # Create & activate environment
-mamba env create -f environment.yml
+conda env create -f environment.yml
 conda activate charophyte-seq
 
 # Option 1 (recommended): Edit CONFIG at the top of run_all.R or pass flags to run everything
