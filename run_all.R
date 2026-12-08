@@ -137,7 +137,7 @@ main <- function() {
             "--mode", cfg$mode, "-c", as.character(cfg$length_cutoff),
             "-g", cfg$genome_size, "-p", cfg$polisher, "-t", as.character(cfg$threads))
     if (isTRUE(cfg$include_unclassified) && tolower(cfg$mode) == "pooled" && nzchar(inp)) a2 <- c(a2, "-u")
-    if (isTRUE(cfg$no_diamond)) a2 <- c(a2, "--no-diamond") else if (file_nonempty(light_db)) a2 <- c(a2, "-d", light_db)
+    if (isTRUE(cfg$no_diamond)) a2 <- c(a2, "--no-diamond") else if (file_nonempty(light_db) || (isTRUE(cfg$dry_run) && need_light)) a2 <- c(a2, "-d", light_db)  # dry run: DB not built yet
     if (nzchar(cfg$contam_genomes)) a2 <- c(a2, "-G", cfg$contam_genomes)
     if (nzchar(cfg$taxdump)) a2 <- c(a2, "-x", cfg$taxdump)
     exec_r("Step 2/6 (core_pipeline)", "02_pipeline.R", a2)
