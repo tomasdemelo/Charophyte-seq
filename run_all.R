@@ -120,6 +120,15 @@ main <- function() {
       run_cmd("Rscript", c(file.path(sdir, script), args))
     }
   }
+  # Per-barcode step: on error, log and go on to the next barcode
+  skipped <- character()
+  exec_r_sample <- function(label, script, args) {
+    if (!per_sample) return(exec_r(label, script, args))
+    tryCatch(exec_r(label, script, args), error = function(e) {
+      msg <- sprintf("%s: %s", label, gsub("[\t\n]+", " ", conditionMessage(e)))
+      message("WARNING: skipped ", msg); skipped <<- c(skipped, msg)
+      if (!isTRUE(cfg$dry_run)) cat("SKIPPED", msg, "\n", file = logf, append = TRUE) })
+  }
 
   # 1. Database setup
   need_light <- isTRUE(cfg$setup_db) && !isTRUE(cfg$no_diamond) && !file_nonempty(light_db)
@@ -164,7 +173,7 @@ main <- function() {
       a3 <- c("assemble", "-r", ext_fq, "--org-bams", org_bam, "-o", sub_d(paste0("organelle_", cfg$organelle_depth, "x"), s),
               "-d", as.character(cfg$organelle_depth), "-t", as.character(cfg$threads))
       if (!isTRUE(cfg$polish_organelles)) a3 <- c(a3, "--no-polish")
-      exec_r(paste0("Step 3/6 (organelle_150x:", s, ")"), "03_organelles.R", a3)
+      exec_r_sample(paste0("Step 3/6 (organelle_150x:", s, ")"), "03_organelles.R", a3)
     }
   }
 
@@ -200,10 +209,19 @@ main <- function() {
       dmnd_tsv <- file.path(sub_d("analysis", s), "coasm_contigs.diamond.tsv")
       a6 <- c("nuclear-bins", "-i", nuc_fa, "--diamond-tsv", dmnd_tsv,
               "-o", sub_d("nuclear_bins", s), "-t", as.character(cfg$threads))
-      exec_r(paste0("Step 6/6 (nuclear_bins:", s, ")"), "04_qc_and_plots.R", a6)
+      exec_r_sample(paste0("Step 6/6 (nuclear_bins:", s, ")"), "04_qc_and_plots.R", a6)
     }
   } else if (isTRUE(cfg$run_nuclear_bins)) {
     cat("[nuclear_bins] Skipped (--no-diamond enabled; functional binning requires DIAMOND hits).\n")
+  }
+  # Report everything that was skipped
+  fails <- c(file.path(out, "assembly_output", "failed_samples.tsv"),
+             Sys.glob(file.path(out, "organelle_compare", c("failed_barcodes.tsv", "*/failed_barcodes.tsv"))))
+  fails <- fails[file.exists(fails)]
+  if (length(skipped) || length(fails)) {
+    cat("\n>>> WARNING: some barcodes were skipped.\n")
+    for (m in skipped) cat("  ", m, "\n")
+    for (f in fails) cat("   see", f, "\n")
   }
   cat(">>> run_all.R finished.\n")
 }

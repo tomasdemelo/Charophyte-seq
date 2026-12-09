@@ -42,7 +42,8 @@ Charophyte-seq/
 │   └── decontamination/                   # run2_epiphytes.fa.gz (18 MB), run1_contam.fa.gz (8.7 MB), 228-taxa FASTA, Read Until TOML, catalog
 ├── tests/
 │   ├── test_helpers.R                     # Unit tests for scripts/helpers.R
-│   └── test_multi_run.R                   # Tests for multi-run input (-i run1,run2)
+│   ├── test_multi_run.R                   # Tests for multi-run input (-i run1,run2)
+│   └── test_skip_failed.R                 # Tests that failed barcodes are skipped
 └── scripts/                               # 5-script R suite (~1,410 lines total)
     ├── helpers.R                          # Shared CLI, system2(), FASTA/FASTQ, PAF interval-union & taxdump helpers
     ├── 01_setup_db.R                      # Download Chara braunii + Swiss-Prot -> databases/light/plant_vs_nonplant.dmnd
@@ -68,6 +69,7 @@ conda env create -f environment.yml
 conda activate charophyte-seq
 Rscript tests/test_helpers.R
 Rscript tests/test_multi_run.R
+Rscript tests/test_skip_failed.R
 ```
 
 > **GPU (optional):** conda picks the PyTorch build per machine: CUDA if an NVIDIA driver is found (Linux/WSL2), otherwise CPU (no CUDA download); macOS gets its own build. No edits needed. Check with `python -c "import torch; print(torch.cuda.is_available())"` (`True` = GPU; medaka logs `Model device: cuda:0`). Polish all barcodes on the same device: GPU and CPU consensus can differ slightly.
@@ -100,6 +102,12 @@ Rscript run_all.R -i /path/to/fastq_pass -o /path/to/workdir --dry-run
 Rscript run_all.R -i /path/to/fastq_pass -o /path/to/workdir -m pooled -t 12
 Rscript run_all.R --config my_run.R
 ```
+
+#### Failed barcodes
+If one barcode fails (e.g. too few long reads for Flye), it is skipped and the run goes on.
+- Assembly: reason in `assembly_output/failed_samples.tsv`; later steps use only good barcodes.
+- Organelle compare: reason in `organelle_compare/failed_barcodes.tsv`; tree built from the rest.
+- `run_all.R` ends with a `WARNING: some barcodes were skipped` list. It stops only if every barcode fails.
 
 #### Several sequencing runs (co-assembly)
 Give the `fastq_pass` folders as a comma list (pooled mode only):

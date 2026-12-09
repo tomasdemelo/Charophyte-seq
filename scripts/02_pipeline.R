@@ -271,7 +271,7 @@ cmd_assemble <- function(opts) {
   if (decontam) for (s in samples) if (file_nonempty(clean_for(s))) cmd_decontam(list(input = clean_for(s), outdir = file.path(outdir, "Decontam", s), sample = s, threads = as.character(threads), contam_genomes = opts$contam_genomes, protein_db = if (!no_dmnd && file_nonempty(dbi$db)) dbi$db else NULL, no_diamond = no_dmnd, taxdump = opts$taxdump))
   if (isTRUE(opts$stop_after_decontam)) return(invisible(samples))  # multi-run: clean + screen only
   dkey <- if (decontam) paste0(" decontam=", decon_set, " no_diamond=", as.integer(no_dmnd), if (!is.null(opts$contam_genomes) && nzchar(opts$contam_genomes)) paste0(" contam_genomes=", opts$contam_genomes) else "") else ""
-  ok <- character(); fail <- character()
+  ok <- character(); fail <- character(); why <- character()
   for (s in samples) {
     cfq <- reads_for(s); if (!file_nonempty(cfq)) next
     od <- file.path(outdir, "assembly_output", s); dir.create(od, recursive = TRUE, showWarnings = FALSE)
@@ -300,11 +300,16 @@ cmd_assemble <- function(opts) {
         } else if (polisher == "medaka") { mp <- file.path(od, "medaka_polish"); unlink(mp, recursive = TRUE); run_cmd("medaka_consensus", c("-i", cfq, "-d", merged, "-o", mp, "-t", as.character(threads), if (nzchar(medaka_model)) c("-m", medaka_model))); file.copy(file.path(mp, "consensus.fasta"), polished, overwrite = TRUE) } })
       if (has_np && !file.exists(file.path(od, ".nanoplot.done"))) tryCatch({ np <- file.path(outdir, "NanoPlot", s); dir.create(np, recursive = TRUE, showWarnings = FALSE); run_cmd("NanoPlot", c("--fastq", cfq, "--outdir", np, "--threads", as.character(threads), "--plots", "dot", "kde")); file.create(file.path(od, ".nanoplot.done")) }, error = function(e) NULL)
       TRUE
-    }, error = function(e) { message("Assembly failed for ", s, ": ", e$message); FALSE })
-    if (isTRUE(res)) ok <- c(ok, s) else fail <- c(fail, s)
+    }, error = function(e) { message("Assembly failed for ", s, ": ", e$message); conditionMessage(e) })
+    if (isTRUE(res)) ok <- c(ok, s) else { fail <- c(fail, s); why <- c(why, gsub("[\t\n]+", " ", res)) }
   }
   if (length(ok)) writeLines(ok, file.path(outdir, "assembly_output", ".last_samples"))
-  if (!length(ok) && !length(fail)) stop("No non-empty samples were assembled"); if (length(fail)) stop("Assembly failed for: ", paste(fail, collapse = ", ")); ok
+  # Failed samples are skipped and logged; stop only if none worked
+  ff <- file.path(outdir, "assembly_output", "failed_samples.tsv"); unlink(ff)
+  if (length(fail)) writeLines(c("sample\treason", paste(fail, why, sep = "\t")), ff)
+  if (!length(ok) && !length(fail)) stop("No non-empty samples were assembled")
+  if (!length(ok)) stop("Assembly failed for all samples: ", paste(fail, collapse = ", "))
+  if (length(fail)) message("WARNING: skipped failed samples (see ", ff, "): ", paste(fail, collapse = ", ")); ok
 }
 
 cmd_align <- function(opts) {

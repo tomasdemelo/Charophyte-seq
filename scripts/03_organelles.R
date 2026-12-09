@@ -7,7 +7,8 @@
   for (fr in rev(sys.frames())) if (!is.null(fr$ofile)) return(dirname(normalizePath(fr$ofile, mustWork = FALSE)))
   getwd()
 })
-source(file.path(.sd, "helpers.R"), local = FALSE)
+.hp <- c(file.path(.sd, "helpers.R"), file.path(getwd(), "scripts", "helpers.R"))
+source(.hp[file.exists(.hp)][1L], local = FALSE)
 prepend_conda_path()
 
 usage <- function(sub = NULL) {
@@ -146,10 +147,12 @@ stage1_consensus <- function(clean_dir, outdir, mito, chloro, min_depth, min_qua
   fqs <- sort(Sys.glob(file.path(clean_dir, "barcode*", "barcode*_combined.fastq*")))
   fqs <- fqs[grepl("\\.fastq(\\.gz)?$", fqs)]
   if (!length(fqs)) stop("No barcode*/barcode*_combined.fastq files found in: ", clean_dir)
+  unlink(file.path(outdir, "failed_barcodes.tsv"))
   for (fq in fqs) {
     bc <- sub("_combined\\.fastq(\\.gz)?$", "", basename(fq)); d <- file.path(outdir, bc)
     if (file_nonempty(file.path(d, "consensus.fa"))) { message(bc, ": done in an earlier run, skipping."); next }
     dir.create(d, recursive = TRUE, showWarnings = FALSE); message(">>> ", bc)
+    err <- tryCatch({
     paf <- tempfile(fileext = ".paf")
     run_cmd("minimap2", c("-x", "map-ont", "-t", as.character(threads), refs$org_fa, fq), stdout = paf, stderr = FALSE)
     kept <- filter_paf_coverage(paf, min_cov = 0.5, primary_only = TRUE); unlink(paf)
@@ -168,9 +171,14 @@ stage1_consensus <- function(clean_dir, outdir, mito, chloro, min_depth, min_qua
       sprintf("bcftools view -i 'QUAL>=%g' -Oz -o %s %s && bcftools index -f %s", min_qual, shQuote(pvgz), shQuote(vgz), shQuote(pvgz)),
       sprintf("bcftools consensus -f %s -m %s %s 2>%s | awk -v bc=%s '/^>/ { print $0 \"_\" bc; next } { print }' > %s", shQuote(refs$org_fa), shQuote(bed), shQuote(pvgz), shQuote(file.path(d, "consensus.log")), shQuote(bc), shQuote(file.path(d, "consensus.fa"))),
       sep = " && "))
-    unlink(org_fq)
+    unlink(org_fq); NULL
+    }, error = function(e) conditionMessage(e))
+    # Failed barcode: drop partial consensus, log, go on
+    if (!is.null(err)) { unlink(file.path(d, c("consensus.fa", "organelle_reads.fastq"))); message("WARNING: ", bc, " skipped: ", err)
+      cat(sprintf("%s\t%s\n", bc, gsub("[\t\n]+", " ", err)), file = file.path(outdir, "failed_barcodes.tsv"), append = TRUE) }
   }
   cfas <- sort(Sys.glob(file.path(outdir, "barcode*", "consensus.fa")))
+  if (!length(cfas)) stop("No barcode consensus built (see ", file.path(outdir, "failed_barcodes.tsv"), ")")
   for (org in c("mito", "chloro")) {
     all_fa <- file.path(outdir, paste0(org, "_all.fa"))
     write_fasta_record("reference", refs[[paste0(org, "_seq")]], all_fa)
