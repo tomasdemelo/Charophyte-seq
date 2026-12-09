@@ -107,7 +107,7 @@ usage_pipeline <- function(cmd = NULL) {
     align = "Usage: Rscript 02_pipeline.R align -a <assembly.fa> -r <reads.fq> -o <outdir> [-d db --no-diamond -G contam --org-reads fqs -t 8]\n",
     classify = "Usage: Rscript 02_pipeline.R classify --assembly <fa> --coverage <tsv> --org-paf <paf> --out-dir <dir> [--contam-paf <paf> --diamond-tsv <tsv> --taxdump <dir>]\n",
     partition = "Usage: Rscript 02_pipeline.R partition --out-dir <dir> [--annotated-tsv <tsv> --assembly-fasta <fa> --reads-bam <bam>] [--reads <fq> --coasm-bam <bam> --org-bams <bams> --partition-dir <dir> --preasm-remaining <fq>] [-t 8]\n",
-    run = "Usage: Rscript 02_pipeline.R run (-i <fastq_pass> | -r <reads.fq>) -o <workdir> [--mode pooled|barcoded --pooled/-P --barcoded -u -c 8000 -g 150m -t 8 -d db --no-diamond -G contam -x taxdump --preasm-remaining fqs]\n",
+    run = "Usage: Rscript 02_pipeline.R run (-i <fastq_pass>[,<fastq_pass2>...] | -r <reads.fq>) -o <workdir> [--mode pooled|barcoded --pooled/-P --barcoded -u -c 8000 -g 150m -t 8 -d db --no-diamond -G contam -x taxdump --preasm-remaining fqs]\n",
     "Usage: Rscript 02_pipeline.R <run|decontam|assemble|align|classify|partition> [options]\nRun 'Rscript 02_pipeline.R <subcommand> --help' for subcommand options.\n"))
 }
 
@@ -237,8 +237,9 @@ cmd_assemble <- function(opts) {
   check_tools(req[!is.na(req)]); if (!file_nonempty(dcs_ref)) stop("DCS reference not found: ", dcs_ref); has_np <- nzchar(Sys.which("NanoPlot"))
   for (d in c("Clean", "NanoPlot", "assembly_output")) dir.create(file.path(outdir, d), recursive = TRUE, showWarnings = FALSE)
 
-  if (nzchar(reads_file)) samples <- strip_fq_ext(reads_file) else {
-    ck <- paste0("dcs_cksum=", trimws(run_cmd("cksum", dcs_ref, stdout = TRUE)[1L]))
+  if (nzchar(reads_file)) samples <- opts$asm_name %nz% strip_fq_ext(reads_file) else {
+    run_tag <- opts$run_tag %nz% ""  # multi-run: label reads with run=<name>
+    ck <- paste0("dcs_cksum=", trimws(run_cmd("cksum", dcs_ref, stdout = TRUE)[1L]), if (nzchar(run_tag)) paste0(" run=", run_tag))
     fqs <- Filter(function(f) !grepl("/(fastq_fail|Clean|assembly_output)/", f), list.files(input_dir, "\\.fastq\\.gz$", recursive = TRUE, full.names = TRUE))
     bcs <- ifelse(grepl("barcode[0-9]+", fqs), sub(".*(barcode[0-9]+).*", "\\1", fqs), ifelse(isTRUE(opts$include_unclassified) & grepl("unclassified|unassigned", fqs), "unclassified", ""))
     bc_map <- split(fqs[nzchar(bcs)], bcs[nzchar(bcs)]); if (!length(bc_map)) stop("No barcoded *.fastq.gz files found in ", input_dir)
@@ -250,8 +251,8 @@ cmd_assemble <- function(opts) {
       run_shell(sprintf("gzip -dc %s > %s", paste(shQuote(bc_map[[bc]]), collapse = " "), shQuote(raw)))
       ids <- if (bc == "unclassified") names(BARCODE_SEQS) else bc
       targs <- paste(vapply(ids, function(id) sprintf("-g AAGGTTAA%sCAGCACCT -a AGGTGCTG%sTTAACCTT", BARCODE_SEQS[[id]], chartr("ACGT", "TGCA", paste(rev(strsplit(BARCODE_SEQS[[id]], "")[[1L]]), collapse = ""))), ""), collapse = " ")
-      run_shell(sprintf("cutadapt -j %s -e 0.2 -O 10 -n 2 -m 100 %s %s 2> %s | chopper --contam %s -t %s | awk -v bc=%s 'NR%%4==1 && $0 !~ /(^|[[:space:]])barcode=/{print $0 \" barcode=\" bc; next}{print}' > %s",
-                        shQuote(threads), targs, shQuote(raw), shQuote(file.path(bdir, paste0(bc, "_cutadapt.log"))), shQuote(dcs_ref), shQuote(threads), shQuote(bc), shQuote(clean)))
+      run_shell(sprintf("cutadapt -j %s -e 0.2 -O 10 -n 2 -m 100 %s %s 2> %s | chopper --contam %s -t %s | awk -v bc=%s -v rt=%s 'NR%%4==1{if ($0 !~ /(^|[[:space:]])barcode=/) $0 = $0 \" barcode=\" bc; if (rt != \"\" && $0 !~ /(^|[[:space:]])run=/) $0 = $0 \" run=\" rt}{print}' > %s",
+                        shQuote(threads), targs, shQuote(raw), shQuote(file.path(bdir, paste0(bc, "_cutadapt.log"))), shQuote(dcs_ref), shQuote(threads), shQuote(bc), shQuote(run_tag), shQuote(clean)))
       unlink(raw); writeLines(ck, done_f); unlink(Sys.glob(file.path(outdir, "assembly_output", bc, ".*.done"))); cleaned_now <- c(cleaned_now, bc)
     }
     samples <- barcodes
@@ -268,6 +269,7 @@ cmd_assemble <- function(opts) {
   clean_for <- function(s) if (nzchar(reads_file)) reads_file else file.path(outdir, "Clean", s, paste0(s, "_combined.fastq"))
   reads_for <- function(s) if (decontam) file.path(outdir, "Decontam", s, sprintf("%s_%s.fastq", s, decon_set)) else clean_for(s)
   if (decontam) for (s in samples) if (file_nonempty(clean_for(s))) cmd_decontam(list(input = clean_for(s), outdir = file.path(outdir, "Decontam", s), sample = s, threads = as.character(threads), contam_genomes = opts$contam_genomes, protein_db = if (!no_dmnd && file_nonempty(dbi$db)) dbi$db else NULL, no_diamond = no_dmnd, taxdump = opts$taxdump))
+  if (isTRUE(opts$stop_after_decontam)) return(invisible(samples))  # multi-run: clean + screen only
   dkey <- if (decontam) paste0(" decontam=", decon_set, " no_diamond=", as.integer(no_dmnd), if (!is.null(opts$contam_genomes) && nzchar(opts$contam_genomes)) paste0(" contam_genomes=", opts$contam_genomes) else "") else ""
   ok <- character(); fail <- character()
   for (s in samples) {
@@ -411,7 +413,7 @@ extract_reads <- function(reads_fq, coasm_bam, org_bams, part_dir, outdir, preas
       if (any(hc & !ir & !ioc & !inc)) stop("Unknown contig reference in coasm BAM: ", cref[which(hc & !ir & !ioc & !inc)[1L]])
       hor <- !is.na(oref); io <- ioc | (!hc & hor); inm <- inc; inu <- !hc & !hor; ina <- inm | inu
       cp_f <- !is.na(oref) & (grepl("MW556321", oref, fixed = TRUE) | grepl("chloro", tolower(oref), fixed = TRUE))
-      oc <<- oc + sum(io & cp_f); mc <<- mc + sum(io & !cp_f & hor); oc_only <<- oc_only + sum(ioc & !hor); nn_ov <<- nn_ov + sum(inm & hor); fa <- paste0(">", rids, "\n", seqs)
+      oc <<- oc + sum(io & cp_f); mc <<- mc + sum(io & !cp_f & hor); oc_only <<- oc_only + sum(ioc & !hor); nn_ov <<- nn_ov + sum(inm & hor); fa <- paste0(">", substring(ln[i1], 2L), "\n", seqs)
       if (any(io)) { writeLines(fa[io], fo); l_org <<- c(l_org, sl[io]) }; if (any(ina)) writeLines(fa[ina], fna)
       if (any(inm)) { writeLines(fa[inm], fnm); l_nm <<- c(l_nm, sl[inm]) }; if (any(inu)) l_nu <<- c(l_nu, sl[inu])
       if (any(ir)) { writeLines(fa[ir], frf); writeLines(ln[rep(ir, each = 4L)], frq); l_rp <<- c(l_rp, sl[ir]) }
@@ -419,7 +421,7 @@ extract_reads <- function(reads_fq, coasm_bam, org_bams, part_dir, outdir, preas
     if (length(preasm_rem)) { sids <- unique(unlist(seen, use.names = FALSE))
       for (pf in preasm_rem) if (file_nonempty(pf)) each_fastq_chunk(pf, function(pl, p1, pr, ps, psl) {
         fresh <- is.na(chmatch(pr, sids)) & !duplicated(pr)
-        if (any(fresh)) { sids <<- c(sids, pr[fresh]); pre_n <<- pre_n + sum(fresh); l_rr <<- c(l_rr, psl[fresh]); writeLines(paste0(">", pr[fresh], "\n", ps[fresh]), frf); writeLines(pl[rep(fresh, each = 4L)], frq) }
+        if (any(fresh)) { sids <<- c(sids, pr[fresh]); pre_n <<- pre_n + sum(fresh); l_rr <<- c(l_rr, psl[fresh]); writeLines(paste0(">", substring(pl[p1[fresh]], 2L), "\n", ps[fresh]), frf); writeLines(pl[rep(fresh, each = 4L)], frq) }
       }, chunk_lines = 400000L) }
   }, finally = { close(fo); close(fna); close(fnm); close(frf); close(frq) })
   file.rename(t_rf, o_rf); file.rename(t_rq, o_rq)
@@ -446,14 +448,40 @@ cmd_partition <- function(opts) {
   if (has_rd) { require_opts(opts, "org_bams", "partition"); extract_reads(opts$reads, opts$coasm_bam, opts$org_bams, opts$partition_dir %nz% outdir, outdir, opts$preasm_remaining %||% character(), threads) }
 }
 
+# Multi-run: clean and screen each run alone (own GC cutoff), then join reads for one co-assembly.
+prep_runs <- function(inputs, opts, outdir, no_dmnd, db) {
+  runs <- sprintf("run%d", seq_along(inputs))
+  for (i in seq_along(runs)) cmd_assemble(modifyList(opts, list(input = inputs[i], outdir = file.path(outdir, "runs", runs[i]), mode = "pooled", pooled = NULL, barcoded = NULL,
+                                                                no_diamond = no_dmnd, protein_db = db, decontam = TRUE, stop_after_decontam = TRUE, run_tag = runs[i])))
+  per <- function(sub, suffix) file.path(outdir, "runs", runs, sub, "pooled", paste0("pooled", suffix))
+  ext <- per("Decontam", "_extended.fastq"); rem <- per("Decontam", "_remaining.fastq.gz"); cln <- per("Clean", "_combined.fastq")
+  for (f in c(ext, cln)) if (!file_nonempty(f)) stop("Missing per-run file: ", f)
+  join <- function(src, dest) { dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE); mk <- file.path(dirname(dest), ".join.done")
+    key <- paste(src, file.size(src), collapse = " "); if (file_nonempty(dest) && file.exists(mk) && identical(readLines(mk, n = 1L, warn = FALSE), key)) return(invisible())
+    unlink(mk); run_shell(sprintf("cat %s > %s", paste(shQuote(src), collapse = " "), shQuote(dest))); writeLines(key, mk) }
+  join(ext, file.path(outdir, "Decontam", "pooled", "pooled_extended.fastq"))
+  join(cln, file.path(outdir, "Clean", "pooled", "pooled_combined.fastq"))
+  writeLines(paste(runs, inputs, sep = "\t"), file.path(outdir, "runs", "runs.tsv"))
+  list(ext = ext, rem = rem)
+}
+
 cmd_run <- function(opts) {
   outdir <- opts$outdir %nz% opts$out_dir; inp <- opts$input %nz% ""; rds <- opts$reads %nz% ""
   if (!nzchar(outdir) || (!nzchar(inp) && !nzchar(rds))) stop("run requires -o <outdir> and (-i <fastq_pass> or -r <reads.fq>)")
-  refs <- repo_refs(); mr <- resolve_mode(opts); mode <- mr$mode; dbi <- resolve_db(opts, refs); no_dmnd <- isTRUE(opts$no_diamond)
+  inputs <- Filter(nzchar, trimws(strsplit(inp, ",", fixed = TRUE)[[1L]])); multi <- length(inputs) > 1L
+  refs <- repo_refs(); mr <- resolve_mode(opts); mode <- mr$mode
+  if (multi && mode != "pooled") stop("Several runs (-i run1,run2) need --mode pooled")
+  if (multi && nzchar(rds)) stop("Use -i run1,run2 or -r, not both")
+  for (d in inputs) if (!dir.exists(d)) stop("Input folder not found: ", d)
+  dbi <- resolve_db(opts, refs); no_dmnd <- isTRUE(opts$no_diamond)
   if (dbi$explicit && !no_dmnd && !file_nonempty(dbi$db)) stop("Specified DIAMOND DB not found: ", dbi$db)
   if (!no_dmnd && !file_nonempty(dbi$db)) { warning("No DIAMOND DB found; running --no-diamond."); no_dmnd <- TRUE }
-  taxdump <- opts$taxdump %nz% Sys.getenv("NCBI_TAXDUMP")
-  cmd_assemble(modifyList(opts, list(outdir = outdir, no_diamond = no_dmnd, protein_db = if (!no_dmnd && file_nonempty(dbi$db)) dbi$db else NULL, decontam = nzchar(inp))))
+  taxdump <- opts$taxdump %nz% Sys.getenv("NCBI_TAXDUMP"); db <- if (!no_dmnd && file_nonempty(dbi$db)) dbi$db else NULL
+  if (multi) {
+    mr_runs <- prep_runs(inputs, opts, outdir, no_dmnd, db)
+    cmd_assemble(modifyList(opts, list(input = NULL, mode = NULL, pooled = NULL, barcoded = NULL, include_unclassified = NULL, reads = file.path(outdir, "Decontam", "pooled", "pooled_extended.fastq"),
+                                       asm_name = "pooled", outdir = outdir, decontam = FALSE)))
+  } else cmd_assemble(modifyList(opts, list(outdir = outdir, no_diamond = no_dmnd, protein_db = db, decontam = nzchar(inp))))
   if (nzchar(inp)) {
     if (mode == "pooled") { samples <- "pooled"; layout <- "flat" } else { layout <- "per_sample"; ls <- file.path(outdir, "assembly_output", ".last_samples")
       samples <- if (file_nonempty(ls)) setdiff(readLines(ls, warn = FALSE), c("", "pooled")) else character()
@@ -462,13 +490,14 @@ cmd_run <- function(opts) {
   } else { if (mr$explicit) warning("--mode=", mode, " ignored with -r"); samples <- strip_fq_ext(rds); layout <- "flat" }
   for (s in samples) {
     ext_fq <- if (nzchar(inp)) file.path(outdir, "Decontam", s, paste0(s, "_extended.fastq")) else rds
-    pre_rem <- if (nzchar(inp)) file.path(outdir, "Decontam", s, paste0(s, "_remaining.fastq.gz")) else (opts$preasm_remaining %||% character())
+    pre_rem <- if (multi) mr_runs$rem else if (nzchar(inp)) file.path(outdir, "Decontam", s, paste0(s, "_remaining.fastq.gz")) else (opts$preasm_remaining %||% character())
     asm <- file.path(outdir, "assembly_output", s, "polished_assembly.fasta"); if (!file_nonempty(asm) || !file_nonempty(ext_fq)) stop("Missing assembly or extended FASTQ for ", s)
     sub_d <- function(base) if (layout == "per_sample") file.path(outdir, base, s) else file.path(outdir, base)
     an_d <- sub_d("analysis"); cl_d <- sub_d("classified"); pt_d <- sub_d("stage1_partition")
-    cmd_align(list(assembly = asm, reads = ext_fq, outdir = an_d, threads = opts$threads, no_diamond = no_dmnd, protein_db = if (!no_dmnd && file_nonempty(dbi$db)) dbi$db else NULL, contam_genomes = opts$contam_genomes))
+    org_bams <- if (multi) file.path(an_d, sprintf("org_run%d.bam", seq_along(inputs))) else file.path(an_d, "org_reads.bam")
+    cmd_align(list(assembly = asm, reads = ext_fq, org_reads = if (multi) paste(mr_runs$ext, collapse = ",") else NULL, outdir = an_d, threads = opts$threads, no_diamond = no_dmnd, protein_db = if (!no_dmnd && file_nonempty(dbi$db)) dbi$db else NULL, contam_genomes = opts$contam_genomes))
     cmd_classify(list(assembly = asm, coverage = file.path(an_d, "coasm_coverage.tsv"), org_paf = file.path(an_d, "org_contigs.paf"), contam_paf = file.path(an_d, "contam_contigs.paf"), diamond_tsv = file.path(an_d, "coasm_contigs.diamond.tsv"), outdir = cl_d, taxdump = taxdump))
-    cmd_partition(list(annotated_tsv = file.path(cl_d, "coasm_contigs_annotated.tsv"), assembly = asm, outdir = pt_d, reads_bam = file.path(an_d, "coasm_reads.bam"), reads = ext_fq, coasm_bam = file.path(an_d, "coasm_reads.bam"), org_bams = file.path(an_d, "org_reads.bam"), preasm_remaining = pre_rem, threads = opts$threads))
+    cmd_partition(list(annotated_tsv = file.path(cl_d, "coasm_contigs_annotated.tsv"), assembly = asm, outdir = pt_d, reads_bam = file.path(an_d, "coasm_reads.bam"), reads = ext_fq, coasm_bam = file.path(an_d, "coasm_reads.bam"), org_bams = org_bams, preasm_remaining = pre_rem, threads = opts$threads))
   }
   message(">>> Pipeline complete! Outputs in: ", file.path(outdir, "stage1_partition"))
 }
