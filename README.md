@@ -98,6 +98,19 @@ Rscript run_all.R -i /path/to/fastq_pass -o /path/to/workdir -m pooled -t 12
 Rscript run_all.R --config my_run.R
 ```
 
+#### Several sequencing runs (co-assembly)
+Give the `fastq_pass` folders as a comma list (pooled mode only):
+```bash
+Rscript run_all.R -i /path/to/run1/fastq_pass,/path/to/run2/fastq_pass -o /path/to/r1_r2 -m pooled -t 12
+```
+- Each run is trimmed and screened on its own (own GC cutoff) in `runs/run1/`, `runs/run2/`, ... (`runs/runs.tsv` maps names to folders).
+- Every read name gets `barcode=barcodeXX run=runN`, so reads stay traceable after joining (also kept in the `stage1_partition` read FASTAs).
+- Extended reads are joined into `Decontam/pooled/pooled_extended.fastq` for one co-assembly.
+- Alignment makes `analysis/org_run1.bam`, `org_run2.bam`, ...; `stage1_partition/remaining_reads.*` include every run's pre-assembly screened reads.
+- Genome size uses the joined clean reads (`Clean/pooled/pooled_combined.fastq`); barcode comparison runs per run (`organelle_compare/run1/`, ...).
+
+This replaces the manual Option C steps below.
+
 #### Command-line flags
 
 Flags override the values in `CONFIG` and in any `--config` file.

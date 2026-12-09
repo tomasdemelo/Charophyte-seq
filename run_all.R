@@ -8,7 +8,7 @@
 # ==============================================================================
 CONFIG <- list(
   # --- Input & Output (leave input_dir OR input_reads empty; set at least one) ---
-  input_dir            = "",                          # Raw ONT fastq_pass folder (with barcodeXX/)
+  input_dir            = "",                          # Raw ONT fastq_pass folder (with barcodeXX/); several runs: "run1/fastq_pass,run2/fastq_pass"
   input_reads          = "",                          # OR a single pre-cleaned FASTQ(.gz)
   out_dir              = "~/charophyte_work/run1",    # Output folder (NO SPACES for Flye!)
   mode                 = "pooled",                    # "pooled" (co-assemble) or "barcoded"
@@ -53,7 +53,7 @@ prepend_conda_path()
 usage <- paste(
   "Usage: Rscript run_all.R [options]",
   "  --config <file.R>    Optional R script overriding CONFIG list",
-  "  -i, --input <dir>    Raw ONT fastq_pass directory",
+  "  -i, --input <dir>    Raw ONT fastq_pass directory (several runs: dir1,dir2; pooled only)",
   "  -r, --reads <fq>     Pre-cleaned FASTQ(.gz) (alternative to -i)",
   "  -o, --outdir <dir>   Output directory (no spaces when assembling)",
   "  -m, --mode <str>     pooled | barcoded (default: pooled)",
@@ -97,6 +97,9 @@ main <- function() {
   out <- path.expand(cfg$out_dir)
   if (!nzchar(inp) && !nzchar(rds)) stop("Set input_dir or input_reads in CONFIG (or pass -i / -r).\n", usage)
   if (nzchar(inp) && nzchar(rds)) stop("Specify either input_dir (-i) OR input_reads (-r), not both.")
+  inputs <- Filter(nzchar, trimws(strsplit(inp, ",", fixed = TRUE)[[1L]])); multi <- length(inputs) > 1L
+  if (multi) { inp <- paste(path.expand(inputs), collapse = ","); if (tolower(cfg$mode) != "pooled") stop("Several runs in -i need mode = \"pooled\".") }
+  runs <- sprintf("run%d", seq_along(inputs))
   if (!nzchar(out)) stop("Set out_dir in CONFIG (or pass -o).")
   if ((isTRUE(cfg$run_core_pipeline) || isTRUE(cfg$run_organelle_150x)) && grepl(" ", out, fixed = TRUE)) {
     stop("Flye does not allow spaces in out_dir: ", out)
@@ -157,7 +160,7 @@ main <- function() {
   if (isTRUE(cfg$run_organelle_150x)) {
     for (s in samples) {
       ext_fq <- if (nzchar(inp)) file.path(out, "Decontam", s, paste0(s, "_extended.fastq")) else rds
-      org_bam <- file.path(sub_d("analysis", s), "org_reads.bam")
+      org_bam <- if (multi) paste(file.path(sub_d("analysis", s), sprintf("org_%s.bam", runs)), collapse = ",") else file.path(sub_d("analysis", s), "org_reads.bam")
       a3 <- c("assemble", "-r", ext_fq, "--org-bams", org_bam, "-o", sub_d(paste0("organelle_", cfg$organelle_depth, "x"), s),
               "-d", as.character(cfg$organelle_depth), "-t", as.character(cfg$threads))
       if (!isTRUE(cfg$polish_organelles)) a3 <- c(a3, "--no-polish")
@@ -167,7 +170,11 @@ main <- function() {
 
   # 4. Per-barcode organelle comparison
   if (isTRUE(cfg$run_organelle_compare) && nzchar(inp)) {
-    exec_r("Step 4/6 (organelle_compare)", "03_organelles.R",
+    if (multi) for (r in runs) {  # barcodes repeat across runs, so compare each run alone
+      exec_r(paste0("Step 4/6 (organelle_compare:", r, ")"), "03_organelles.R",
+             c("compare", "-i", file.path(out, "runs", r, "Clean"), "-o", file.path(out, "organelle_compare", r),
+               "-t", as.character(cfg$threads)))
+    } else exec_r("Step 4/6 (organelle_compare)", "03_organelles.R",
            c("compare", "-i", file.path(out, "Clean"), "-o", file.path(out, "organelle_compare"),
              "-t", as.character(cfg$threads)))
   }
