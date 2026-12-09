@@ -70,7 +70,7 @@ Rscript tests/test_helpers.R
 Rscript tests/test_multi_run.R
 ```
 
-> **GPU (optional):** `environment.yml` installs CUDA PyTorch so medaka polishes on an NVIDIA GPU (Linux/WSL2). Check with `python -c "import torch; print(torch.cuda.is_available())"` (should print `True`; medaka logs `Model device: cuda:0`). On macOS or CPU-only machines, delete the `pip:` block in `environment.yml` first. Polish all barcodes on the same device: GPU and CPU consensus can differ slightly.
+> **GPU (optional):** conda picks the PyTorch build per machine: CUDA if an NVIDIA driver is found (Linux/WSL2), otherwise CPU (no CUDA download); macOS gets its own build. No edits needed. Check with `python -c "import torch; print(torch.cuda.is_available())"` (`True` = GPU; medaka logs `Model device: cuda:0`). Polish all barcodes on the same device: GPU and CPU consensus can differ slightly.
 
 ### 2. Download Lightweight Reference Database (`~115 MB`, Recommended Default)
 ```bash

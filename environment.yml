@@ -25,9 +25,7 @@ dependencies:
   - chopper
   - diamond
   - nanoplot
-  - pip
-  # CUDA torch so medaka runs on NVIDIA GPU (Linux/WSL2). medaka 2.2.2 needs torch 2.9.
-  # On macOS or CPU-only machines, delete the pip block below.
-  - pip:
-      - --extra-index-url https://download.pytorch.org/whl/cu128
-      - torch==2.9.1+cu128
+  # medaka 2.2.2 needs pytorch 2.9. conda picks the build per machine:
+  # CUDA build if an NVIDIA driver is found (Linux/WSL2), else CPU build (no CUDA download).
+  # macOS gets its own CPU build. No edits needed.
+  - pytorch=2.9

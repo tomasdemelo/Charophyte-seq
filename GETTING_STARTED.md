@@ -57,7 +57,7 @@ Rscript scripts/02_pipeline.R run \
 ```
 - **Edit script configs using...** `notepad.exe run_all.R`
 - **Example Run...** `Rscript run_all.R -i /mnt/c/Nanopore/fastq_pass -o /mnt/c/Nanopore/fastq_pass/charophyte_out -m pooled -t 8`
-- **GPU polishing:** on WSL2/Linux with an NVIDIA GPU, medaka uses it automatically (log shows `Model device: cuda:0`). Install the NVIDIA driver on **Windows**, not inside WSL. On macOS, delete the `pip:` block in `environment.yml` before creating the env.
+- **GPU polishing:** install the NVIDIA driver on **Windows** (not inside WSL) *before* creating the env; conda then installs the CUDA build of PyTorch and medaka uses the GPU (`Model device: cuda:0`). No GPU or macOS: CPU build, no edits needed.
 - **Preview commands first:** add `--dry-run` to `run_all.R` to print the exact pipeline plan before running.
 - **Ultra-light zero-download option:** add `--no-diamond` to skip `01_setup_db.R` and screen strictly with the bundled organelle + epiphyte references and GC calibration.
 - **Quick fixes:** `chmod +x run_all.R scripts/*.R` if permission denied; wrap in `caffeinate -i ...` on macOS to prevent sleep; re-running skips completed steps automatically.
