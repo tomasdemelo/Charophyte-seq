@@ -70,6 +70,8 @@ Rscript tests/test_helpers.R
 Rscript tests/test_multi_run.R
 ```
 
+> **GPU (optional):** `environment.yml` installs CUDA PyTorch so medaka polishes on an NVIDIA GPU (Linux/WSL2). Check with `python -c "import torch; print(torch.cuda.is_available())"` (should print `True`; medaka logs `Model device: cuda:0`). On macOS or CPU-only machines, delete the `pip:` block in `environment.yml` first. Polish all barcodes on the same device: GPU and CPU consensus can differ slightly.
+
 ### 2. Download Lightweight Reference Database (`~115 MB`, Recommended Default)
 ```bash
 # Default: Chara braunii + Swiss-Prot -> databases/light/plant_vs_nonplant.dmnd (~115 MB, no taxdump)
