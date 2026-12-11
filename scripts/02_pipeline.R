@@ -15,6 +15,8 @@ CUTOFFS <- c(0.50, 0.525, 0.55, 0.575, 0.60, 0.625, 0.65, 0.70, 1.01)
 NUCLEAR_CATS <- c("Non-coding / Repeat", "Retrotransposon / TE", "Named Plant Gene", "Uncharacterized Plant", "Core Histone")
 ORGANELLE_CATS <- c("Chloroplast", "Mitochondrion")
 PARTS <- c("nuclear_clean", "organelle", "remaining")
+FLYE_KEEP <- c("assembly.fasta", "assembly_info.txt", "assembly_graph.gfa", "assembly_graph.gv", "flye.log", "params.json")
+MEDAKA_TMP <- c("calls_to_draft.bam", "calls_to_draft.bam.bai", "consensus_probs.hdf")
 BARCODE_SEQS <- c(
   barcode01 = "CACAAAGACACCGACAACTTTCTT", barcode02 = "ACAGACGACTACAAACGGAATCGA", barcode03 = "CCTGGTAACTGGGACACAAGACTC",
   barcode04 = "TAGGGAAACACGATAGAATCCGAA", barcode05 = "AAGGTTACACAAACCCTGGACAAG", barcode06 = "GACTACTTTCTGCCTTTGCGAGAA",
@@ -36,6 +38,11 @@ repo_refs <- function() {
        contam = paste(contam_files[file.exists(contam_files)], collapse = ","),
        dcs = file.path(r, "references", "lambda_phage_NC_001416.1.fasta"),
        default_db = file.path(r, "databases", "light", "plant_vs_nonplant.dmnd"))
+}
+# One manifest per run: the top command sets it, called steps reuse it
+claim_manifest <- function(dir) {
+  if (nzchar(Sys.getenv("CHAROPHYTE_MANIFEST"))) return(FALSE)
+  dir.create(dir, recursive = TRUE, showWarnings = FALSE); Sys.setenv(CHAROPHYTE_MANIFEST = file.path(normalizePath(dir), "lean_manifest.tsv")); TRUE
 }
 strip_fq_ext <- function(p) sub("\\.(fastq|fq)(\\.gz)?$", "", basename(p))
 require_opts <- function(opts, keys, cmd) {
@@ -102,13 +109,14 @@ scan_bam_primary <- function(bam_path, threads) {
 }
 usage_pipeline <- function(cmd = NULL) {
   cat(switch(cmd %nz% "top",
-    decontam = "Usage: Rscript 02_pipeline.R decontam -i <reads.fq> -o <outdir> [-s sample -t 8 -G contam.fa -d db.dmnd --no-diamond -x taxdump --min-len 200 --min-id 0.3 --gc-max]\n  Standalone: --prep-only (--reads --organelle --contam --fasta --counts) | --select-only (--reads --fasta --diamond --organelle --labels --core --extended --summary [--remaining])\n",
-    assemble = "Usage: Rscript 02_pipeline.R assemble (-i <fastq_pass> | -r <reads.fq>) [-o .] [-m pooled|barcoded --pooled/-P --barcoded -c 8000 -g 150m -t 8 -a flye|miniasm -p medaka|racon|none -n 2 -M model -u -D dcs.fa -X --decontam-set extended -G contam -d db --no-diamond -x taxdump]\n",
-    align = "Usage: Rscript 02_pipeline.R align -a <assembly.fa> -r <reads.fq> -o <outdir> [-d db --no-diamond -G contam --org-reads fqs -t 8]\n",
+    decontam = "Usage: Rscript 02_pipeline.R decontam -i <reads.fq> -o <outdir> [-s sample -t 8 -G contam.fa -d db.dmnd --no-diamond -x taxdump --min-len 200 --min-id 0.3 --gc-max --outputs lean|full]\n  Standalone: --prep-only (--reads --organelle --contam --fasta --counts) | --select-only (--reads --fasta --diamond --organelle --labels --core --extended --summary [--remaining])\n",
+    assemble = "Usage: Rscript 02_pipeline.R assemble (-i <fastq_pass> | -r <reads.fq>) [-o .] [-m pooled|barcoded --pooled/-P --barcoded -c 8000 -g 150m -t 8 -a flye|miniasm -p medaka|racon|none -n 2 -M model -u -D dcs.fa -X --decontam-set extended -G contam -d db --no-diamond -x taxdump --outputs lean|full]\n",
+    align = "Usage: Rscript 02_pipeline.R align -a <assembly.fa> -r <reads.fq> -o <outdir> [-d db --no-diamond -G contam --org-reads fqs -t 8 --outputs lean|full]\n",
     classify = "Usage: Rscript 02_pipeline.R classify --assembly <fa> --coverage <tsv> --org-paf <paf> --out-dir <dir> [--contam-paf <paf> --diamond-tsv <tsv> --taxdump <dir>]\n",
-    partition = "Usage: Rscript 02_pipeline.R partition --out-dir <dir> [--annotated-tsv <tsv> --assembly-fasta <fa> --reads-bam <bam>] [--reads <fq> --coasm-bam <bam> --org-bams <bams> --partition-dir <dir> --preasm-remaining <fq>] [-t 8]\n",
-    run = "Usage: Rscript 02_pipeline.R run (-i <fastq_pass>[,<fastq_pass2>...] | -r <reads.fq>) -o <workdir> [--mode pooled|barcoded --pooled/-P --barcoded -u -c 8000 -g 150m -t 8 -d db --no-diamond -G contam -x taxdump --preasm-remaining fqs]\n",
-    "Usage: Rscript 02_pipeline.R <run|decontam|assemble|align|classify|partition> [options]\nRun 'Rscript 02_pipeline.R <subcommand> --help' for subcommand options.\n"))
+    partition = "Usage: Rscript 02_pipeline.R partition --out-dir <dir> [--annotated-tsv <tsv> --assembly-fasta <fa> --reads-bam <bam>] [--reads <fq> --coasm-bam <bam> --org-bams <bams> --partition-dir <dir> --preasm-remaining <fq>] [-t 8 --outputs lean|full]\n",
+    run = "Usage: Rscript 02_pipeline.R run (-i <fastq_pass>[,<fastq_pass2>...] | -r <reads.fq>) -o <workdir> [--mode pooled|barcoded --pooled/-P --barcoded -u -c 8000 -g 150m -t 8 -d db --no-diamond -G contam -x taxdump --preasm-remaining fqs --outputs lean|full]\n",
+    tidy = "Usage: Rscript 02_pipeline.R tidy -o <workdir> [--dry-run]\n  Removes redundant or rebuildable files from a finished run and gzips Clean reads.\n  Each change is logged (path, size, md5) in <workdir>/lean_manifest.tsv.\n",
+    "Usage: Rscript 02_pipeline.R <run|decontam|assemble|align|classify|partition|tidy> [options]\n  --outputs lean (default): skip or remove redundant files, logged in lean_manifest.tsv | full: keep every file\nRun 'Rscript 02_pipeline.R <subcommand> --help' for subcommand options.\n"))
 }
 
 decontam_prep <- function(reads, org_path, con_path, fasta_out, counts_out, min_len = 200L) {
@@ -130,8 +138,8 @@ decontam_select <- function(reads, fasta, diamond, org_path, labels_out, core_ou
   fa <- if (file_nonempty(fasta)) read_fasta_records(fasta) else list(ids = character(), seqs = character())
   acgt <- nchar(gsub("[^ACGTacgt]", "", fa$seqs))
   qdt <- data.table(qseqid = fa$ids, length = nchar(fa$seqs), gc = ifelse(acgt > 0L, nchar(gsub("[^GCgc]", "", fa$seqs)) / acgt, 0.0))
-  # Fail loudly if hits cannot be read (do not label every read no_hit).
-  dm <- if (file_nonempty(diamond)) tryCatch(fread(diamond, sep = "\t", header = FALSE, quote = "", fill = TRUE, showProgress = FALSE, colClasses = list(character = c(1L, 2L, 10L), numeric = c(3L, 6L))), error = function(e) stop("Cannot read DIAMOND hits ", diamond, ": ", conditionMessage(e))) else data.table()
+  # No hits (--no-diamond or zero matches) -> every read no_hit. Fail loudly if hits exist but cannot be read.
+  dm <- if (has_rows(diamond)) tryCatch(fread(diamond, sep = "\t", header = FALSE, quote = "", fill = TRUE, showProgress = FALSE, colClasses = list(character = c(1L, 2L, 10L), numeric = c(3L, 6L))), error = function(e) stop("Cannot read DIAMOND hits ", diamond, ": ", conditionMessage(e))) else data.table()
   if (nrow(dm)) dm <- dm[!startsWith(V1, "#")]
   if (nrow(dm)) {
     dm[, side := resolve_diamond_sides(dm, taxdump)]
@@ -156,22 +164,23 @@ decontam_select <- function(reads, fasta, diamond, org_path, labels_out, core_ou
   tryCatch({ writeLines("id\tgroup\tlength\tgc\tkept_as", lcon); if (nrow(qdt)) writeLines(sprintf("%s\t%s\t%d\t%.4f\t%s", qdt$qseqid, qdt$group, qdt$length, qdt$gc, qdt$kept_as), lcon) }, finally = close(lcon))
 
   p_ids <- qdt[kept_as == "plant", qseqid]; nh_ids <- qdt[kept_as == "nohit_kept", qseqid]; write_rem <- nzchar(rem_out)
-  tc <- paste0(core_out, ".tmp"); te <- paste0(ext_out, ".tmp"); tr <- if (write_rem) paste0(rem_out, ".tmp") else NULL
-  fc <- file(tc, "wt"); fe <- file(te, "wt"); fr <- if (write_rem) (if (endsWith(rem_out, ".gz")) gzfile(tr, "wt") else file(tr, "wt")) else NULL
+  write_core <- nzchar(core_out)  # lean: core not written (subset of extended)
+  tc <- if (write_core) paste0(core_out, ".tmp") else NULL; te <- paste0(ext_out, ".tmp"); tr <- if (write_rem) paste0(rem_out, ".tmp") else NULL
+  fc <- if (write_core) file(tc, "wt") else NULL; fe <- file(te, "wt"); fr <- if (write_rem) (if (endsWith(rem_out, ".gz")) gzfile(tr, "wt") else file(tr, "wt")) else NULL
   nc <- c(plant = 0, nohit_kept = 0, organelle = 0, remaining = 0); bc <- nc; tot_in <- 0L
   tryCatch(each_fastq_chunk(reads, function(ln, i1, rids, seqs, sl) {
     tot_in <<- tot_in + length(rids); sln <- as.numeric(sl)
     ip <- !is.na(chmatch(rids, p_ids)); inh <- !ip & !is.na(chmatch(rids, nh_ids)); io <- !ip & !inh & !is.na(chmatch(rids, org_ids)); ke <- ip | inh | io; kc <- ip | io; ir <- !ke
-    if (any(ke)) writeLines(ln[rep(ke, each = 4L)], fe); if (any(kc)) writeLines(ln[rep(kc, each = 4L)], fc); if (write_rem && any(ir)) writeLines(ln[rep(ir, each = 4L)], fr)
+    if (any(ke)) writeLines(ln[rep(ke, each = 4L)], fe); if (write_core && any(kc)) writeLines(ln[rep(kc, each = 4L)], fc); if (write_rem && any(ir)) writeLines(ln[rep(ir, each = 4L)], fr)
     nc <<- nc + c(sum(ip), sum(inh), sum(io), sum(ir)); bc <<- bc + c(sum(sln[ip]), sum(sln[inh]), sum(sln[io]), sum(sln[ir]))
-  }), finally = { close(fc); close(fe); if (!is.null(fr)) close(fr) })
-  stopifnot(sum(nc) == tot_in); file.rename(tc, core_out); file.rename(te, ext_out); if (write_rem) file.rename(tr, rem_out)
+  }), finally = { if (!is.null(fc)) close(fc); close(fe); if (!is.null(fr)) close(fr) })
+  stopifnot(sum(nc) == tot_in); if (write_core) file.rename(tc, core_out); file.rename(te, ext_out); if (write_rem) file.rename(tr, rem_out)
   if (nrow(qdt)) {
     gb <- qdt[, .(bases = sum(as.numeric(length))), by = group][order(-bases)]
     slines <- c(slines, "", paste0("Query reads by label (% of bases): ", paste(sprintf("%s %.1f%%", gb$group, 100 * gb$bases / sum(gb$bases)), collapse = ", ")))
   }
   ws <- paste(vapply(c("plant", "nohit_kept", "organelle", "remaining"), function(k) sprintf("%s %.0f reads (%.1f Mb)", k, nc[[k]], bc[[k]] / 1e6), ""), collapse = ", ")
-  slines <- c(slines, paste0("Written: ", ws), sprintf("core:      %s (%.1f Mb)", core_out, (bc[["plant"]] + bc[["organelle"]]) / 1e6),
+  slines <- c(slines, paste0("Written: ", ws), sprintf("core:      %s (%.1f Mb)", if (write_core) core_out else "not written (lean outputs)", (bc[["plant"]] + bc[["organelle"]]) / 1e6),
               sprintf("extended:  %s (%.1f Mb)", ext_out, (bc[["plant"]] + bc[["organelle"]] + bc[["nohit_kept"]]) / 1e6),
               if (write_rem) sprintf("remaining: %s (%.1f Mb)", rem_out, bc[["remaining"]] / 1e6))
   writeLines(slines, summary_out); cat(paste(slines, collapse = "\n"), "\n")
@@ -208,7 +217,10 @@ cmd_decontam <- function(opts) {
     writeLines(sort(ids), con_ids_p)
   }
   qfa <- paste0(pfx, ".query.fa"); cnts <- paste0(pfx, ".prep_counts.tsv")
-  if (!file_nonempty(qfa)) decontam_prep(reads, org_ids_p, con_ids_p, qfa, cnts, min_len)
+  core_fq <- paste0(pfx, "_core.fastq"); ext_fq <- paste0(pfx, "_extended.fastq"); rem_fq <- paste0(pfx, "_remaining.fastq.gz")
+  want_core <- !is_lean() || isTRUE(opts$need_core)
+  need_sel <- !file_nonempty(ext_fq) || (want_core && !file.exists(core_fq)) || !file.exists(rem_fq)
+  if (!file_nonempty(qfa) && (need_sel || !file_nonempty(dmnd_gz))) decontam_prep(reads, org_ids_p, con_ids_p, qfa, cnts, min_len)
   if (!file_nonempty(dmnd_gz)) {
     tmp_gz <- paste0(dmnd_gz, ".tmp")
     if (no_dmnd || !file_nonempty(qfa)) { con <- gzfile(tmp_gz, "wt"); close(con); file.rename(tmp_gz, dmnd_gz) } else {
@@ -218,8 +230,11 @@ cmd_decontam <- function(opts) {
       file.rename(tmp_gz, dmnd_gz)
     }
   }
-  core_fq <- paste0(pfx, "_core.fastq"); ext_fq <- paste0(pfx, "_extended.fastq"); rem_fq <- paste0(pfx, "_remaining.fastq.gz")
-  if (!file_nonempty(ext_fq) || !file.exists(core_fq) || !file.exists(rem_fq)) decontam_select(reads, qfa, dmnd_gz, org_ids_p, paste0(pfx, ".labels.tsv.gz"), core_fq, ext_fq, paste0(pfx, ".summary.txt"), rem_fq, taxdump, gc_max)
+  if (need_sel) {
+    decontam_select(reads, qfa, dmnd_gz, org_ids_p, paste0(pfx, ".labels.tsv.gz"), if (want_core) core_fq else "", ext_fq, paste0(pfx, ".summary.txt"), rem_fq, taxdump, gc_max)
+    if (!want_core) { unlink(core_fq); log_manifest("not_written", core_fq, 0, "-", "subset of _extended.fastq (plant + organelle reads, see labels.tsv.gz); --outputs full or --decontam-set core writes it", manifest_for(outdir)) }
+  }
+  if (is_lean()) lean_remove(qfa, "DIAMOND query FASTA; rebuilt from clean reads if needed", manifest_for(outdir))
 }
 
 cmd_assemble <- function(opts) {
@@ -236,6 +251,8 @@ cmd_assemble <- function(opts) {
   req <- c("cutadapt", "chopper", "minimap2", "flye", if (assembler == "miniasm") "miniasm", if (polisher == "racon") "racon", if (polisher == "medaka") "medaka_consensus", if (decontam && !no_dmnd) "diamond")
   check_tools(req[!is.na(req)]); if (!file_nonempty(dcs_ref)) stop("DCS reference not found: ", dcs_ref); has_np <- nzchar(Sys.which("NanoPlot"))
   for (d in c("Clean", "NanoPlot", "assembly_output")) dir.create(file.path(outdir, d), recursive = TRUE, showWarnings = FALSE)
+  if (claim_manifest(outdir)) on.exit(Sys.unsetenv("CHAROPHYTE_MANIFEST"), add = TRUE)
+  lean <- is_lean(); mf <- manifest_for(outdir)
 
   if (nzchar(reads_file)) samples <- opts$asm_name %nz% strip_fq_ext(reads_file) else {
     run_tag <- opts$run_tag %nz% ""  # multi-run: label reads with run=<name>
@@ -247,28 +264,31 @@ cmd_assemble <- function(opts) {
     for (bc in barcodes) {
       bdir <- file.path(outdir, "Clean", bc); dir.create(bdir, recursive = TRUE, showWarnings = FALSE); done_f <- file.path(bdir, ".clean.done")
       if (file.exists(done_f) && identical(readLines(done_f, n = 1L, warn = FALSE), ck)) next
-      unlink(done_f); raw <- file.path(bdir, paste0(bc, "_raw.fastq")); clean <- file.path(bdir, paste0(bc, "_combined.fastq"))
+      unlink(done_f); raw <- file.path(bdir, paste0(bc, "_raw.fastq")); clean <- file.path(bdir, paste0(bc, "_combined.fastq", if (lean) ".gz" else ""))
+      unlink(file.path(bdir, paste0(bc, c("_combined.fastq", "_combined.fastq.gz"))))  # lean: Clean reads gzipped
       run_shell(sprintf("gzip -dc %s > %s", paste(shQuote(bc_map[[bc]]), collapse = " "), shQuote(raw)))
       ids <- if (bc == "unclassified") names(BARCODE_SEQS) else bc
       targs <- paste(vapply(ids, function(id) sprintf("-g AAGGTTAA%sCAGCACCT -a AGGTGCTG%sTTAACCTT", BARCODE_SEQS[[id]], chartr("ACGT", "TGCA", paste(rev(strsplit(BARCODE_SEQS[[id]], "")[[1L]]), collapse = ""))), ""), collapse = " ")
-      run_shell(sprintf("cutadapt -j %s -e 0.2 -O 10 -n 2 -m 100 %s %s 2> %s | chopper --contam %s -t %s | awk -v bc=%s -v rt=%s 'NR%%4==1{if ($0 !~ /(^|[[:space:]])barcode=/) $0 = $0 \" barcode=\" bc; if (rt != \"\" && $0 !~ /(^|[[:space:]])run=/) $0 = $0 \" run=\" rt}{print}' > %s",
-                        shQuote(threads), targs, shQuote(raw), shQuote(file.path(bdir, paste0(bc, "_cutadapt.log"))), shQuote(dcs_ref), shQuote(threads), shQuote(bc), shQuote(run_tag), shQuote(clean)))
+      run_shell(sprintf("cutadapt -j %s -e 0.2 -O 10 -n 2 -m 100 %s %s 2> %s | chopper --contam %s -t %s | awk -v bc=%s -v rt=%s 'NR%%4==1{if ($0 !~ /(^|[[:space:]])barcode=/) $0 = $0 \" barcode=\" bc; if (rt != \"\" && $0 !~ /(^|[[:space:]])run=/) $0 = $0 \" run=\" rt}{print}' %s",
+                        shQuote(threads), targs, shQuote(raw), shQuote(file.path(bdir, paste0(bc, "_cutadapt.log"))), shQuote(dcs_ref), shQuote(threads), shQuote(bc), shQuote(run_tag), paste(if (lean) "| gzip -1 >" else ">", shQuote(clean))))
       unlink(raw); writeLines(ck, done_f); unlink(Sys.glob(file.path(outdir, "assembly_output", bc, ".*.done"))); cleaned_now <- c(cleaned_now, bc)
     }
     samples <- barcodes
     if (pool) {
       pdir <- file.path(outdir, "Clean", "pooled"); dir.create(pdir, recursive = TRUE, showWarnings = FALSE); pkey <- paste0(paste(barcodes, collapse = " "), " ", ck); pdone <- file.path(pdir, ".pool.done")
-      if (length(cleaned_now) || !file.exists(pdone) || !identical(readLines(pdone, n = 1L, warn = FALSE), pkey)) {
-        unlink(pdone); pfq <- file.path(pdir, "pooled_combined.fastq"); unlink(pfq)
-        for (bc in barcodes) run_shell(sprintf("awk -v bc=%s 'NR%%4==1 && $0 !~ /(^|[[:space:]])barcode=/{print $0 \" barcode=\" bc; next}{print}' %s >> %s", shQuote(bc), shQuote(file.path(outdir, "Clean", bc, paste0(bc, "_combined.fastq"))), shQuote(pfq)))
-        writeLines(pkey, pdone); unlink(Sys.glob(file.path(outdir, "assembly_output", "pooled", ".*.done")))
+      pfq0 <- file.path(pdir, "pooled_combined.fastq"); same_key <- !length(cleaned_now) && file.exists(pdone) && identical(readLines(pdone, n = 1L, warn = FALSE), pkey)
+      # Remade when missing (tidy removes it); later steps reset only when the reads changed
+      if (!same_key || !file_nonempty(pick_fq(pfq0))) {
+        unlink(c(pdone, pfq0, paste0(pfq0, ".gz"))); pfq <- paste0(pfq0, if (lean) ".gz" else "")
+        for (bc in barcodes) run_shell(sprintf("gzip -dcf %s | awk -v bc=%s 'NR%%4==1 && $0 !~ /(^|[[:space:]])barcode=/{print $0 \" barcode=\" bc; next}{print}' %s >> %s", shQuote(pick_fq(file.path(outdir, "Clean", bc, paste0(bc, "_combined.fastq")))), shQuote(bc), if (lean) "| gzip -1" else "", shQuote(pfq)))
+        writeLines(pkey, pdone); if (!same_key) unlink(Sys.glob(file.path(outdir, "assembly_output", "pooled", ".*.done")))
       }
       samples <- "pooled"
     }
   }
-  clean_for <- function(s) if (nzchar(reads_file)) reads_file else file.path(outdir, "Clean", s, paste0(s, "_combined.fastq"))
+  clean_for <- function(s) if (nzchar(reads_file)) reads_file else pick_fq(file.path(outdir, "Clean", s, paste0(s, "_combined.fastq")))
   reads_for <- function(s) if (decontam) file.path(outdir, "Decontam", s, sprintf("%s_%s.fastq", s, decon_set)) else clean_for(s)
-  if (decontam) for (s in samples) if (file_nonempty(clean_for(s))) cmd_decontam(list(input = clean_for(s), outdir = file.path(outdir, "Decontam", s), sample = s, threads = as.character(threads), contam_genomes = opts$contam_genomes, protein_db = if (!no_dmnd && file_nonempty(dbi$db)) dbi$db else NULL, no_diamond = no_dmnd, taxdump = opts$taxdump))
+  if (decontam) for (s in samples) if (file_nonempty(clean_for(s))) cmd_decontam(list(input = clean_for(s), outdir = file.path(outdir, "Decontam", s), sample = s, threads = as.character(threads), contam_genomes = opts$contam_genomes, protein_db = if (!no_dmnd && file_nonempty(dbi$db)) dbi$db else NULL, no_diamond = no_dmnd, taxdump = opts$taxdump, need_core = decon_set == "core"))
   if (isTRUE(opts$stop_after_decontam)) return(invisible(samples))  # multi-run: clean + screen only
   dkey <- if (decontam) paste0(" decontam=", decon_set, " no_diamond=", as.integer(no_dmnd), if (!is.null(opts$contam_genomes) && nzchar(opts$contam_genomes)) paste0(" contam_genomes=", opts$contam_genomes) else "") else ""
   ok <- character(); fail <- character(); why <- character()
@@ -278,15 +298,18 @@ cmd_assemble <- function(opts) {
     lfq <- file.path(od, "long_reads.fastq"); sfq <- file.path(od, "short_reads.fastq"); draft <- file.path(od, "draft_assembly.fasta"); ufq <- file.path(od, "unmapped_reads.fastq.gz"); ufa <- file.path(od, "unmapped_assembly.fasta"); merged <- file.path(od, "merged_assembly.fasta"); polished <- file.path(od, "polished_assembly.fasta"); fresh <- FALSE
     run_step <- function(n, key, fn) { mk <- file.path(od, sprintf(".step%d.done", n)); if (!fresh && file.exists(mk) && identical(readLines(mk, n = 1L, warn = FALSE), key)) return(); fresh <<- TRUE; for (k in n:5) unlink(file.path(od, sprintf(".step%d.done", k))); fn(); writeLines(key, mk) }
     res <- tryCatch({
-      run_step(1L, paste0("lengths", if (nzchar(reads_file)) paste0(" reads=", reads_file) else "", dkey), function() run_shell(sprintf("awk 'NR%%4==2{print length($0)}' %s > %s", shQuote(cfq), shQuote(file.path(od, "read_lengths.txt")))))
-      run_step(2L, paste0("cutoff=", cutoff), function() { unlink(c(lfq, paste0(lfq, ".gz"), sfq, paste0(sfq, ".gz")))
-        run_shell(sprintf("awk -v c=%s -v lf=%s -v sf=%s '{h=$0;if(!(getline s))exit;if(!(getline p))exit;if(!(getline q))exit; if(length(s)>=c)print h\"\\n\"s\"\\n\"p\"\\n\"q>lf; else print h\"\\n\"s\"\\n\"p\"\\n\"q>sf}' %s", shQuote(cutoff), shQuote(lfq), shQuote(sfq), shQuote(cfq)))
-        if (file.exists(sfq)) run_cmd("gzip", c("-f", sfq)); if (!file_nonempty(lfq)) stop("No reads >= ", cutoff, " bp for ", s); run_cmd("gzip", c("-f", lfq)) })
-      run_step(3L, paste0("assembler=", assembler, " genome=", gs), function() { lgz <- paste0(lfq, ".gz")
+      run_step(1L, paste0("lengths", if (nzchar(reads_file)) paste0(" reads=", reads_file) else "", dkey), function() run_shell(sprintf("gzip -dcf %s | awk 'NR%%4==2{print length($0)}' > %s", shQuote(cfq), shQuote(file.path(od, "read_lengths.txt")))))
+      # Long/short split. Lean removes it after step 5, so steps 3-4 remake it if they rerun.
+      do_split <- function() { unlink(c(lfq, paste0(lfq, ".gz"), sfq, paste0(sfq, ".gz")))
+        run_shell(sprintf("gzip -dcf %s | awk -v c=%s -v lf=%s -v sf=%s '{h=$0;if(!(getline s))exit;if(!(getline p))exit;if(!(getline q))exit; if(length(s)>=c)print h\"\\n\"s\"\\n\"p\"\\n\"q>lf; else print h\"\\n\"s\"\\n\"p\"\\n\"q>sf}'", shQuote(cfq), shQuote(cutoff), shQuote(lfq), shQuote(sfq)))
+        if (file.exists(sfq)) run_cmd("gzip", c("-f", sfq)); if (!file_nonempty(lfq)) stop("No reads >= ", cutoff, " bp for ", s); run_cmd("gzip", c("-f", lfq)) }
+      ensure_split <- function() if (!file_nonempty(paste0(lfq, ".gz"))) do_split()
+      run_step(2L, paste0("cutoff=", cutoff), do_split)
+      run_step(3L, paste0("assembler=", assembler, " genome=", gs), function() { ensure_split(); lgz <- paste0(lfq, ".gz")
         if (assembler == "flye") { run_cmd("flye", c("--nano-hq", lgz, "--out-dir", file.path(od, "flye_draft"), "--genome-size", gs, "--threads", as.character(threads))); file.copy(file.path(od, "flye_draft", "assembly.fasta"), draft, overwrite = TRUE) } else {
           ov <- file.path(od, "overlaps.paf.gz"); gfa <- file.path(od, "layout.gfa")
           run_shell(sprintf("minimap2 -x ava-ont -t %s %s %s | gzip -1 > %s && miniasm -f %s %s > %s && awk '/^S/{print \">\"$2\"\\n\"$3}' %s > %s", shQuote(threads), shQuote(lgz), shQuote(lgz), shQuote(ov), shQuote(lgz), shQuote(ov), shQuote(gfa), shQuote(gfa), shQuote(draft))); unlink(c(ov, gfa)) } })
-      run_step(4L, "min_aligned=0.5", function() { writeLines(character(), ufa); sgz <- paste0(sfq, ".gz")
+      run_step(4L, "min_aligned=0.5", function() { ensure_split(); writeLines(character(), ufa); sgz <- paste0(sfq, ".gz")
         if (file.exists(sgz)) { spaf <- file.path(od, "short_vs_draft.paf"); run_shell(sprintf("minimap2 -x map-ont -t %s %s %s > %s", shQuote(threads), shQuote(draft), shQuote(sgz), shQuote(spaf)))
           stream_filter_fastq(sgz, ufq, filter_paf_coverage(spaf, 0.5, primary_only = TRUE)$id, invert = TRUE); unlink(spaf)
           tryCatch({ run_cmd("flye", c("--nano-hq", ufq, "--out-dir", file.path(od, "flye_unmapped"), "--genome-size", "1m", "--threads", as.character(threads))); file.copy(file.path(od, "flye_unmapped", "assembly.fasta"), ufa, overwrite = TRUE) }, error = function(e) warning("Unmapped assembly failed for ", s)) } })
@@ -298,6 +321,12 @@ cmd_assemble <- function(opts) {
           cur <- merged; for (r in seq_len(rounds)) { sam <- file.path(od, "polish.sam"); rf <- file.path(od, sprintf("racon_r%d.fasta", r))
             run_shell(sprintf("minimap2 -ax map-ont -t %s %s %s > %s && racon -t %s %s %s %s > %s", shQuote(threads), shQuote(cur), shQuote(cfq), shQuote(sam), shQuote(threads), shQuote(cfq), shQuote(sam), shQuote(cur), shQuote(rf))); unlink(sam); cur <- rf }; file.copy(cur, polished, overwrite = TRUE)
         } else if (polisher == "medaka") { mp <- file.path(od, "medaka_polish"); unlink(mp, recursive = TRUE); run_cmd("medaka_consensus", c("-i", cfq, "-d", merged, "-o", mp, "-t", as.character(threads), if (nzchar(medaka_model)) c("-m", medaka_model))); file.copy(file.path(mp, "consensus.fasta"), polished, overwrite = TRUE) } })
+      if (lean) {  # drop working files; each is logged in the manifest
+        lean_remove(c(paste0(lfq, ".gz"), paste0(sfq, ".gz"), ufq), sprintf("input reads split at %d bp; remade if a step reruns", cutoff), mf)
+        for (fd in file.path(od, c("flye_draft", "flye_unmapped"))) if (dir.exists(fd))
+          lean_remove(setdiff(list.files(fd, full.names = TRUE, all.files = TRUE, no.. = TRUE), file.path(fd, FLYE_KEEP)), "Flye working files (assembly, info, graph, log kept)", mf)
+        lean_remove(c(file.path(od, "medaka_polish", MEDAKA_TMP), Sys.glob(file.path(od, "*.mmi"))), "medaka working files (consensus.fasta kept)", mf)
+      }
       if (has_np && !file.exists(file.path(od, ".nanoplot.done"))) tryCatch({ np <- file.path(outdir, "NanoPlot", s); dir.create(np, recursive = TRUE, showWarnings = FALSE); run_cmd("NanoPlot", c("--fastq", cfq, "--outdir", np, "--threads", as.character(threads), "--plots", "dot", "kde")); file.create(file.path(od, ".nanoplot.done")) }, error = function(e) NULL)
       TRUE
     }, error = function(e) { message("Assembly failed for ", s, ": ", e$message); conditionMessage(e) })
@@ -318,7 +347,8 @@ cmd_align <- function(opts) {
   dbi <- resolve_db(opts, refs); no_dmnd <- isTRUE(opts$no_diamond); if (dbi$explicit && !no_dmnd && !file_nonempty(dbi$db)) stop("Specified DIAMOND DB not found: ", dbi$db)
   contam_g <- opts$contam_genomes %||% refs$contam; org_in <- strsplit(opts$org_reads %nz% reads, ",", fixed = TRUE)[[1L]]; dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
   org_ref <- file.path(outdir, "organelles_ref.fasta"); writeLines(c(readLines(refs$chloro, warn = FALSE), readLines(refs$mito, warn = FALSE)), org_ref)
-  bam <- file.path(outdir, "coasm_reads.bam"); ensure_bam(asm, reads, bam, threads); cov_tsv <- file.path(outdir, "coasm_coverage.tsv")
+  bam <- file.path(outdir, "coasm_reads.bam"); hit_only <- if (is_lean()) "--sam-hit-only" else ""  # lean: unmapped reads not stored (every step skips them)
+  ensure_bam(asm, reads, bam, threads, hit_only); cov_tsv <- file.path(outdir, "coasm_coverage.tsv")
   if (!file_nonempty(cov_tsv)) run_shell(sprintf("samtools coverage %s > %s", shQuote(bam), shQuote(cov_tsv)))
   org_paf <- file.path(outdir, "org_contigs.paf"); if (!file.exists(org_paf)) { run_shell(sprintf("minimap2 -x asm5 -t %s %s %s > %s", shQuote(threads), shQuote(org_ref), shQuote(asm), shQuote(paste0(org_paf, ".tmp")))); file.rename(paste0(org_paf, ".tmp"), org_paf) }
   con_paf <- file.path(outdir, "contam_contigs.paf")
@@ -327,7 +357,7 @@ cmd_align <- function(opts) {
       run_shell(sprintf("minimap2 -x asm20 -I 4G -t %s --secondary=no %s %s | awk -F'\\t' '$6 !~ /^contam\\|meta\\|/' >> %s || true", shQuote(threads), shQuote(g), shQuote(asm), shQuote(tmp))) }
     file.rename(tmp, con_paf) }
   for (i in seq_along(org_in)) { if (!file_nonempty(org_in[i])) stop("Organelle read FASTQ not found: ", org_in[i])
-    ensure_bam(org_ref, org_in[i], file.path(outdir, if (length(org_in) == 1L) "org_reads.bam" else sprintf("org_run%d.bam", i)), threads, "--secondary=no") }
+    ensure_bam(org_ref, org_in[i], file.path(outdir, if (length(org_in) == 1L) "org_reads.bam" else sprintf("org_run%d.bam", i)), threads, paste("--secondary=no", hit_only)) }
   dm_tsv <- file.path(outdir, "coasm_contigs.diamond.tsv")
   if (!file.exists(dm_tsv)) {
     if (!no_dmnd && nzchar(dbi$db) && file_nonempty(dbi$db)) { check_tools("diamond"); dir.create(file.path(outdir, "tmp"), recursive = TRUE, showWarnings = FALSE)
@@ -393,7 +423,9 @@ partition_contigs <- function(ann_tsv, asm_fa, outdir, reads_bam = "", threads =
   nk <- which(fp == "nuclear_clean"); bed <- file.path(outdir, "nuclear_clean.bed"); writeLines(if (length(nk)) sprintf("%s\t0\t%d", fa$ids[nk], sl[nk]) else character(), bed)
   if (nzchar(Sys.which("samtools"))) {
     for (p in PARTS) { fap <- file.path(outdir, sprintf("%s.fasta", p)); if (file_nonempty(fap)) run_cmd("samtools", c("faidx", fap)) }
-    if (nzchar(reads_bam)) { nb <- file.path(outdir, "nuclear_clean.bam"); run_cmd("samtools", c("view", "-@", as.character(threads), "-b", "-L", bed, reads_bam, "-o", nb)); run_cmd("samtools", c("index", "-@", as.character(threads), nb)); run_cmd("samtools", c("quickcheck", "-v", nb)) }
+    if (nzchar(reads_bam)) { nb <- file.path(outdir, "nuclear_clean.bam")
+      if (is_lean()) { unlink(c(nb, paste0(nb, ".bai"))); log_manifest("not_written", nb, 0, "-", "subset of coasm_reads.bam: samtools view -b -L nuclear_clean.bed coasm_reads.bam", manifest_for(outdir)) }
+      else { run_cmd("samtools", c("view", "-@", as.character(threads), "-b", "-L", bed, reads_bam, "-o", nb)); run_cmd("samtools", c("index", "-@", as.character(threads), nb)); run_cmd("samtools", c("quickcheck", "-v", nb)) } }
   }
   cs <- function(x) if (!nrow(x)) list(c = 0L, bp = 0, mb = 0, n50 = 0L, l50 = 0L, wgc = 0, md = 0, tr = 0) else { ls <- sort(as.numeric(x$length), decreasing = TRUE); tb <- sum(ls); l50 <- which(cumsum(ls) >= tb / 2.0)[1L]; list(c = nrow(x), bp = tb, mb = tb / 1e6, n50 = ls[l50], l50 = l50, wgc = sum(as.numeric(x$gc_pct) * as.numeric(x$length)) / tb, md = stats::median(as.numeric(x$mean_depth)), tr = sum(as.numeric(x$reads))) }
   ts <- cs(dt); slines <- c("Stage 1 Contig Partition Summary", "================================", sprintf("Total Contigs Verified: %s (%s bp / %.3f Mb)", format(ts$c, big.mark = ","), format(ts$bp, big.mark = ",", scientific = FALSE), ts$mb), "", sprintf("%-20s %8s %12s %8s %7s %8s %6s %7s %8s %12s", "Partition", "Contigs", "Total bp", "Mb", "Share%", "N50", "L50", "wGC%", "medDep", "MappedReads"))
@@ -406,10 +438,16 @@ extract_reads <- function(reads_fq, coasm_bam, org_bams, part_dir, outdir, preas
   check_tools("samtools"); nuc_c <- read_id_set(file.path(part_dir, "nuclear_clean_ids.txt")); org_c <- read_id_set(file.path(part_dir, "organelle_ids.txt"))
   rem_p <- file.path(part_dir, "remaining_ids.txt"); if (!file.exists(rem_p)) rem_p <- file.path(part_dir, "residual_nonplant_ids.txt"); rem_c <- read_id_set(rem_p)
   co_dt <- scan_bam_primary(coasm_bam, threads)[!duplicated(qname)]; org_dt <- rbindlist(lapply(org_bams, scan_bam_primary, threads = threads)); if (nrow(org_dt)) org_dt <- org_dt[!duplicated(qname, fromLast = TRUE)]
-  o_org <- file.path(outdir, "organelle_reads.fasta"); o_na <- file.path(outdir, "nuclear_all_reads.fasta"); o_nm <- file.path(outdir, "nuclear_mapped_reads.fasta")
+  # lean: host FASTAs gzipped; nuclear_mapped kept as ids (subset of nuclear_all); no remaining FASTA (same reads as the FASTQ)
+  lean <- is_lean(); gz <- if (lean) ".gz" else ""; mf <- manifest_for(outdir)
+  o_org <- file.path(outdir, paste0("organelle_reads.fasta", gz)); o_na <- file.path(outdir, paste0("nuclear_all_reads.fasta", gz))
+  o_nm <- file.path(outdir, if (lean) "nuclear_mapped_ids.txt.gz" else "nuclear_mapped_reads.fasta")
+  old <- file.path(outdir, c("organelle_reads.fasta", "nuclear_all_reads.fasta", "organelle_reads.fasta.gz", "nuclear_all_reads.fasta.gz", "nuclear_mapped_reads.fasta", "nuclear_mapped_ids.txt.gz", "remaining_reads.fasta"))
+  unlink(setdiff(old, c(o_org, o_na, o_nm)))  # outputs of the other mode
   o_rf <- file.path(outdir, "remaining_reads.fasta"); o_rq <- file.path(outdir, "remaining_reads.fastq.gz"); t_rf <- paste0(o_rf, ".tmp"); t_rq <- paste0(o_rq, ".tmp")
   l_org <- l_nm <- l_nu <- l_rp <- l_rr <- integer(); oc <- mc <- oc_only <- nn_ov <- ext_n <- pre_n <- 0L; seen <- list()
-  fo <- file(o_org, "wt"); fna <- file(o_na, "wt"); fnm <- file(o_nm, "wt"); frf <- file(t_rf, "wt"); frq <- gzfile(t_rq, "wt")
+  wcon <- function(p) if (endsWith(p, ".gz")) gzfile(p, "wt", compression = 1L) else file(p, "wt")
+  fo <- wcon(o_org); fna <- wcon(o_na); fnm <- wcon(o_nm); frf <- if (lean) NULL else file(t_rf, "wt"); frq <- gzfile(t_rq, "wt")
   tryCatch({
     each_fastq_chunk(reads_fq, function(ln, i1, rids, seqs, sl) {
       ext_n <<- ext_n + length(rids); seen[[length(seen) + 1L]] <<- rids; ci <- chmatch(rids, co_dt$qname); oi <- chmatch(rids, org_dt$qname)
@@ -420,16 +458,19 @@ extract_reads <- function(reads_fq, coasm_bam, org_bams, part_dir, outdir, preas
       cp_f <- !is.na(oref) & (grepl("MW556321", oref, fixed = TRUE) | grepl("chloro", tolower(oref), fixed = TRUE))
       oc <<- oc + sum(io & cp_f); mc <<- mc + sum(io & !cp_f & hor); oc_only <<- oc_only + sum(ioc & !hor); nn_ov <<- nn_ov + sum(inm & hor); fa <- paste0(">", substring(ln[i1], 2L), "\n", seqs)
       if (any(io)) { writeLines(fa[io], fo); l_org <<- c(l_org, sl[io]) }; if (any(ina)) writeLines(fa[ina], fna)
-      if (any(inm)) { writeLines(fa[inm], fnm); l_nm <<- c(l_nm, sl[inm]) }; if (any(inu)) l_nu <<- c(l_nu, sl[inu])
-      if (any(ir)) { writeLines(fa[ir], frf); writeLines(ln[rep(ir, each = 4L)], frq); l_rp <<- c(l_rp, sl[ir]) }
+      if (any(inm)) { writeLines(if (lean) rids[inm] else fa[inm], fnm); l_nm <<- c(l_nm, sl[inm]) }; if (any(inu)) l_nu <<- c(l_nu, sl[inu])
+      if (any(ir)) { if (!lean) writeLines(fa[ir], frf); writeLines(ln[rep(ir, each = 4L)], frq); l_rp <<- c(l_rp, sl[ir]) }
     }, chunk_lines = 400000L)
     if (length(preasm_rem)) { sids <- unique(unlist(seen, use.names = FALSE))
       for (pf in preasm_rem) if (file_nonempty(pf)) each_fastq_chunk(pf, function(pl, p1, pr, ps, psl) {
         fresh <- is.na(chmatch(pr, sids)) & !duplicated(pr)
-        if (any(fresh)) { sids <<- c(sids, pr[fresh]); pre_n <<- pre_n + sum(fresh); l_rr <<- c(l_rr, psl[fresh]); writeLines(paste0(">", substring(pl[p1[fresh]], 2L), "\n", ps[fresh]), frf); writeLines(pl[rep(fresh, each = 4L)], frq) }
+        if (any(fresh)) { sids <<- c(sids, pr[fresh]); pre_n <<- pre_n + sum(fresh); l_rr <<- c(l_rr, psl[fresh]); if (!lean) writeLines(paste0(">", substring(pl[p1[fresh]], 2L), "\n", ps[fresh]), frf); writeLines(pl[rep(fresh, each = 4L)], frq) }
       }, chunk_lines = 400000L) }
-  }, finally = { close(fo); close(fna); close(fnm); close(frf); close(frq) })
-  file.rename(t_rf, o_rf); file.rename(t_rq, o_rq)
+  }, finally = { close(fo); close(fna); close(fnm); if (!lean) close(frf); close(frq) })
+  file.rename(t_rq, o_rq)
+  if (!lean) file.rename(t_rf, o_rf) else {
+    log_manifest("not_written", file.path(outdir, "nuclear_mapped_reads.fasta"), 0, "-", "subset of nuclear_all_reads; ids in nuclear_mapped_ids.txt.gz", mf)
+    log_manifest("not_written", o_rf, 0, "-", "same reads as remaining_reads.fastq.gz", mf) }
   rs <- function(x) { s <- compute_seq_stats(x); list(count = s$n, bp = s$total_bp, gb = s$total_bp / 1e9, mean = s$mean_len, n50 = s$n50) }
   so <- rs(l_org); snm <- rs(l_nm); snu <- rs(l_nu); sna <- rs(c(l_nm, l_nu)); srp <- rs(l_rp); srr <- rs(l_rr); srt <- rs(c(l_rp, l_rr))
   tot_r <- ext_n + pre_n; tot_b <- so$bp + sna$bp + srt$bp; stopifnot(so$count + sna$count + srp$count == ext_n, so$count + sna$count + srt$count == tot_r)
@@ -440,7 +481,7 @@ extract_reads <- function(reads_fq, coasm_bam, org_bams, part_dir, outdir, preas
   for (b in Filter(Negate(is.null), bks)) slines <- c(slines, sprintf("%-26s %11s %7.2f%% %15s %7.3f %7.2f%% %8.1f %8s", b[[1L]], format(b[[2L]]$count, big.mark = ",", trim = TRUE), if (tot_r > 0L) 100 * b[[2L]]$count / tot_r else 0,
                                                                        format(b[[2L]]$bp, big.mark = ",", scientific = FALSE, trim = TRUE), b[[2L]]$gb, if (tot_b > 0) 100 * b[[2L]]$bp / tot_b else 0, b[[2L]]$mean, format(b[[2L]]$n50, big.mark = ",", trim = TRUE)))
   slines <- c(slines, "", sprintf("Organelle reads primary to cpDNA: %s | mtDNA: %s | contig-only: %s", format(oc, big.mark = ","), format(mc, big.mark = ","), format(oc_only, big.mark = ",")),
-              sprintf("Nuclear-mapped reads also sharing organelle homology (retained in nuclear): %s", format(nn_ov, big.mark = ",")), sprintf("Pooled remaining outputs: %s, %s", o_rf, o_rq))
+              sprintf("Nuclear-mapped reads also sharing organelle homology (retained in nuclear): %s", format(nn_ov, big.mark = ",")), sprintf("Pooled remaining outputs: %s", paste(c(if (!lean) o_rf, o_rq), collapse = ", ")))
   writeLines(slines, file.path(outdir, "stage1_read_partition_summary.txt")); cat(paste(slines, collapse = "\n"), "\n")
 }
 
@@ -459,13 +500,15 @@ prep_runs <- function(inputs, opts, outdir, no_dmnd, db) {
   for (i in seq_along(runs)) cmd_assemble(modifyList(opts, list(input = inputs[i], outdir = file.path(outdir, "runs", runs[i]), mode = "pooled", pooled = NULL, barcoded = NULL,
                                                                 no_diamond = no_dmnd, protein_db = db, decontam = TRUE, stop_after_decontam = TRUE, run_tag = runs[i])))
   per <- function(sub, suffix) file.path(outdir, "runs", runs, sub, "pooled", paste0("pooled", suffix))
-  ext <- per("Decontam", "_extended.fastq"); rem <- per("Decontam", "_remaining.fastq.gz"); cln <- per("Clean", "_combined.fastq")
+  ext <- per("Decontam", "_extended.fastq"); rem <- per("Decontam", "_remaining.fastq.gz"); cln <- unname(vapply(per("Clean", "_combined.fastq"), pick_fq, ""))
   for (f in c(ext, cln)) if (!file_nonempty(f)) stop("Missing per-run file: ", f)
-  join <- function(src, dest) { dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE); mk <- file.path(dirname(dest), ".join.done")
+  join <- function(src, dest, cmd = "cat") { dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE); mk <- file.path(dirname(dest), ".join.done")
     key <- paste(src, file.size(src), collapse = " "); if (file_nonempty(dest) && file.exists(mk) && identical(readLines(mk, n = 1L, warn = FALSE), key)) return(invisible())
-    unlink(mk); run_shell(sprintf("cat %s > %s", paste(shQuote(src), collapse = " "), shQuote(dest))); writeLines(key, mk) }
+    base <- sub("\\.gz$", "", dest); unlink(c(mk, base, paste0(base, ".gz")))
+    run_shell(sprintf("%s %s > %s", cmd, paste(shQuote(src), collapse = " "), shQuote(dest))); writeLines(key, mk) }
   join(ext, file.path(outdir, "Decontam", "pooled", "pooled_extended.fastq"))
-  join(cln, file.path(outdir, "Clean", "pooled", "pooled_combined.fastq"))
+  cgz <- all(endsWith(cln, ".gz"))  # joined gzip files stay valid gzip
+  join(cln, file.path(outdir, "Clean", "pooled", paste0("pooled_combined.fastq", if (cgz) ".gz" else "")), if (cgz) "cat" else "gzip -dcf")
   writeLines(paste(runs, inputs, sep = "\t"), file.path(outdir, "runs", "runs.tsv"))
   list(ext = ext, rem = rem)
 }
@@ -474,6 +517,7 @@ cmd_run <- function(opts) {
   outdir <- opts$outdir %nz% opts$out_dir; inp <- opts$input %nz% ""; rds <- opts$reads %nz% ""
   if (!nzchar(outdir) || (!nzchar(inp) && !nzchar(rds))) stop("run requires -o <outdir> and (-i <fastq_pass> or -r <reads.fq>)")
   inputs <- Filter(nzchar, trimws(strsplit(inp, ",", fixed = TRUE)[[1L]])); multi <- length(inputs) > 1L
+  if (claim_manifest(outdir)) on.exit(Sys.unsetenv("CHAROPHYTE_MANIFEST"), add = TRUE)
   refs <- repo_refs(); mr <- resolve_mode(opts); mode <- mr$mode
   if (multi && mode != "pooled") stop("Several runs (-i run1,run2) need --mode pooled")
   if (multi && nzchar(rds)) stop("Use -i run1,run2 or -r, not both")
@@ -507,17 +551,50 @@ cmd_run <- function(opts) {
   message(">>> Pipeline complete! Outputs in: ", file.path(outdir, "stage1_partition"))
 }
 
+# Remove redundant or rebuildable files from a finished run (lean). Each change is logged with size and md5.
+cmd_tidy <- function(opts) {
+  outdir <- opts$outdir %nz% ""; if (!nzchar(outdir) || !dir.exists(outdir)) stop("tidy requires -o <existing workdir>")
+  dry <- isTRUE(opts$dry_run); mf <- file.path(normalizePath(outdir), "lean_manifest.tsv")
+  g <- function(...) Sys.glob(file.path(outdir, ...)); rm_f <- function(p, note) lean_remove(p, note, mf, dry)
+  both <- function(...) c(g(...), g("runs", "*", ...))  # single run and multi-run layouts
+  # Clean reads: gzip (lossless); pooled file is the barcodes joined, so remove it
+  for (f in setdiff(both("Clean", "*", "*_combined.fastq"), both("Clean", "pooled", "pooled_combined.fastq"))) {
+    if (dry) { cat("would gzip", f, "\n"); next }
+    b <- file.info(f)$size; m <- unname(tools::md5sum(f)); run_cmd("gzip", c("-1", "-f", f))
+    log_manifest("compressed", f, b, m, "gzip -1; md5 is of the plain file", mf)
+  }
+  rm_f(both("Clean", "pooled", "pooled_combined.fastq*"), "pooled clean reads = barcode Clean files joined; remade on rerun")
+  if (file.exists(file.path(outdir, "runs", "runs.tsv"))) rm_f(g("Decontam", "pooled", "pooled_extended.fastq"), "joined runs/*/Decontam extended reads; remade on rerun")
+  rm_f(both("Decontam", "*", "*.query.fa"), "DIAMOND query FASTA; rebuilt from clean reads if needed")
+  rm_f(both("Decontam", "*", "*_core.fastq"), "subset of _extended.fastq; rebuilt from labels if needed")
+  for (od in Filter(dir.exists, g("assembly_output", "*"))) {
+    rm_f(file.path(od, c("long_reads.fastq.gz", "short_reads.fastq.gz", "unmapped_reads.fastq.gz")), "input reads split for assembly; remade if a step reruns")
+    for (fd in Filter(dir.exists, file.path(od, c("flye_draft", "flye_unmapped"))))
+      rm_f(setdiff(list.files(fd, full.names = TRUE, all.files = TRUE, no.. = TRUE), file.path(fd, FLYE_KEEP)), "Flye working files (assembly, info, graph, log kept)")
+    rm_f(c(file.path(od, "medaka_polish", MEDAKA_TMP), Sys.glob(file.path(od, "*.mmi"))), "medaka working files (consensus.fasta kept)")
+  }
+  for (pd in Filter(dir.exists, c(g("stage1_partition"), g("stage1_partition", "*")))) {
+    nm <- file.path(pd, "nuclear_mapped_reads.fasta"); ids <- file.path(pd, "nuclear_mapped_ids.txt.gz")
+    if (file.exists(nm) && !dry) run_shell(sprintf("grep '^>' %s | cut -c2- | cut -d' ' -f1 | gzip > %s", shQuote(nm), shQuote(ids)))
+    rm_f(nm, "subset of nuclear_all_reads; ids in nuclear_mapped_ids.txt.gz")
+    rm_f(file.path(pd, "remaining_reads.fasta"), "same reads as remaining_reads.fastq.gz")
+    rm_f(file.path(pd, c("nuclear_clean.bam", "nuclear_clean.bam.bai")), "subset of coasm_reads.bam: samtools view -b -L nuclear_clean.bed coasm_reads.bam")
+  }
+  if (!dry) message(">>> tidy done; changes logged in ", mf)
+}
+
 main <- function() {
   argv <- commandArgs(trailingOnly = TRUE); subcmd <- if (length(argv) && !startsWith(argv[1L], "-")) argv[1L] else NULL
   aliases <- c(i = "input", o = "outdir", out_dir = "outdir", s = "sample", t = "threads", G = "contam_genomes", d = "protein_db", uniref_db = "protein_db",
                x = "taxdump", r = "reads", reads_fastq = "reads", assembly_fasta = "assembly", m = "mode", c = "cutoff", g = "genome_size", p = "polisher",
                n = "rounds", M = "medaka_model", D = "dcs_ref", P = "pooled", pool = "pooled", X = "decontam", u = "include_unclassified",
                a = if (!is.null(subcmd) && subcmd %in% c("assemble", "run")) "assembler" else "assembly")
-  opts <- parse_cli(argv, aliases = aliases, bool_flags = c("no-diamond", "prep-only", "select-only", "pooled", "barcoded", "include-unclassified", "decontam"),
+  opts <- parse_cli(argv, aliases = aliases, bool_flags = c("no-diamond", "prep-only", "select-only", "pooled", "barcoded", "include-unclassified", "decontam", "dry-run"),
                     multi_flags = c("org-bams", "preasm-remaining"), has_subcmd = TRUE)
   if (isTRUE(opts$help) || is.null(opts$cmd)) { usage_pipeline(opts$cmd); return(invisible(NULL)) }
+  Sys.setenv(CHAROPHYTE_OUTPUTS = output_mode(opts$outputs))  # child steps read it
   switch(opts$cmd, decontam = cmd_decontam(opts), assemble = cmd_assemble(opts), align = cmd_align(opts),
-         classify = cmd_classify(opts), partition = cmd_partition(opts), run = cmd_run(opts), stop("Unknown subcommand: ", opts$cmd))
+         classify = cmd_classify(opts), partition = cmd_partition(opts), run = cmd_run(opts), tidy = cmd_tidy(opts), stop("Unknown subcommand: ", opts$cmd))
 }
 
 if (sys.nframe() == 0L) main()

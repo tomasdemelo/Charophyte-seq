@@ -8,10 +8,12 @@ A compact 5-script R pipeline for extracting nuclear and organellar DNA from cha
 
 Oxford Nanopore pipeline to go from raw basecalled ONT reads through lightweight decontamination, long- then short-read Flye + Medaka assembly, 3-way contig sorting (`nuclear`, `organelle`, `remaining`), and partitioning into mutually exclusive host read FASTAs plus a pooled non-host read set:
 
-1. **`nuclear_all_reads.fasta`** — All clean nuclear-associated reads (`nuclear_mapped` + unassembled low-copy nuclear reads; organelles and `remaining` excluded).
-2. **`nuclear_mapped_reads.fasta`** — Subset of nuclear reads whose primary alignment maps directly to `nuclear_clean.fasta` contigs.
-3. **`organelle_reads.fasta`** — All *Nitellopsis obtusa* chloroplast (`MW556321.1`) and mitochondrial (`MW556320.1`) reads.
-4. **`remaining_reads.fastq.gz` & `remaining_reads.fasta`** — All non-host reads pooled across post-assembly `remaining.fasta` contigs and pre-assembly screened reads (`<sample>_remaining.fastq.gz`), ready for metagenomics (`flye --meta`, `Kraken2`, `SemiBin2`, etc.).
+1. **`nuclear_all_reads.fasta.gz`** — All clean nuclear-associated reads (`nuclear_mapped` + unassembled low-copy nuclear reads; organelles and `remaining` excluded).
+2. **`nuclear_mapped_ids.txt.gz`** — IDs of the nuclear reads whose primary alignment maps directly to `nuclear_clean.fasta` contigs (a subset of `nuclear_all`).
+3. **`organelle_reads.fasta.gz`** — All *Nitellopsis obtusa* chloroplast (`MW556321.1`) and mitochondrial (`MW556320.1`) reads.
+4. **`remaining_reads.fastq.gz`** — All non-host reads pooled across post-assembly `remaining.fasta` contigs and pre-assembly screened reads (`<sample>_remaining.fastq.gz`), ready for metagenomics (`flye --meta`, `Kraken2`, `SemiBin2`, etc.).
+
+These are the default `--outputs lean` names. With `--outputs full` the pipeline also writes plain `nuclear_all_reads.fasta`, `organelle_reads.fasta`, `nuclear_mapped_reads.fasta` and `remaining_reads.fasta`, and keeps every intermediate file (see [Disk space](#disk-space---outputs-leanfull)).
 
 ---
 
@@ -118,7 +120,32 @@ Rscript run_all.R -i /path/to/run1/fastq_pass,/path/to/run2/fastq_pass -o /path/
 - Every read name gets `barcode=barcodeXX run=runN`, so reads stay traceable after joining (also kept in the `stage1_partition` read FASTAs).
 - Extended reads are joined into `Decontam/pooled/pooled_extended.fastq` for one co-assembly.
 - Alignment makes `analysis/org_run1.bam`, `org_run2.bam`, ...; `stage1_partition/remaining_reads.*` include every run's pre-assembly screened reads.
-- Genome size uses the joined clean reads (`Clean/pooled/pooled_combined.fastq`); barcode comparison runs per run (`organelle_compare/run1/`, ...).
+- Genome size uses the joined clean reads (`Clean/pooled/pooled_combined.fastq[.gz]`); barcode comparison runs per run (`organelle_compare/run1/`, ...).
+
+#### Disk space (`--outputs lean|full`)
+`lean` (default) stops the pipeline keeping several copies of the same reads. `full` keeps every file, for audits or debugging.
+
+| File | `lean` | Why it is safe |
+|---|---|---|
+| `Clean/<barcode>/*_combined.fastq` | gzipped (`.fastq.gz`) | Lossless; every step reads `.gz` |
+| `Clean/pooled/pooled_combined.fastq` | removed at the end | The barcode files joined; remade on rerun |
+| `Decontam/*/*.query.fa` | removed | DIAMOND input only; remade if needed |
+| `Decontam/*/*_core.fastq` | not written | Subset of `_extended.fastq` (plant + organelle in `labels.tsv.gz`); written with `--decontam-set core` |
+| `assembly_output/*/long_reads`, `short_reads`, `unmapped_reads.fastq.gz` | removed | Input reads split at `-c`; remade if a step reruns |
+| `flye_draft/`, `flye_unmapped/` working folders | removed | `assembly.fasta`, `assembly_info.txt`, graph and `flye.log` kept |
+| `medaka_polish/calls_to_draft.bam`, `consensus_probs.hdf`, `*.mmi` | removed | `consensus.fasta` kept |
+| `analysis/coasm_reads.bam`, `org_*.bam` | mapped reads only (`--sam-hit-only`) | Every step skips unmapped records |
+| `stage1_partition/nuclear_clean.bam` | not written | `samtools view -b -L nuclear_clean.bed coasm_reads.bam` |
+| `stage1_partition/*_reads.fasta` | gzipped; `nuclear_mapped` as IDs; no `remaining_reads.fasta` | Same reads as `nuclear_all` / `remaining_reads.fastq.gz` |
+
+- Summaries, tables, contigs and statistics are the same in both modes.
+- Every removed or skipped file is logged in `<outdir>/lean_manifest.tsv` (path, size, md5, reason).
+- `run_all.R` runs the final clean-up (`02_pipeline.R tidy`) as its last step. To shrink an earlier `full` run, or after running the scripts one by one:
+  ```bash
+  Rscript scripts/02_pipeline.R tidy -o /path/to/workdir --dry-run   # list what would go
+  Rscript scripts/02_pipeline.R tidy -o /path/to/workdir
+  ```
+- Rerunning a lean run remakes the pooled clean file and any read split that a changed step needs.
 
 #### Command-line flags
 
@@ -135,6 +162,7 @@ Flags override the values in `CONFIG` and in any `--config` file.
 | `--with-dreissena` | Also downloads the zebra mussel genome (~550 MB) as a contaminant reference | off |
 | `--with-uniref` | Also downloads UniRef50 + NCBI taxdump (~35 GB; legacy) | off |
 | `--config <file.R>` | Loads settings from an R file (see below) | — |
+| `--outputs <str>` | `lean` drops redundant copies (logged in `lean_manifest.tsv`); `full` keeps every file | `lean` |
 | `--dry-run` | Prints every planned command without running anything | off |
 | `-h`, `--help` | Shows help | — |
 
@@ -151,6 +179,7 @@ Settings without a flag can be changed only in `CONFIG` or in a `--config` file.
 | `mode` | `"pooled"` | Same as `-m` |
 | `threads` | `8` | Same as `-t` |
 | `include_unclassified` | `TRUE` | Adds `unclassified/` reads in pooled mode |
+| `outputs` | `"lean"` | Same as `--outputs` |
 | `setup_db` | `TRUE` | Builds the light DIAMOND DB on the first run (skipped if already built) |
 | `db_dir` | `"./databases"` | Where databases are stored |
 | `with_dreissena` / `with_uniref` / `no_diamond` | `FALSE` | Same as the matching flags |
@@ -210,6 +239,7 @@ Rscript scripts/02_pipeline.R run \
   --no-diamond --mode pooled -t 12
 ```
 Final contigs and read outputs are written to `/path/to/workdir/stage1_partition/` (pooled) or `/path/to/workdir/stage1_partition/<barcode>/` (barcoded).
+Add `--outputs full` to keep every file. In lean mode, run `Rscript scripts/02_pipeline.R tidy -o /path/to/workdir` after `03`/`04` to remove the last copies.
 
 ### Organelle Assembly & Barcode Comparison (`03_organelles.R`)
 ```bash

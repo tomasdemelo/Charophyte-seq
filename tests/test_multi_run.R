@@ -60,7 +60,7 @@ env2$run_shell <- function(cmd, ...) { cmds <<- c(cmds, cmd); invisible(0L) }
 raw_d <- file.path(tmp, "raw", "barcode01"); dir.create(raw_d, recursive = TRUE); writeLines("x", file.path(raw_d, "a.fastq.gz"))
 label <- function(tag) { cmds <<- character()
   env2$cmd_assemble(list(input = file.path(tmp, "raw"), outdir = file.path(tmp, paste0("lab_", tag)), mode = "pooled", run_tag = tag, stop_after_decontam = TRUE))
-  aw <- sub("^.*\\| (awk -v bc=.*) > [^>]*$", "\\1", grep("chopper", cmds, value = TRUE)[1L])
+  aw <- sub(" \\| gzip -1$", "", sub("^.*\\| (awk -v bc=.*) > [^>]*$", "\\1", grep("chopper", cmds, value = TRUE)[1L]))  # lean adds | gzip -1
   fq <- file.path(tmp, "lab_in.fq"); writeLines(c("@r1 runid=abc", "ACGT", "+", "IIII", "@r2 barcode=barcode01 run=run9", "GG", "+", "II"), fq)
   system(paste(aw, shQuote(fq)), intern = TRUE) }
 lb <- label("run2")

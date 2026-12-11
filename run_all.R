@@ -7,37 +7,64 @@
 # 1. USER CONFIGURATION — Edit settings here, or override via --config / flags
 # ==============================================================================
 CONFIG <- list(
-  # --- Input & Output (leave input_dir OR input_reads empty; set at least one) ---
-  input_dir            = "",                          # Raw ONT fastq_pass folder (with barcodeXX/); several runs: "run1/fastq_pass,run2/fastq_pass"
-  input_reads          = "",                          # OR a single pre-cleaned FASTQ(.gz)
-  out_dir              = "~/charophyte_work/run1",    # Output folder (NO SPACES for Flye!)
-  mode                 = "pooled",                    # "pooled" (co-assemble) or "barcoded"
-  threads              = 8L,                          # CPU threads (e.g., 12 on M4 Pro)
-  include_unclassified = TRUE,                        # Include unclassified reads in pooled mode
+  # --- Input & Output (set input_dir OR input_reads, not both) ---
+  # Raw ONT fastq_pass folder with barcodeXX/ subfolders. Options: a path, or several runs as "run1/fastq_pass,run2/fastq_pass" (pooled only)
+  input_dir            = "",
+  # One already-cleaned read file, used instead of input_dir. Options: a .fastq or .fastq.gz path
+  input_reads          = "",
+  # Where all results go. Options: any folder path with NO spaces (Flye fails on spaces); keep it outside input_dir
+  out_dir              = "~/charophyte_work/run1",
+  # How barcodes are assembled. Options: "pooled" (one co-assembly of all barcodes) | "barcoded" (one assembly per barcode)
+  mode                 = "pooled",
+  # CPU threads for every tool. Options: whole number, e.g. 8 (12 on an M4 Pro)
+  threads              = 8L,
+  # Also use reads with no barcode (pooled mode only). Options: TRUE | FALSE
+  include_unclassified = TRUE,
+  # Which files to keep. Options: "lean" (one copy of each read set; removed files logged in lean_manifest.tsv)
+  #   | "full" (keep every intermediate file, for audits; needs several times more disk)
+  outputs              = "lean",
 
   # --- Databases & Decontamination ---
-  setup_db             = TRUE,                        # Run 01_setup_db.R if DB not yet built
-  db_dir               = "./databases",               # Where external DBs are stored
-  with_dreissena       = FALSE,                       # Also download zebra mussel (~550 MB)
-  with_uniref          = FALSE,                       # Also download full UniRef50+taxdump (~35 GB)
-  no_diamond           = FALSE,                       # TRUE = zero-download mode (refs + GC only)
-  contam_genomes       = "",                          # Optional custom -G FASTA list ("" = repo defaults)
-  taxdump              = "",                          # Optional NCBI taxdump dir (UniRef50 only)
+  # Build the light DIAMOND database on the first run (skipped if already built). Options: TRUE | FALSE
+  setup_db             = TRUE,
+  # Where databases are stored. Options: a folder path (relative paths are from the repo folder)
+  db_dir               = "./databases",
+  # Also download the zebra mussel genome (~550 MB) as a contaminant reference. Options: TRUE | FALSE
+  with_dreissena       = FALSE,
+  # Also download full UniRef50 + NCBI taxdump (~35 GB; legacy, slow). Options: TRUE | FALSE
+  with_uniref          = FALSE,
+  # Skip downloads and DIAMOND; screen with bundled references and GC only. Options: TRUE | FALSE
+  no_diamond           = FALSE,
+  # Your own contaminant genomes. Options: "" (bundled set) | "a.fa,b.fa.gz" (comma list of FASTA files)
+  contam_genomes       = "",
+  # NCBI taxdump folder, only needed with UniRef50. Options: "" | a folder path
+  taxdump              = "",
 
   # --- Assembly & Partitioning (02_pipeline.R) ---
+  # Step 2: clean -> decontaminate -> assemble -> polish -> partition. Options: TRUE | FALSE
   run_core_pipeline    = TRUE,
-  length_cutoff        = 8000L,                       # Long/short read partition cutoff (bp)
-  genome_size          = "150m",                      # Flye --genome-size estimate
-  polisher             = "medaka",                    # "medaka", "racon", or "none"
+  # Read length split (bp): longer reads build the main assembly; shorter reads not on it are assembled and added. Options: whole number, e.g. 8000
+  length_cutoff        = 8000L,
+  # Flye --genome-size estimate. Options: number with k/m/g, e.g. "150m"
+  genome_size          = "150m",
+  # Assembly polisher. Options: "medaka" (best; GPU if found) | "racon" (needs racon installed) | "none"
+  polisher             = "medaka",
 
   # --- Downstream Modules (03_organelles.R & 04_qc_and_plots.R) ---
-  run_organelle_150x   = TRUE,                        # 150x cpDNA/mtDNA downsampling + Flye/Medaka
+  # Step 3: assemble cpDNA and mtDNA from reads downsampled to a fixed depth. Options: TRUE | FALSE
+  run_organelle_150x   = TRUE,
+  # Read depth used for Step 3. Options: whole number, e.g. 150
   organelle_depth      = 150L,
+  # Polish the Step 3 organelle assemblies with medaka. Options: TRUE | FALSE
   polish_organelles    = TRUE,
-  run_organelle_compare = TRUE,                       # Per-barcode cpDNA/mtDNA variants & NJ trees (requires input_dir)
-  run_genome_size      = TRUE,                        # Single-copy probe depth + bootstrap genome size
-  kraken_db            = "",                          # Optional Kraken2 DB dir for genome-size filtering
-  run_nuclear_bins     = TRUE                         # Functional binning of nuclear_clean.fasta
+  # Step 4: per-barcode cpDNA/mtDNA variants and NJ trees (needs input_dir). Options: TRUE | FALSE
+  run_organelle_compare = TRUE,
+  # Step 5: genome size from single-copy probe depth (pooled mode or input_reads only). Options: TRUE | FALSE
+  run_genome_size      = TRUE,
+  # Kraken2 database used to drop bacteria, archaea, virus, fungi and human reads in Step 5. Options: "" (off) | a Kraken2 DB folder
+  kraken_db            = "",
+  # Step 6: sort nuclear contigs into functional bins (needs DIAMOND, so off with no_diamond). Options: TRUE | FALSE
+  run_nuclear_bins     = TRUE
 )
 # ==============================================================================
 
@@ -60,6 +87,7 @@ usage <- paste(
   "  -t, --threads <int>  CPU threads (default: 8)",
   "      --no-diamond     Skip DB download & DIAMOND (refs + GC only)",
   "      --with-dreissena Download Dreissena genome during setup_db",
+  "      --outputs <str>  lean | full (default: lean; full keeps every intermediate file)",
   "      --dry-run        Print planned commands without executing",
   "  -h, --help           Show this help",
   sep = "\n"
@@ -81,9 +109,9 @@ apply_overrides <- function(cfg, argv) {
   }
   map <- list(input = "input_dir", reads = "input_reads", outdir = "out_dir", mode = "mode",
               threads = "threads", no_diamond = "no_diamond", with_dreissena = "with_dreissena",
-              with_uniref = "with_uniref")
+              with_uniref = "with_uniref", outputs = "outputs")
   for (k in names(map)) if (!is.null(opts[[k]])) cfg[[map[[k]]]] <- opts[[k]]
-  cfg$threads <- as.integer(cfg$threads)
+  cfg$threads <- as.integer(cfg$threads); cfg$outputs <- output_mode(cfg$outputs %||% "lean")
   cfg$dry_run <- isTRUE(opts$dry_run)
   cfg
 }
@@ -147,7 +175,7 @@ main <- function() {
   if (isTRUE(cfg$run_core_pipeline)) {
     a2 <- c("run", if (nzchar(inp)) c("-i", inp) else c("-r", rds), "-o", out,
             "--mode", cfg$mode, "-c", as.character(cfg$length_cutoff),
-            "-g", cfg$genome_size, "-p", cfg$polisher, "-t", as.character(cfg$threads))
+            "-g", cfg$genome_size, "-p", cfg$polisher, "-t", as.character(cfg$threads), "--outputs", cfg$outputs)
     if (isTRUE(cfg$include_unclassified) && tolower(cfg$mode) == "pooled" && nzchar(inp)) a2 <- c(a2, "-u")
     if (isTRUE(cfg$no_diamond)) a2 <- c(a2, "--no-diamond") else if (file_nonempty(light_db) || (isTRUE(cfg$dry_run) && need_light)) a2 <- c(a2, "-d", light_db)  # dry run: DB not built yet
     if (nzchar(cfg$contam_genomes)) a2 <- c(a2, "-G", cfg$contam_genomes)
@@ -192,8 +220,8 @@ main <- function() {
   if (isTRUE(cfg$run_genome_size)) {
     mito_ref <- file.path(repo, "references", "Nitellopsis_obtusa_mitochondrion_MW556320.1.fasta")
     chlo_ref <- file.path(repo, "references", "Nitellopsis_obtusa_chloroplast_MW556321.1.fasta")
-    gs_fq <- if (nzchar(inp)) file.path(out, "Clean", if (per_sample) "<barcode>" else "pooled",
-                                        if (per_sample) "<barcode>_combined.fastq" else "pooled_combined.fastq") else rds
+    gs_fq <- if (nzchar(inp)) pick_fq(file.path(out, "Clean", if (per_sample) "<barcode>" else "pooled",
+                                        if (per_sample) "<barcode>_combined.fastq" else "pooled_combined.fastq")) else rds
     if (!per_sample || isTRUE(cfg$dry_run)) {
       a5 <- c("genome-size", "-r", gs_fq, "-m", mito_ref, "-c", chlo_ref,
               "-o", file.path(out, "genome_size"), "-t", as.character(cfg$threads))
@@ -214,6 +242,8 @@ main <- function() {
   } else if (isTRUE(cfg$run_nuclear_bins)) {
     cat("[nuclear_bins] Skipped (--no-diamond enabled; functional binning requires DIAMOND hits).\n")
   }
+  # Lean: remove redundant or rebuildable files last (each logged with size and md5 in lean_manifest.tsv)
+  if (cfg$outputs == "lean" && isTRUE(cfg$run_core_pipeline)) exec_r("Final (tidy)", "02_pipeline.R", c("tidy", "-o", out))
   # Report everything that was skipped
   fails <- c(file.path(out, "assembly_output", "failed_samples.tsv"),
              Sys.glob(file.path(out, "organelle_compare", c("failed_barcodes.tsv", "*/failed_barcodes.tsv"))))

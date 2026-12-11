@@ -90,6 +90,12 @@ check_tools <- function(tools) {
 }
 
 open_maybe_gz <- function(path, mode = "rt") if (endsWith(path, ".gz")) gzfile(path, open = mode) else file(path, open = mode)
+# TRUE if the file has at least one line (works for .gz: an empty .gz file is not 0 bytes)
+has_rows <- function(p) {
+  if (!file_nonempty(p)) return(FALSE)
+  con <- open_maybe_gz(p, "rt"); on.exit(close(con), add = TRUE)
+  length(readLines(con, n = 1L, warn = FALSE)) > 0L
+}
 
 read_id_set <- function(path) {
   if (!file_nonempty(path)) return(character(0))
@@ -199,4 +205,31 @@ build_tax_side_lookup <- function(taxids, taxdump_dir) {
     cur[cont] <- nxt[cont]; cur[!cont] <- 0L
   }
   data.table(taxid = taxids, side = ifelse(is_p, "plant", ifelse(!is.na(dom), "nonplant", NA_character_)))
+}
+
+# --- Output mode: "lean" (default) drops redundant files; "full" keeps all ---
+output_mode <- function(x = NULL) {
+  m <- tolower(x %nz% Sys.getenv("CHAROPHYTE_OUTPUTS", "lean"))
+  if (!(m %in% c("lean", "full"))) stop("--outputs must be 'lean' or 'full' (got '", m, "')")
+  m
+}
+is_lean <- function() output_mode() == "lean"
+# Use the .gz copy when the plain FASTQ is not there.
+pick_fq <- function(p) if (!file.exists(p) && file.exists(paste0(p, ".gz"))) paste0(p, ".gz") else p
+manifest_for <- function(dir) Sys.getenv("CHAROPHYTE_MANIFEST") %nz% file.path(dir, "lean_manifest.tsv")
+log_manifest <- function(action, path, bytes, md5, note, manifest) {
+  dir.create(dirname(manifest), recursive = TRUE, showWarnings = FALSE)
+  hdr <- if (!file.exists(manifest)) "time\taction\tpath\tbytes\tmd5\tnote\n" else ""
+  cat(hdr, paste(format(Sys.time(), "%F %T"), action, path, format(bytes, scientific = FALSE), md5, note, sep = "\t"), "\n", sep = "", file = manifest, append = TRUE)
+}
+# Delete files or folders; log path, size and md5 first so the removal can be audited.
+lean_remove <- function(paths, note, manifest, dry_run = FALSE) {
+  paths <- unique(paths[nzchar(paths) & file.exists(paths)])
+  for (p in paths) {
+    isd <- dir.exists(p); fs <- if (isd) list.files(p, recursive = TRUE, full.names = TRUE, all.files = TRUE) else p
+    bytes <- sum(as.numeric(file.info(fs)$size), na.rm = TRUE); md5 <- if (isd) "-" else unname(tools::md5sum(p))
+    if (dry_run) { cat(sprintf("would remove %s (%.1f MB): %s\n", p, bytes / 1e6, note)); next }
+    log_manifest("removed", p, bytes, md5, note, manifest); unlink(p, recursive = TRUE)
+  }
+  invisible(paths)
 }

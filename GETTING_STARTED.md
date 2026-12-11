@@ -63,7 +63,8 @@ Rscript scripts/02_pipeline.R run \
 - **Quick fixes:** `chmod +x run_all.R scripts/*.R` if permission denied; wrap in `caffeinate -i ...` on macOS to prevent sleep; re-running skips completed steps automatically.
 - **Key outputs:** `stage1_partition/` (or `stage1_partition/<barcode>/`) containing:
   - Contigs: `nuclear_clean.fasta`, `organelle.fasta`, `remaining.fasta`
-  - Reads: `nuclear_all_reads.fasta`, `nuclear_mapped_reads.fasta`, `organelle_reads.fasta`, `remaining_reads.fastq.gz`, `remaining_reads.fasta`
+  - Reads: `nuclear_all_reads.fasta.gz`, `nuclear_mapped_ids.txt.gz`, `organelle_reads.fasta.gz`, `remaining_reads.fastq.gz`
+- **Disk space:** the default `--outputs lean` keeps one copy of each read set and logs every removed file in `lean_manifest.tsv`. Add `--outputs full` to keep every intermediate file (needs several times more space).
 
 ---
 
